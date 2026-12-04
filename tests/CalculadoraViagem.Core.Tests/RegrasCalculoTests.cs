@@ -143,6 +143,7 @@ namespace CalculadoraViagem.Core.Tests
         [InlineData(CategoriaVeiculo.Picape, "0.30", "15", "1")]
         [InlineData(CategoriaVeiculo.Van, "0.55", "20", "1")]
         [InlineData(CategoriaVeiculo.Caminhao2Eixos, "0.95", "30", "2")]
+        [InlineData(CategoriaVeiculo.Caminhao3Eixos, "1.15", "30", "3")]
         public void Sugestoes_por_categoria(CategoriaVeiculo categoria, string desgaste, string perda, string multiplicador)
         {
             var v = new Veiculo { Categoria = categoria };

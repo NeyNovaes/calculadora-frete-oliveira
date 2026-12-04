@@ -114,7 +114,7 @@ namespace CalculadoraViagem.Core.Validacao
             if (v.DesgastePorKm < 0)
                 Erro(nameof(v.DesgastePorKm), "O valor não pode ser negativo.");
             if (v.MultiplicadorPedagio < 1 || v.MultiplicadorPedagio > MultiplicadorPedagioMaximo)
-                Erro(nameof(v.MultiplicadorPedagio), "Use 1 para carro, 2 para caminhão de 2 eixos.");
+                Erro(nameof(v.MultiplicadorPedagio), "Use 1 para carro, 2 para caminhão de 2 eixos, 3 para caminhão de 3 eixos.");
             if (v.Lugares < 1)
                 Erro(nameof(v.Lugares), "O veículo precisa de pelo menos 1 lugar.");
         }

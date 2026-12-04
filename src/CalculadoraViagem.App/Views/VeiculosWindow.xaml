@@ -1,0 +1,40 @@
+<Window x:Class="CalculadoraViagem.App.Views.VeiculosWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Veículos"
+        Style="{StaticResource JanelaPadrao}"
+        Width="680" Height="400" MinWidth="560" MinHeight="300"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+
+    <DockPanel Margin="16">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <Button DockPanel.Dock="Right" Content="Fechar" IsCancel="True" />
+            <StackPanel Orientation="Horizontal">
+                <Button Content="_Novo" Command="{Binding NovoCommand}" />
+                <Button Content="_Editar" Command="{Binding EditarCommand}" Margin="6,0,0,0" />
+                <Button Content="E_xcluir" Command="{Binding ExcluirCommand}" Margin="6,0,0,0" />
+            </StackPanel>
+        </DockPanel>
+        <TextBlock DockPanel.Dock="Top" Style="{StaticResource TextoSecundario}" Margin="0,0,0,8"
+                   Text="&quot;A conferir&quot; = valores estimados de fábrica. Abra em Editar, confira e salve." />
+
+        <DataGrid ItemsSource="{Binding Linhas}" SelectedItem="{Binding Selecionada}"
+                  AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                  HorizontalGridLinesBrush="{StaticResource PincelBorda}" Background="{StaticResource PincelPainel}"
+                  CanUserAddRows="False" CanUserDeleteRows="False">
+            <DataGrid.InputBindings>
+                <MouseBinding Gesture="LeftDoubleClick" Command="{Binding EditarCommand}" />
+                <KeyBinding Key="Delete" Command="{Binding ExcluirCommand}" />
+            </DataGrid.InputBindings>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Veículo" Binding="{Binding Nome}" Width="*" />
+                <DataGridTextColumn Header="Categoria" Binding="{Binding Categoria}" Width="Auto" />
+                <DataGridTextColumn Header="Combustível" Binding="{Binding Combustivel}" Width="Auto" />
+                <DataGridTextColumn Header="Consumo" Binding="{Binding Consumo}" Width="Auto" />
+                <DataGridTextColumn Header="Carga máx." Binding="{Binding Capacidade}" Width="Auto" />
+                <DataGridTextColumn Header="Situação" Binding="{Binding Situacao}" Width="Auto" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

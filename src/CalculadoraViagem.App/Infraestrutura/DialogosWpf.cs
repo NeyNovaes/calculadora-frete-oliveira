@@ -1,0 +1,74 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using CalculadoraViagem.App.ViewModels;
+using CalculadoraViagem.App.Views;
+using CalculadoraViagem.Core;
+using CalculadoraViagem.Core.Modelos;
+
+namespace CalculadoraViagem.App.Infraestrutura
+{
+    /// <summary>Implementação real de <see cref="IDialogos"/>: abre janelas modais do WPF.</summary>
+    public sealed class DialogosWpf : IDialogos
+    {
+        private readonly string _pastaDados;
+        private readonly string _versao;
+        private readonly string _ambiente;
+
+        public DialogosWpf(string pastaDados, string versao, string ambiente)
+        {
+            _pastaDados = pastaDados;
+            _versao = versao;
+            _ambiente = ambiente;
+        }
+
+        public Veiculo EditarVeiculo(Veiculo existente, IEnumerable<string> nomesEmUso)
+        {
+            var vm = new VeiculoEditorViewModel(existente, nomesEmUso);
+            var janela = new VeiculoEditorWindow { DataContext = vm, Owner = Dono() };
+            vm.FecharSolicitado += (s, salvo) => janela.DialogResult = salvo;
+            return janela.ShowDialog() == true ? vm.Resultado : null;
+        }
+
+        public void GerenciarVeiculos(IList<Veiculo> veiculos)
+        {
+            var vm = new VeiculosViewModel(veiculos, this);
+            var janela = new VeiculosWindow { DataContext = vm, Owner = Dono() };
+            janela.ShowDialog();
+        }
+
+        public bool EditarConfiguracoes(Configuracao configuracao)
+        {
+            var vm = new ConfiguracoesViewModel(configuracao, _pastaDados, _versao, _ambiente);
+            var janela = new ConfiguracoesWindow { DataContext = vm, Owner = Dono() };
+            vm.FecharSolicitado += (s, salvo) => janela.DialogResult = salvo;
+            return janela.ShowDialog() == true;
+        }
+
+        public bool Confirmar(string mensagem)
+        {
+            return Mensagem(mensagem, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
+        }
+
+        public void Avisar(string mensagem)
+        {
+            Mensagem(mensagem, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+        }
+
+        private static MessageBoxResult Mensagem(string texto, MessageBoxButton botoes, MessageBoxImage icone, MessageBoxResult padrao)
+        {
+            var dono = Dono();
+            return dono == null
+                ? MessageBox.Show(texto, InformacoesProduto.Nome, botoes, icone, padrao)
+                : MessageBox.Show(dono, texto, InformacoesProduto.Nome, botoes, icone, padrao);
+        }
+
+        // Janela ativa (a de Veículos, quando o cadastro é aberto a partir dela)
+        private static Window Dono()
+        {
+            var app = Application.Current;
+            if (app == null) return null;
+            return app.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive) ?? app.MainWindow;
+        }
+    }
+}

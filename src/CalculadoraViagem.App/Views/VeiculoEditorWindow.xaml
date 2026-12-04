@@ -1,0 +1,99 @@
+<Window x:Class="CalculadoraViagem.App.Views.VeiculoEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{Binding Titulo}"
+        Style="{StaticResource JanelaPadrao}"
+        Width="440" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FocusManager.FocusedElement="{Binding ElementName=CampoNome}">
+
+    <!-- docs/09-interface.md, seção 3 -->
+    <StackPanel Margin="16">
+        <Border Background="{StaticResource PincelFundoAlerta}" CornerRadius="3" Padding="8,4" Margin="0,0,0,10"
+                Visibility="{Binding AConferir, Converter={StaticResource Visivel}}">
+            <TextBlock Foreground="{StaticResource PincelAlerta}" TextWrapping="Wrap"
+                       Text="⚠ Veículo pré-cadastrado com valores estimados. Confira e salve para marcar como OK." />
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="120" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.Resources>
+                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                    <Setter Property="Width" Value="80" />
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                </Style>
+                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                    <Setter Property="Width" Value="160" />
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                </Style>
+            </Grid.Resources>
+
+            <TextBlock Grid.Row="0" Style="{StaticResource Rotulo}" Text="Nome / modelo *" />
+            <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" x:Name="CampoNome" Width="270"
+                     Text="{Binding Nome, UpdateSourceTrigger=PropertyChanged}" />
+
+            <TextBlock Grid.Row="1" Style="{StaticResource Rotulo}" Text="Placa" />
+            <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Placa, UpdateSourceTrigger=PropertyChanged}" CharacterCasing="Upper" />
+
+            <TextBlock Grid.Row="2" Style="{StaticResource Rotulo}" Text="Categoria *" />
+            <ComboBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" ItemsSource="{Binding Categorias}"
+                      DisplayMemberPath="Texto" SelectedValuePath="Valor" SelectedValue="{Binding Categoria}" />
+
+            <TextBlock Grid.Row="3" Style="{StaticResource Rotulo}" Text="Combustível *" />
+            <ComboBox Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" ItemsSource="{Binding Combustiveis}"
+                      DisplayMemberPath="Texto" SelectedValuePath="Valor" SelectedValue="{Binding Combustivel}" />
+
+            <TextBlock Grid.Row="4" Style="{StaticResource Rotulo}" Text="Consumo vazio *" />
+            <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding KmPorLitro, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Row="4" Grid.Column="2" Style="{StaticResource Unidade}" Text="km com 1 litro" />
+
+            <TextBlock Grid.Row="5" Style="{StaticResource Rotulo}" Text="Carga máxima *" />
+            <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Capacidade, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Row="5" Grid.Column="2" Style="{StaticResource Unidade}" Text="kg (fabricante)" />
+
+            <TextBlock Grid.Row="6" Style="{StaticResource Rotulo}" Text="Perda com carga" />
+            <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding Perda, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Row="6" Grid.Column="2" Style="{StaticResource Unidade}" Text="% no km/L com carga máxima" />
+
+            <TextBlock Grid.Row="7" Style="{StaticResource Rotulo}" Text="Desgaste R$" />
+            <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding Desgaste, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Row="7" Grid.Column="2" Style="{StaticResource Unidade}" Text="por km rodado" />
+
+            <TextBlock Grid.Row="8" Style="{StaticResource Rotulo}" Text="Pedágio" />
+            <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding Multiplicador, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Row="8" Grid.Column="2" Style="{StaticResource Unidade}" Text="× a tarifa de carro" />
+
+            <TextBlock Grid.Row="9" Style="{StaticResource Rotulo}" Text="Lugares *" />
+            <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Lugares, UpdateSourceTrigger=PropertyChanged}" />
+            <TextBlock Grid.Row="9" Grid.Column="2" Style="{StaticResource Unidade}" Text="incluindo o motorista" />
+        </Grid>
+
+        <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Margin="0,6,0,0"
+                   Text="A categoria preenche perda, desgaste e pedágio com valores sugeridos; ajuste se souber os reais." />
+        <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Margin="0,4,0,0"
+                   Text="Desgaste = pneus + óleo + manutenção + depreciação do ano ÷ km rodados no ano. Caminhão paga a tarifa de carro × nº de eixos (2 eixos = 2, 3 eixos = 3)." />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+            <Button Content="Cancelar" IsCancel="True" />
+            <Button Content="_Salvar" IsDefault="True" Command="{Binding SalvarCommand}" Margin="8,0,0,0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

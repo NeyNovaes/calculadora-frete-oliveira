@@ -115,13 +115,13 @@ flowchart LR
 2. O sistema abre uma janela pequena com os campos:
    - **Nome / modelo** (obrigatório). Ex.: "Strada 2025"
    - **Placa** (opcional)
-   - **Categoria** (leve, picape, van, caminhão 2 eixos): preenche as sugestões de desgaste e pedágio
+   - **Categoria** (leve, picape, van, caminhão 2 eixos, caminhão 3 eixos): preenche as sugestões de desgaste e pedágio
    - **Combustível** (gasolina, etanol, diesel)
    - **Consumo vazio: quantos km faz com 1 litro** (obrigatório, > 0). Ex.: 11,5
    - **Capacidade de carga do fabricante (kg)** (obrigatório). Ex.: 650
    - **Perda de rendimento com carga máxima (%)** (sugerida pela categoria)
    - **Desgaste R$/km** (sugerido pela categoria, editável)
-   - **Multiplicador de pedágio** (sugerido pela categoria; caminhão 2 eixos = 2)
+   - **Multiplicador de pedágio** (sugerido pela categoria; caminhão 2 eixos = 2, 3 eixos = 3)
    - **Lugares**
 3. O usuário clica em **Salvar**.
 4. O sistema valida, salva no arquivo de configuração e seleciona o veículo na estimativa atual.

@@ -74,7 +74,7 @@
 
 ### Observações
 
-- **Pedágio:** o Google estima o pedágio de **veículo de passeio**. Para caminhão e vans de rodagem dupla, o multiplicador do veículo ajusta o valor (no Brasil, caminhão de 2 eixos costuma pagar 2× a tarifa de carro). O usuário pode corrigir o valor à mão.
+- **Pedágio:** o Google estima o pedágio de **veículo de passeio**. Para caminhão e vans de rodagem dupla, o multiplicador do veículo ajusta o valor (no Brasil, o veículo comercial paga a tarifa de carro multiplicada pelo número de eixos: 2 eixos = 2×, 3 eixos = 3×). O usuário pode corrigir o valor à mão.
 - **Horas extras:** o usuário estima as horas que passam do expediente na viagem inteira, por funcionário. O tempo de direção do Google aparece ao lado do campo como referência.
 - **Preço ao cliente:** aplica-se a entregas e manutenções cobradas do cliente. Em viagens de vendas é só informativo.
 - **Consumo e carga:** cadastre o consumo **vazio** de estrada. O sistema aplica a perda de rendimento proporcional à carga: ida com 70% da capacidade do fabricante, volta vazia. A perda com carga máxima (`V.r`) é sugerida pela categoria e deve ser ajustada com a experiência dos motoristas.
@@ -186,13 +186,13 @@
 | Litros = 98,6313… + 120,7661… | 219,4 L |
 | Lugares = 7 ≥ 3 funcionários | sem alerta |
 
-### Exemplo 4 — Entrega com o VW 15.180 e pedágio (multiplicador 2)
+### Exemplo 4 — Entrega com o VW 15.180 (3 eixos) e pedágio (multiplicador 3)
 
 | Entrada | Valor |
 |---|---|
 | Distância ida | 200 km |
 | Carga | ida 70%, volta 0% |
-| Veículo | VW 15.180 (caminhão 2 eixos), diesel, 4,5 km/L vazio, perda 30%, desgaste R$ 0,95/km, mult. pedágio 2, 3 lugares |
+| Veículo | VW 15.180 (caminhão 3 eixos), diesel, 4,5 km/L vazio, perda 30%, desgaste R$ 1,15/km, mult. pedágio 3, 3 lugares |
 | Diesel | R$ 6,05/L |
 | Funcionários / dias / noites | 2 / 1 / 0 |
 | Alimentação | R$ 50,00 |
@@ -206,17 +206,17 @@
 | cIda = 4,5 × (1 − 0,30 × 0,70) = 3,555 · cVolta = 4,5 | |
 | Litros = 200 ÷ 3,555 + 200 ÷ 4,5 = 56,2588… + 44,4444… = 100,7032… | 100,7 L |
 | Combustível = 100,7032… × 6,05 = 609,2546… | **R$ 609,25** |
-| Pedágio = 12,30 × 2 × 2 | **R$ 49,20** |
+| Pedágio = 12,30 × 2 × 3 | **R$ 73,80** |
 | Hospedagem (0 noites) | **R$ 0,00** |
 | Alimentação = 2 × 1 × 50 | **R$ 100,00** |
 | Horas extras = 2 × 3 × 30 | **R$ 180,00** |
-| Desgaste = 400 × 0,95 | **R$ 380,00** |
-| **Subtotal** | **R$ 1.318,45** |
-| Contingência 10% = 131,845 | **R$ 131,85** |
-| **Total (custo)** | **R$ 1.450,30** |
-| Preço ao cliente = 1.450,30 × 1,10 = 1.595,33 | **R$ 1.595,33** (lucro R$ 145,03) |
-| R$/km = 1.450,30 ÷ 400 = 3,6257… | R$ 3,63 |
-| R$/funcionário = 1.450,30 ÷ 2 | R$ 725,15 |
+| Desgaste = 400 × 1,15 | **R$ 460,00** |
+| **Subtotal** | **R$ 1.423,05** |
+| Contingência 10% = 142,305 | **R$ 142,31** |
+| **Total (custo)** | **R$ 1.565,36** |
+| Preço ao cliente = 1.565,36 × 1,10 = 1.721,896 | **R$ 1.721,90** (lucro R$ 156,54) |
+| R$/km = 1.565,36 ÷ 400 = 3,9134 | R$ 3,91 |
+| R$/funcionário = 1.565,36 ÷ 2 | R$ 782,68 |
 | Carga estimada na ida | 70% da capacidade do 15.180 |
 
 ## 4. Valores sugeridos por categoria (P4, P7)
@@ -229,6 +229,7 @@ Ao escolher a categoria no cadastro, o sistema **sugere** desgaste, perda de ren
 | Picape leve | 0,30 | 15% | 1 | Idem, com uso de carga |
 | Van / utilitário | 0,55 | 20% | 1 (2 se rodagem traseira dupla) | Pneus e revisões mais caros, depreciação maior |
 | Caminhão 2 eixos | 0,95 | 30% | 2 | Pneus de carga, óleo diesel em volume, manutenção pesada |
+| Caminhão 3 eixos | 1,15 | 30% | 3 | Como o de 2 eixos, com 4 pneus a mais e o eixo extra para manter |
 
 > **Desgaste real de um veículo:** (gasto do último ano com pneus + óleo/filtros + revisões/manutenção + depreciação do ano) ÷ km rodados no ano.
 >
@@ -240,7 +241,7 @@ Na primeira execução, o programa cadastra a frota informada (P4) com os valore
 
 | Veículo | Categoria | Combustível | km/L vazio (estim.) | Capacidade de carga (estim.) | Carga na ida (70%) | Perda c/ carga máx. | Desgaste R$/km | Mult. pedágio | Lugares |
 |---|---|---|---|---|---|---|---|---|---|
-| Caminhão VW 15.180 | Caminhão 2 eixos | Diesel | 4,5 | 9.500 kg | 6.650 kg | 30% | 0,95 | 2 | 3 |
+| Caminhão VW 15.180 | Caminhão 3 eixos | Diesel | 4,5 | 9.500 kg | 6.650 kg | 30% | 1,15 | 3 | 3 |
 | Mercedes Sprinter 315 | Van | Diesel | 9,0 | 1.500 kg | 1.050 kg | 20% | 0,55 | 1 (rodagem simples) | 3 |
 | Fiat Strada 2025 | Picape | Gasolina | 12,0 | 650 kg | 455 kg | 15% | 0,30 | 1 | 2 |
 | VW Saveiro 2022 | Picape | Gasolina | 11,0 | 700 kg | 490 kg | 15% | 0,30 | 1 | 2 |

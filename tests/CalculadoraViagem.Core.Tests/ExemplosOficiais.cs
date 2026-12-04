@@ -105,7 +105,7 @@ namespace CalculadoraViagem.Core.Tests
             };
         }
 
-        /// <summary>Exemplo 4: entrega com o VW 15.180 e pedágio (multiplicador 2).</summary>
+        /// <summary>Exemplo 4: entrega com o VW 15.180 (3 eixos) e pedágio (multiplicador 3).</summary>
         public static ParametrosViagem Exemplo4()
         {
             return new ParametrosViagem
@@ -114,7 +114,7 @@ namespace CalculadoraViagem.Core.Tests
                 DistanciaIdaKm = 200m,
                 CargaIdaPercentual = 70m,
                 CargaVoltaPercentual = 0m,
-                Veiculos = { Veiculo("VW 15.180", CategoriaVeiculo.Caminhao2Eixos, Combustivel.Diesel, 4.5m, 30m, 0.95m, 2m, 3, 9500m) },
+                Veiculos = { Veiculo("VW 15.180", CategoriaVeiculo.Caminhao3Eixos, Combustivel.Diesel, 4.5m, 30m, 1.15m, 3m, 3, 9500m) },
                 PrecoLitro = new Dictionary<Combustivel, decimal> { { Combustivel.Diesel, 6.05m } },
                 Funcionarios = 2,
                 Dias = 1,

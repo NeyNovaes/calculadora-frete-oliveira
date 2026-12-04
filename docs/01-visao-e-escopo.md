@@ -15,7 +15,7 @@ A empresa possui uma frota própria usada em três tipos de deslocamento:
 2. **Manutenção / assistência técnica** em clientes;
 3. **Viagens comerciais** de vendedores.
 
-A frota atual (dez/2026): 1 caminhão VW 15.180 (2 eixos), 1 van Sprinter 315, 1 Strada 2025, 1 Saveiro 2022, 1 Ford Ka 2017 e 1 Fiat Mobi 2017.
+A frota atual (dez/2026): 1 caminhão VW 15.180 (3 eixos: 1 dianteiro e 2 traseiros), 1 van Sprinter 315, 1 Strada 2025, 1 Saveiro 2022, 1 Ford Ka 2017 e 1 Fiat Mobi 2017.
 
 Não existe processo nem ferramenta para prever o custo dessas viagens. O valor só é conhecido depois, pelas notas de combustível, hotel e alimentação.
 
@@ -109,7 +109,7 @@ Perguntas respondidas pelo usuário em 04/12/2026 e a decisão que cada resposta
 | P4  | Incluir desgaste do veículo? | Sim, por veículo, com valores estimados por categoria | Campo **categoria** no veículo (leve, picape, van, caminhão) com desgaste padrão por categoria, editável |
 | P5  | Margem de contingência? | Sem valor definido; o sistema propõe | **10%** padrão, editável. Revisar com o custo realizado na Fase 7 |
 | P6  | Padrões de hotel e alimentação? | Sem padrão; o usuário digita | Campos começam **vazios** e são obrigatórios (hotel só quando há noites) |
-| P7  | Caminhão paga pedágio por eixo? | VW 15.180, 2 eixos; usar o pedágio do Google | Pedágio vem do Google (valor de carro). Cada veículo tem um **multiplicador de pedágio**: caminhão 2 eixos = 2× (RN-07) |
+| P7  | Caminhão paga pedágio por eixo? | VW 15.180, 3 eixos (1 dianteiro e 2 traseiros; retificado em 04/12/2026, antes informado como 2 eixos); usar o pedágio do Google | Pedágio vem do Google (valor de carro). Cada veículo tem um **multiplicador de pedágio**: caminhão 2 eixos = 2×, caminhão 3 eixos = 3× (RN-07). O 15.180 entra na categoria "Caminhão 3 eixos" |
 | P8  | Limite de horas de direção? | Não | Alerta de jornada (antiga RN-14) **removido** |
 | P9  | Usar para cobrar o cliente? | Sim, com 10% de lucro | Novo resultado: **preço sugerido ao cliente** = total × (1 + margem de lucro); margem padrão 10% (RN-16) |
 | P10 | Há Windows 7? | Não sabe; deixar as dependências na pasta | Mantido o suporte ao Windows 7 SP1. Instalador offline do .NET Framework 4.8 baixado em [`dependencias/`](../dependencias/) |

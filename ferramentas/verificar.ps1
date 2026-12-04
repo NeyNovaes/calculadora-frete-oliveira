@@ -43,6 +43,9 @@ if (-not $SemAbrirJanela) {
     New-Item -ItemType Directory $tmp | Out-Null
     try {
         Copy-Item $exe $tmp
+        # Modo portátil: os dados de teste ficam na pasta temporária, não em %AppData%
+        Set-Content (Join-Path $tmp 'portable.flag') '' -Encoding Ascii
+        $config = Join-Path $tmp 'dados\config.json'
         $processo = Start-Process (Join-Path $tmp 'CalculadoraViagem.exe') -PassThru
         Start-Sleep -Seconds 4
         $processo.Refresh()
@@ -51,6 +54,8 @@ if (-not $SemAbrirJanela) {
             Stop-ComErro "título inesperado: '$($processo.MainWindowTitle)'"
         }
         Write-Host "Janela aberta: $($processo.MainWindowTitle)"
+        if (-not (Test-Path $config)) { Stop-ComErro 'config.json não foi criado na primeira execução' }
+        Write-Host 'Configuração criada com a frota pré-cadastrada'
         $processo.CloseMainWindow() | Out-Null
         Start-Sleep -Seconds 1
         if (-not $processo.HasExited) { $processo.Kill() }

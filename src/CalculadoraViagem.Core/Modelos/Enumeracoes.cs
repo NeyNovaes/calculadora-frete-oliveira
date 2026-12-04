@@ -30,7 +30,8 @@ namespace CalculadoraViagem.Core.Modelos
         Leve,
         Picape,
         Van,
-        Caminhao2Eixos
+        Caminhao2Eixos,
+        Caminhao3Eixos
     }
 
     /// <summary>Textos de exibição das enumerações, em pt-BR.</summary>
@@ -65,7 +66,8 @@ namespace CalculadoraViagem.Core.Modelos
                 case CategoriaVeiculo.Leve: return "Leve";
                 case CategoriaVeiculo.Picape: return "Picape";
                 case CategoriaVeiculo.Van: return "Van / utilitário";
-                default: return "Caminhão 2 eixos";
+                case CategoriaVeiculo.Caminhao2Eixos: return "Caminhão 2 eixos";
+                default: return "Caminhão 3 eixos";
             }
         }
     }

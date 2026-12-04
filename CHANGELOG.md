@@ -6,6 +6,26 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.3.0] — 2026-12-04
+Fase 3: janela com km manual.
+
+### Adicionado
+- Janela principal completa: formulário à esquerda e resultado ao vivo à direita, com custo total, preço ao cliente, indicadores, alertas e lista do que falta preencher.
+- Campos com borda vermelha e dica quando inválidos; aceitam vírgula ou ponto decimal e selecionam o texto ao receber foco.
+- Janelas Veículos (Novo, Editar, Excluir; situação "OK" ou "a conferir"), Cadastrar/Editar veículo (sugestões pela categoria) e Configurações (valores padrão e Sobre).
+- Configuração em `config.json` (gravação atômica; arquivo danificado vira cópia e o programa volta aos padrões com aviso).
+- Frota atual pré-cadastrada na primeira execução, marcada "a conferir".
+- Os preços de combustível digitados viram o novo padrão.
+- Projeto de testes `CalculadoraViagem.App.Tests` (69 testes).
+- Categoria "Caminhão 3 eixos" (desgaste R$ 1,15/km, perda 30%, pedágio 3×).
+
+### Alterado
+- Caminhão VW 15.180 corrigido para 3 eixos (1 dianteiro e 2 traseiros): categoria "Caminhão 3 eixos" e pedágio 3×. O Exemplo 4 foi refeito: pedágio R$ 73,80, total R$ 1.565,36, preço ao cliente R$ 1.721,90.
+- `ferramentas/verificar.ps1` abre o `.exe` em modo portátil (não mexe no `%AppData%`) e confere a criação do `config.json`.
+
+### Corrigido
+- Build incremental voltava a copiar as DLLs para o lado do `.exe` (Fody não rodava sem recompilação). Agora o Fody roda em todo build.
+
 ## [0.2.0] — 2026-12-04
 Fases 0, 1 e 2: documentação, executável único e motor de cálculo.
 

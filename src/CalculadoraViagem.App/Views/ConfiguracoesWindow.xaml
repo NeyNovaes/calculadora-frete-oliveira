@@ -1,0 +1,100 @@
+<Window x:Class="CalculadoraViagem.App.Views.ConfiguracoesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Configurações"
+        Style="{StaticResource JanelaPadrao}"
+        Width="500" SizeToContent="Height" ResizeMode="NoResize"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+
+    <!-- docs/09-interface.md, seção 4. A aba Google entra na Fase 4. -->
+    <StackPanel Margin="16">
+        <TabControl>
+            <TabItem Header="Valores padrão">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.Resources>
+                        <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                            <Setter Property="Margin" Value="0,0,0,6" />
+                            <Setter Property="Width" Value="70" />
+                            <Setter Property="HorizontalAlignment" Value="Left" />
+                            <Setter Property="HorizontalContentAlignment" Value="Right" />
+                        </Style>
+                    </Grid.Resources>
+
+                    <TextBlock Grid.Row="0" Style="{StaticResource Rotulo}" Text="Cidade-sede (origem)" />
+                    <TextBox Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Width="260" HorizontalContentAlignment="Left"
+                             Text="{Binding CidadeSede, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="1" Style="{StaticResource Rotulo}" Text="Gasolina R$/L" />
+                    <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding PrecoGasolina, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="2" Style="{StaticResource Rotulo}" Text="Etanol R$/L" />
+                    <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding PrecoEtanol, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="3" Style="{StaticResource Rotulo}" Text="Diesel R$/L" />
+                    <TextBox Grid.Row="3" Grid.Column="1" Text="{Binding PrecoDiesel, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="4" Style="{StaticResource Rotulo}" Text="Carga na ida" />
+                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding CargaIda, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="4" Grid.Column="2" Style="{StaticResource Unidade}" Text="% (entrega e manutenção)" />
+
+                    <TextBlock Grid.Row="5" Style="{StaticResource Rotulo}" Text="Carga na ida (vendas)" />
+                    <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding CargaIdaVendas, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="5" Grid.Column="2" Style="{StaticResource Unidade}" Text="%" />
+
+                    <TextBlock Grid.Row="6" Style="{StaticResource Rotulo}" Text="Carga na volta" />
+                    <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding CargaVolta, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="6" Grid.Column="2" Style="{StaticResource Unidade}" Text="%" />
+
+                    <TextBlock Grid.Row="7" Style="{StaticResource Rotulo}" Text="Hora extra R$" />
+                    <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding ValorHoraExtra, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="7" Grid.Column="2" Style="{StaticResource Unidade}" Text="por hora" />
+
+                    <TextBlock Grid.Row="8" Style="{StaticResource Rotulo}" Text="Pessoas por quarto" />
+                    <TextBox Grid.Row="8" Grid.Column="1" Text="{Binding PessoasPorQuarto, UpdateSourceTrigger=PropertyChanged}" />
+
+                    <TextBlock Grid.Row="9" Style="{StaticResource Rotulo}" Text="Contingência" />
+                    <TextBox Grid.Row="9" Grid.Column="1" Text="{Binding Contingencia, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="9" Grid.Column="2" Style="{StaticResource Unidade}" Text="%" />
+
+                    <TextBlock Grid.Row="10" Style="{StaticResource Rotulo}" Text="Margem de lucro" />
+                    <TextBox Grid.Row="10" Grid.Column="1" Text="{Binding MargemLucro, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Grid.Row="10" Grid.Column="2" Style="{StaticResource Unidade}" Text="%" />
+                </Grid>
+            </TabItem>
+            <TabItem Header="Sobre">
+                <StackPanel Margin="10">
+                    <TextBlock FontWeight="SemiBold" Text="Calculadora de Custos de Viagem — Oliveira" />
+                    <TextBlock Text="{Binding Versao}" Margin="0,2,0,10" />
+                    <TextBlock Style="{StaticResource TextoSecundario}" Text="Sistema" />
+                    <TextBlock Text="{Binding Ambiente}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                    <TextBlock Style="{StaticResource TextoSecundario}" Text="Pasta de dados (configurações e logs)" />
+                    <TextBox Text="{Binding PastaDados, Mode=OneWay}" IsReadOnly="True" BorderThickness="0" Background="Transparent" />
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Margin="0,8,0,0"
+                   Text="Os novos padrões valem a partir da próxima estimativa (botão Nova)." />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Cancelar" IsCancel="True" />
+            <Button Content="_Salvar" IsDefault="True" Command="{Binding SalvarCommand}" Margin="8,0,0,0" />
+        </StackPanel>
+    </StackPanel>
+</Window>
