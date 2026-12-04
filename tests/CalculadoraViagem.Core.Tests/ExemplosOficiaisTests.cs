@@ -90,7 +90,7 @@ namespace CalculadoraViagem.Core.Tests
         }
 
         [Fact]
-        public void Exemplo4_caminhao_15180_paga_pedagio_dobrado()
+        public void Exemplo4_caminhao_15180_de_3_eixos_paga_pedagio_triplo()
         {
             var r = CalculadoraCustos.Calcular(ExemplosOficiais.Exemplo4());
 
@@ -100,19 +100,19 @@ namespace CalculadoraViagem.Core.Tests
             Assert.Equal(100.7m, Math.Round(r.Litros, 1));
             Assert.Equal(6650m, r.CargaIdaKg); // 70% de 9.500 kg
             Assert.Equal(609.25m, r.Combustivel);
-            Assert.Equal(49.20m, r.Pedagio);
+            Assert.Equal(73.80m, r.Pedagio);
             Assert.Equal(0.00m, r.Hospedagem);
             Assert.Equal(100.00m, r.Alimentacao);
             Assert.Equal(180.00m, r.HorasExtras);
-            Assert.Equal(380.00m, r.Desgaste);
-            Assert.Equal(1318.45m, r.Subtotal);
-            Assert.Equal(131.85m, r.Contingencia);
-            Assert.Equal(1450.30m, r.Total);
-            Assert.Equal(1595.33m, r.PrecoSugeridoCliente);
-            Assert.Equal(145.03m, r.Lucro);
-            Assert.Equal(3.63m, r.CustoPorKm);
-            Assert.Equal(725.15m, r.CustoPorFuncionario);
-            Assert.Equal(1450.30m, r.CustoPorDia);
+            Assert.Equal(460.00m, r.Desgaste);
+            Assert.Equal(1423.05m, r.Subtotal);
+            Assert.Equal(142.31m, r.Contingencia);
+            Assert.Equal(1565.36m, r.Total);
+            Assert.Equal(1721.90m, r.PrecoSugeridoCliente);
+            Assert.Equal(156.54m, r.Lucro);
+            Assert.Equal(3.91m, r.CustoPorKm);
+            Assert.Equal(782.68m, r.CustoPorFuncionario);
+            Assert.Equal(1565.36m, r.CustoPorDia);
         }
     }
 }

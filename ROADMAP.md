@@ -76,17 +76,17 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 
 **DoD:** cobertura ≥ 95% no Core; os exemplos oficiais batem ao centavo. ✅ 95,5% de linhas (100% das executáveis), 98,5% de ramos; Exemplos 1–4 ao centavo.
 
-## ⬜ Fase 3 — Janela WPF com km manual · `v0.3.0`
+## ✅ Fase 3 — Janela WPF com km manual · `v0.3.0`
 
-- [ ] Janela compacta (≈ 880×620) conforme [docs/09-interface.md](docs/09-interface.md)
-- [ ] MVVM: `MainViewModel` ligado ao Core; resultado atualiza ao digitar
-- [ ] Validação visual nos campos; formatação R$ e km em pt-BR
-- [ ] Cadastro de veículos (categoria com sugestões) e Configurações (valores padrão)
-- [ ] Frota atual pré-cadastrada na primeira execução, marcada "a conferir"
-- [ ] Persistência em `%AppData%\Oliveira\CalculadoraViagem\config.json`
-- [ ] Navegação por teclado (Tab/Enter) e atalhos
+- [x] Janela compacta (≈ 880×620) conforme [docs/09-interface.md](docs/09-interface.md)
+- [x] MVVM: `MainViewModel` ligado ao Core; resultado atualiza ao digitar
+- [x] Validação visual nos campos; formatação R$ e km em pt-BR
+- [x] Cadastro de veículos (categoria com sugestões) e Configurações (valores padrão)
+- [x] Frota atual pré-cadastrada na primeira execução, marcada "a conferir"
+- [x] Persistência em `%AppData%\Oliveira\CalculadoraViagem\config.json`
+- [x] Navegação por teclado (Tab/Enter/Esc) e atalhos (Ctrl+N, Alt+N/V/C)
 
-**DoD:** estimativa completa digitando a distância; testes dos ViewModels passando.
+**DoD:** estimativa completa digitando a distância; testes dos ViewModels passando. ✅ Exemplo 1 digitado na tela dá R$ 1.236,28; 69 testes do App (ViewModels, leitura de números, config.json) e 89 do Core; janelas conferidas por captura de tela no Windows 11.
 
 ## ⬜ Fase 4 — Integração Google Maps · `v0.4.0`
 
@@ -137,6 +137,7 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 
 ## 📥 Backlog (ideias, sem fase definida)
 
+- Lembrar posição e tamanho da janela (docs/09, seção 1)
 - Preço médio do combustível automático por região (ANP)
 - Rotas com várias entregas (roteirização)
 - Integração com abastecimento e manutenção da frota

@@ -7,43 +7,348 @@
         Width="880" Height="620" MinWidth="820" MinHeight="580"
         WindowStartupLocation="CenterScreen">
 
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Control" Command="{Binding NovaCommand}" />
+    </Window.InputBindings>
+
+    <Window.Resources>
+        <!-- Campos numéricos: atualizam a cada tecla (resultado ao vivo, RF-34) -->
+        <Style x:Key="Numero" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+            <Setter Property="Width" Value="64" />
+            <Setter Property="HorizontalContentAlignment" Value="Right" />
+        </Style>
+        <Style x:Key="Linha" TargetType="StackPanel">
+            <Setter Property="Orientation" Value="Horizontal" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style x:Key="Secao" TargetType="TextBlock" BasedOn="{StaticResource TituloSecao}">
+            <Setter Property="Margin" Value="0,10,0,6" />
+        </Style>
+    </Window.Resources>
+
     <!-- Janela compacta: formulário à esquerda, resultado à direita (docs/09-interface.md) -->
     <DockPanel>
-        <Border DockPanel.Dock="Bottom" Background="{StaticResource PincelPainel}"
-                BorderBrush="{StaticResource PincelBorda}" BorderThickness="0,1,0,0" Padding="12,6">
-            <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11">
-                <Run Text="{Binding Versao, Mode=OneWay}" />
-                <Run Text=" · " />
-                <Run Text="{Binding SistemaOperacional, Mode=OneWay}" />
-            </TextBlock>
+        <!-- Barra de ferramentas -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource PincelPainel}"
+                BorderBrush="{StaticResource PincelBorda}" BorderThickness="0,0,0,1" Padding="12,6">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Style="{StaticResource TextoSecundario}" VerticalAlignment="Center"
+                           Text="{Binding Versao}" />
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="_Nova" Command="{Binding NovaCommand}" ToolTip="Nova estimativa (Ctrl+N)" />
+                    <Button Content="_Veículos" Command="{Binding GerenciarVeiculosCommand}" Margin="6,0,0,0" />
+                    <Button Content="_Configurações" Command="{Binding ConfiguracoesCommand}" Margin="6,0,0,0" />
+                </StackPanel>
+            </DockPanel>
         </Border>
 
-        <Grid Margin="16">
+        <!-- Barra de status -->
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource PincelPainel}"
+                BorderBrush="{StaticResource PincelBorda}" BorderThickness="0,1,0,0" Padding="12,4">
+            <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Text="{Binding Status}" />
+        </Border>
+
+        <Grid Margin="12">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="3*" />
-                <ColumnDefinition Width="16" />
-                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="300" />
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Style="{StaticResource Painel}">
-                <StackPanel>
-                    <TextBlock Style="{StaticResource TituloSecao}" Text="VIAGEM" />
-                    <TextBlock FontSize="20" FontWeight="SemiBold" Text="Calculadora de Custos de Viagem" />
-                    <TextBlock Style="{StaticResource TextoSecundario}" Margin="0,8,0,0"
-                               Text="Estrutura do aplicativo pronta (Fase 1). O formulário de cálculo chega na Fase 3." />
-                </StackPanel>
+            <!-- ================= Formulário ================= -->
+            <Border Grid.Column="0" Style="{StaticResource Painel}" Padding="0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14,4,14,10" Focusable="False">
+                    <StackPanel>
+
+                        <TextBlock Style="{StaticResource Secao}" Text="VIAGEM" />
+                        <DockPanel Margin="0,0,0,6">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Tipo" />
+                            <ComboBox Width="120" ItemsSource="{Binding TiposViagem}" DisplayMemberPath="Texto"
+                                      SelectedValuePath="Valor" SelectedValue="{Binding Tipo}" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Descrição" Margin="12,0,6,0" />
+                            <TextBox Text="{Binding Descricao, UpdateSourceTrigger=PropertyChanged}" />
+                        </DockPanel>
+
+                        <TextBlock Style="{StaticResource Secao}" Text="ROTA" />
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Origem" />
+                            <TextBox Grid.Column="1" Text="{Binding Origem, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Grid.Column="2" Style="{StaticResource Rotulo}" Text="Destino" Margin="12,0,6,0" />
+                            <TextBox Grid.Column="3" Text="{Binding Destino, UpdateSourceTrigger=PropertyChanged}" />
+                        </Grid>
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Distância de ida *" />
+                            <TextBox Style="{StaticResource Numero}" Text="{Binding DistanciaIda, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="km" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Km extras" />
+                            <TextBox Style="{StaticResource Numero}" Text="{Binding KmExtras, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="km" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11"
+                                   Text="Cálculo sempre de ida e volta: a volta tem a mesma distância da ida." />
+
+                        <DockPanel Margin="0,10,0,6">
+                            <Button DockPanel.Dock="Right" Content="+ Cadastrar" Command="{Binding CadastrarVeiculoCommand}"
+                                    Padding="8,1" MinWidth="0" ToolTip="Cadastrar um veículo novo" />
+                            <TextBlock Style="{StaticResource TituloSecao}" Text="VEÍCULO(S)" Margin="0" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding Veiculos}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <CheckBox IsChecked="{Binding Selecionado}" Margin="0,0,0,3">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock>
+                                                <Run Text="{Binding Nome, Mode=OneWay}" FontWeight="SemiBold" />
+                                                <Run Text="{Binding Detalhes, Mode=OneWay}" Foreground="{StaticResource PincelTextoSecundario}" />
+                                            </TextBlock>
+                                            <TextBlock Text=" ⚠ a conferir" Foreground="{StaticResource PincelAlerta}"
+                                                       ToolTip="Valores estimados. Confira em Veículos → Editar."
+                                                       Visibility="{Binding AConferir, Converter={StaticResource Visivel}}" />
+                                        </StackPanel>
+                                    </CheckBox>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding ErroVeiculos}" Foreground="{StaticResource PincelErro}" TextWrapping="Wrap" Margin="0,0,0,4">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ErroVeiculos}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <StackPanel Style="{StaticResource Linha}" Margin="0,4,0,6">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Carga na ida" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding CargaIda, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Margin="4,0,4,0" Text="%" />
+                            <TextBlock Style="{StaticResource Unidade}" Margin="0,0,10,0" Text="{Binding CargaIdaTexto, StringFormat='({0})'}"
+                                       Visibility="{Binding TemResultado, Converter={StaticResource Visivel}}" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="na volta" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding CargaVolta, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="% da capacidade" />
+                        </StackPanel>
+                        <WrapPanel>
+                            <StackPanel Style="{StaticResource Linha}" Visibility="{Binding UsaGasolina, Converter={StaticResource Visivel}}">
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Gasolina R$/L *" />
+                                <TextBox Style="{StaticResource Numero}" Text="{Binding PrecoGasolina, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Style="{StaticResource Unidade}" Text="" />
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Linha}" Visibility="{Binding UsaEtanol, Converter={StaticResource Visivel}}">
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Etanol R$/L *" />
+                                <TextBox Style="{StaticResource Numero}" Text="{Binding PrecoEtanol, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBlock Style="{StaticResource Unidade}" Text="" />
+                            </StackPanel>
+                            <StackPanel Style="{StaticResource Linha}" Visibility="{Binding UsaDiesel, Converter={StaticResource Visivel}}">
+                                <TextBlock Style="{StaticResource Rotulo}" Text="Diesel R$/L *" />
+                                <TextBox Style="{StaticResource Numero}" Text="{Binding PrecoDiesel, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                        </WrapPanel>
+
+                        <TextBlock Style="{StaticResource Secao}" Text="EQUIPE E ESTADIA" />
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Funcionários *" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding Funcionarios, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Dias *" Margin="14,0,6,0" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding Dias, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Noites" Margin="14,0,6,0" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding Noites, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Vazio = automático (dias − 1)" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="vazio = dias − 1" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Quarto" />
+                            <RadioButton Content="Compartilhado" IsChecked="{Binding QuartoCompartilhado}" VerticalAlignment="Center" />
+                            <TextBox Style="{StaticResource Numero}" Width="36" Margin="6,0,0,0"
+                                     Text="{Binding PessoasPorQuarto, UpdateSourceTrigger=PropertyChanged}"
+                                     IsEnabled="{Binding QuartoCompartilhado}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="por quarto" />
+                            <RadioButton Content="Individual" IsChecked="{Binding QuartoIndividual}" VerticalAlignment="Center" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Diária do hotel R$" />
+                            <TextBox Style="{StaticResource Numero}" Width="72" Text="{Binding DiariaHotel, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="por quarto (obrigatória se houver noite)" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Alimentação R$ *" />
+                            <TextBox Style="{StaticResource Numero}" Width="72" Text="{Binding Alimentacao, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="pessoa/dia" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Horas extras" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding HorasExtras, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="h por funcionário  ×  R$" Margin="4,0,6,0" />
+                            <TextBox Style="{StaticResource Numero}" Text="{Binding ValorHoraExtra, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="por hora" />
+                        </StackPanel>
+
+                        <TextBlock Style="{StaticResource Secao}" Text="EXTRAS E MARGENS" />
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Pedágio ida R$" />
+                            <TextBox Style="{StaticResource Numero}" Text="{Binding Pedagio, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Soma das praças na ida, tarifa de carro. A volta e o multiplicador do veículo são aplicados no cálculo." />
+                            <TextBlock Style="{StaticResource Unidade}" Text="(carro)" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Estacionamento R$" />
+                            <TextBox Style="{StaticResource Numero}" Text="{Binding Estacionamento, UpdateSourceTrigger=PropertyChanged}" />
+                        </StackPanel>
+                        <StackPanel Style="{StaticResource Linha}">
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Outros R$" />
+                            <TextBox Style="{StaticResource Numero}" Text="{Binding Outros, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Contingência" Margin="14,0,6,0" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding Contingencia, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="%" />
+                            <TextBlock Style="{StaticResource Rotulo}" Text="Lucro" />
+                            <TextBox Style="{StaticResource Numero}" Width="44" Text="{Binding MargemLucro, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="%" />
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Text="* obrigatório" />
+                    </StackPanel>
+                </ScrollViewer>
             </Border>
 
-            <Border Grid.Column="2" Style="{StaticResource Painel}">
-                <StackPanel>
-                    <TextBlock Style="{StaticResource TituloSecao}" Text="AMBIENTE" />
-                    <TextBlock Style="{StaticResource TextoSecundario}" Text="Sistema" />
-                    <TextBlock Text="{Binding SistemaOperacional}" TextWrapping="Wrap" Margin="0,0,0,10" />
-                    <TextBlock Style="{StaticResource TextoSecundario}" Text="Runtime" />
-                    <TextBlock Text="{Binding NetFramework}" TextWrapping="Wrap" Margin="0,0,0,10" />
-                    <TextBlock Style="{StaticResource TextoSecundario}" Text="Pasta de dados" />
-                    <TextBlock Text="{Binding PastaDados}" TextWrapping="Wrap" />
-                </StackPanel>
+            <!-- ================= Resultado ================= -->
+            <Border Grid.Column="2" Style="{StaticResource Painel}" Padding="0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14,10,14,10" Focusable="False">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource TituloSecao}" Text="RESULTADO" />
+
+                        <!-- Sem resultado: lista do que falta -->
+                        <StackPanel>
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding TemResultado}" Value="True">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <TextBlock FontWeight="SemiBold" Text="{Binding MensagemResultado}" Margin="0,0,0,6" />
+                            <ItemsControl ItemsSource="{Binding Pendencias}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StringFormat='• {0}'}" Foreground="{StaticResource PincelErro}"
+                                                   TextWrapping="Wrap" Margin="0,0,0,3" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <!-- Com resultado -->
+                        <StackPanel Visibility="{Binding TemResultado, Converter={StaticResource Visivel}}">
+                            <TextBlock FontWeight="SemiBold">
+                                <Run Text="{Binding Resultado.DistanciaTotalKm, Mode=OneWay, StringFormat=N1}" />
+                                <Run Text="km ida e volta ·" />
+                                <Run Text="{Binding Resultado.Litros, Mode=OneWay, StringFormat=N1}" />
+                                <Run Text="L" />
+                            </TextBlock>
+                            <TextBlock Style="{StaticResource TextoSecundario}" Margin="0,2,0,8">
+                                <Run Text="{Binding ResumoEquipe, Mode=OneWay}" />
+                                <Run Text="·" />
+                                <Run Text="{Binding CargaIdaTexto, Mode=OneWay}" />
+                            </TextBlock>
+
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Combustivel, StringFormat=C}" />
+                                <TextBlock Text="Combustível" />
+                            </DockPanel>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Pedagio, StringFormat=C}" />
+                                <TextBlock Text="Pedágio" />
+                            </DockPanel>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Hospedagem, StringFormat=C}" />
+                                <TextBlock Text="Hospedagem" />
+                            </DockPanel>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Alimentacao, StringFormat=C}" />
+                                <TextBlock Text="Alimentação" />
+                            </DockPanel>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.HorasExtras, StringFormat=C}" />
+                                <TextBlock Text="Horas extras" />
+                            </DockPanel>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Desgaste, StringFormat=C}" />
+                                <TextBlock Text="Desgaste" />
+                            </DockPanel>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Extras, StringFormat=C}" />
+                                <TextBlock Text="Extras" />
+                            </DockPanel>
+                            <Separator Margin="0,4" />
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Subtotal, StringFormat=C}" />
+                                <TextBlock Text="Subtotal" />
+                            </DockPanel>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Contingencia, StringFormat=C}" />
+                                <TextBlock><Run Text="Contingência" /> <Run Text="{Binding Contingencia, Mode=OneWay}" /><Run Text="%" /></TextBlock>
+                            </DockPanel>
+
+                            <Border Background="{StaticResource PincelFundoDestaque}" BorderBrush="{StaticResource PincelDestaque}"
+                                    BorderThickness="1" CornerRadius="4" Padding="10,6" Margin="0,8,0,6">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" FontSize="18" FontWeight="Bold"
+                                               Text="{Binding Resultado.Total, StringFormat=C}" />
+                                    <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Text="CUSTO TOTAL" />
+                                </DockPanel>
+                            </Border>
+                            <DockPanel Margin="0,1">
+                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource ValorResultado}" Text="{Binding Resultado.Lucro, StringFormat=C}" />
+                                <TextBlock><Run Text="Lucro" /> <Run Text="{Binding MargemLucro, Mode=OneWay}" /><Run Text="%" /></TextBlock>
+                            </DockPanel>
+                            <Border BorderBrush="{StaticResource PincelDestaque}" BorderThickness="1" CornerRadius="4"
+                                    Padding="10,6" Margin="0,6,0,6">
+                                <DockPanel>
+                                    <TextBlock DockPanel.Dock="Right" FontWeight="Bold" Text="{Binding Resultado.PrecoSugeridoCliente, StringFormat=C}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="FontSize" Value="18" />
+                                                <Setter Property="Foreground" Value="{StaticResource PincelDestaque}" />
+                                                <Style.Triggers>
+                                                    <!-- Em Vendas o preço ao cliente é só informativo (docs/09) -->
+                                                    <DataTrigger Binding="{Binding Tipo}" Value="Vendas">
+                                                        <Setter Property="FontSize" Value="13" />
+                                                        <Setter Property="Foreground" Value="{StaticResource PincelTextoSecundario}" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                    <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Text="PREÇO AO CLIENTE" />
+                                </DockPanel>
+                            </Border>
+                            <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11">
+                                <Run Text="R$/km" />
+                                <Run Text="{Binding Resultado.CustoPorKm, Mode=OneWay, StringFormat=N2}" />
+                                <Run Text="· R$/funcionário" />
+                                <Run Text="{Binding Resultado.CustoPorFuncionario, Mode=OneWay, StringFormat=N2}" />
+                            </TextBlock>
+
+                            <ItemsControl ItemsSource="{Binding Alertas}" Margin="0,8,0,0" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource PincelFundoAlerta}" CornerRadius="3" Padding="6,3" Margin="0,0,0,4">
+                                            <TextBlock Text="{Binding StringFormat='⚠ {0}'}" Foreground="{StaticResource PincelAlerta}" TextWrapping="Wrap" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Margin="0,6,0,0"
+                                       Text="Estimativa: valores reais podem variar." />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
             </Border>
         </Grid>
     </DockPanel>

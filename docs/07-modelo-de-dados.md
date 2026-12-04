@@ -25,6 +25,7 @@ classDiagram
         Picape
         Van
         Caminhao2Eixos
+        Caminhao3Eixos
     }
     class TipoQuarto {
         <<enumeration>>

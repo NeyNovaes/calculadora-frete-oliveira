@@ -68,7 +68,7 @@ dotnet test tests/CalculadoraViagem.Core.Tests -c Release --collect:"XPlat Code 
 | CT-30 | Cadastrar veículo com consumo 11,5 e usar na estimativa | Aparece na lista, selecionado, cálculo usa 11,5 |
 | CT-31 | Excluir veículo selecionado | Sai da seleção; recalcula |
 | CT-32 | Noites > 0 e diária do hotel vazia; alimentação vazia | Erros "Informe a diária do hotel" e "Informe a alimentação" |
-| CT-33 | Exemplo 4 (caminhão, mult. 2) | Pedágio R$ 49,20; Total R$ 1.450,30 |
+| CT-33 | Exemplo 4 (caminhão 3 eixos, mult. 3) | Pedágio R$ 73,80; Total R$ 1.565,36 |
 | CT-34 | Carga ida 70% e volta 0% no caminhão de exemplo (4,5 km/L, perda 30%) | km/L ida 3,555; volta 4,5; carga estimada = 70% da capacidade em kg |
 | CT-35 | Primeira execução | Frota de 6 veículos pré-cadastrada, todos "a conferir" |
 | CT-37 | Nova estimativa: trocar tipo para Vendas e depois para Entrega | Carga da ida muda de 40% para 70% (se o usuário não alterou) |

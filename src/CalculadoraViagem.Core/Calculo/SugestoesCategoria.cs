@@ -27,7 +27,8 @@ namespace CalculadoraViagem.Core
                 case CategoriaVeiculo.Leve: return new SugestaoCategoria(0.25m, 10m, 1m);
                 case CategoriaVeiculo.Picape: return new SugestaoCategoria(0.30m, 15m, 1m);
                 case CategoriaVeiculo.Van: return new SugestaoCategoria(0.55m, 20m, 1m);
-                default: return new SugestaoCategoria(0.95m, 30m, 2m);
+                case CategoriaVeiculo.Caminhao2Eixos: return new SugestaoCategoria(0.95m, 30m, 2m);
+                default: return new SugestaoCategoria(1.15m, 30m, 3m); // 3 eixos: tarifa comercial de 3 eixos
             }
         }
 

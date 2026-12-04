@@ -16,6 +16,13 @@
     <!-- Sem .exe.config ao lado do .exe: o Costura resolve as dependências -->
     <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
     <GenerateBindingRedirectsOutputType>false</GenerateBindingRedirectsOutputType>
+
+    <!--
+      No MSBuild 17 o Fody só roda quando há compilação; num build sem mudanças o filtro
+      de DLLs não era aplicado e elas voltavam ao lado do .exe. Ligado ao AfterCompile,
+      o Fody (e o filtro) rodam em todo build.
+    -->
+    <FodyAfterTargets>AfterCompile</FodyAfterTargets>
   </PropertyGroup>
 
   <ItemGroup>
@@ -25,10 +32,23 @@
   <ItemGroup>
     <PackageReference Include="Fody" Version="6.9.2" PrivateAssets="all" />
     <PackageReference Include="Costura.Fody" Version="6.0.0" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 
   <ItemGroup>
     <Resource Include="Recursos\icone.ico" />
   </ItemGroup>
+
+  <!--
+    Build incremental: quando o Fody não precisa refazer o trabalho, o IncrementalClean
+    apagava o cache dele (lista de DLLs embutidas). Registrar o cache como arquivo gerado
+    pelo projeto evita isso.
+  -->
+  <Target Name="PreservarCacheDoFody" BeforeTargets="_CleanGetCurrentAndPriorFileWrites">
+    <ItemGroup>
+      <FileWrites Include="$(IntermediateOutputPath)$(MSBuildProjectFile).Fody.CopyLocal.cache" />
+      <FileWrites Include="$(IntermediateOutputPath)$(MSBuildProjectFile).Fody.RuntimeCopyLocal.cache" />
+    </ItemGroup>
+  </Target>
 
 </Project>

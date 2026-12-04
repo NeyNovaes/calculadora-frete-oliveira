@@ -32,6 +32,7 @@ description: Regras de desenvolvimento da Calculadora de Custos de Viagem da Oli
 | `src/CalculadoraViagem.Core` | Modelos, cálculo, validação, interfaces (`IRotaService`, `IConfigRepository`…) | nada |
 | `src/CalculadoraViagem.App` | WPF: `Views/`, `ViewModels/`, `Infraestrutura/` (Google, JSON, DPAPI, PDF, log) | Core |
 | `tests/CalculadoraViagem.Core.Tests` | xUnit, só `Assert` (sem FluentAssertions, que tem licença comercial na v8) | Core |
+| `tests/CalculadoraViagem.App.Tests` | ViewModels com dublês de `IConfigRepository` e `IDialogos`; `JsonConfigRepository` em pasta temporária | App, Core |
 
 ## MVVM
 - Base própria e mínima (`ObservableObject` com `Set(ref campo, valor)` e `RelayCommand`), sem CommunityToolkit, Prism ou container de DI.
@@ -62,6 +63,10 @@ Atalho para os passos 1 a 4: `powershell -ExecutionPolicy Bypass -File ferrament
 - **WPF:**
   - `Run.Text` e `ProgressBar.Value` são TwoWay por padrão; com setter privado o app trava ao abrir. Use `Mode=OneWay`.
   - Não crie estilo global implícito de `TextBlock`, porque ele vaza para os templates.
+  - `Run` não herda o idioma de `FrameworkElement`: sem o override de `FrameworkContentElement.LanguageProperty` (em `App.ConfigurarCultura`), `StringFormat=N1` num `Run` sai com ponto.
+  - Erro de XAML só aparece ao abrir a janela: abra cada janela nova (UI Automation ou à mão) antes de dar por pronto.
+- **Costura/Fody:** no MSBuild 17 o Fody só roda quando há recompilação, e as DLLs voltavam ao lado do `.exe` no segundo build. Por isso `FodyAfterTargets=AfterCompile` e o target `PreservarCacheDoFody` no `.csproj` do App; não remova.
+- **Verificação:** o `verificar.ps1` roda o `.exe` com `portable.flag` para não criar dados de teste no `%AppData%` do usuário.
 - **Fórmulas:** a cultura pt-BR é configurada em `App.OnStartup`. Nos testes, nunca formate números sem `CultureInfo`.
 - **`dotnet sln add` com `--solution-folder`** (SDK 11) pode descartar projetos em silêncio. Use `--in-root` e confira com `dotnet sln list`.
 - **API do GitHub por `curl` no Windows:** acentos na linha de comando corrompem o JSON. Grave o corpo num arquivo UTF-8 e envie com `--data-binary @arquivo`.

@@ -1,11 +1,15 @@
 using System;
 using System.Globalization;
 using System.Net;
+using System.Reflection;
 using System.Threading;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Threading;
 using CalculadoraViagem.App.Infraestrutura;
+using CalculadoraViagem.App.Infraestrutura.Persistencia;
 using CalculadoraViagem.App.ViewModels;
 using CalculadoraViagem.App.Views;
 using CalculadoraViagem.Core;
@@ -42,9 +46,40 @@ namespace CalculadoraViagem.App
                 return;
             }
 
-            var janela = new MainWindow { DataContext = new MainViewModel(ambiente) };
+            SelecionarTextoAoFocar();
+
+            var repositorio = new JsonConfigRepository(PastasAplicativo.Raiz);
+            var versao = Assembly.GetExecutingAssembly().GetName().Version;
+            var textoVersao = "v" + versao.Major + "." + versao.Minor + "." + versao.Build;
+            var textoAmbiente = ambiente.SistemaOperacional + (ambiente.Sistema64Bits ? " · 64 bits" : " · 32 bits");
+            var dialogos = new DialogosWpf(PastasAplicativo.Raiz, textoVersao, textoAmbiente);
+            var viewModel = new MainViewModel(repositorio, dialogos);
+
+            var janela = new MainWindow { DataContext = viewModel };
+            janela.Closing += (s, args) => viewModel.LembrarPrecos();
             MainWindow = janela;
             janela.Show();
+
+            if (!string.IsNullOrEmpty(repositorio.AvisoUltimaCarga))
+            {
+                _logger.Erro(repositorio.AvisoUltimaCarga, null);
+                dialogos.Avisar(repositorio.AvisoUltimaCarga);
+            }
+        }
+
+        /// <summary>Campos de texto selecionam todo o conteúdo ao receber foco (docs/09, seção 5).</summary>
+        private static void SelecionarTextoAoFocar()
+        {
+            EventManager.RegisterClassHandler(typeof(TextBox), UIElement.GotKeyboardFocusEvent,
+                new KeyboardFocusChangedEventHandler((s, e) => ((TextBox)s).SelectAll()));
+            EventManager.RegisterClassHandler(typeof(TextBox), UIElement.PreviewMouseLeftButtonDownEvent,
+                new MouseButtonEventHandler((s, e) =>
+                {
+                    var caixa = (TextBox)s;
+                    if (caixa.IsKeyboardFocusWithin) return;
+                    caixa.Focus();
+                    e.Handled = true; // sem isso o clique desfaz a seleção
+                }));
         }
 
         private static void ConfigurarCultura()
@@ -56,9 +91,12 @@ namespace CalculadoraViagem.App
             CultureInfo.DefaultThreadCurrentUICulture = ptBr;
 
             // Faz os bindings do WPF formatarem números e datas em pt-BR
+            var idioma = XmlLanguage.GetLanguage(ptBr.IetfLanguageTag);
             FrameworkElement.LanguageProperty.OverrideMetadata(
-                typeof(FrameworkElement),
-                new FrameworkPropertyMetadata(XmlLanguage.GetLanguage(ptBr.IetfLanguageTag)));
+                typeof(FrameworkElement), new FrameworkPropertyMetadata(idioma));
+            // Run (texto dentro de TextBlock) não é FrameworkElement e não herdava o pt-BR
+            FrameworkContentElement.LanguageProperty.OverrideMetadata(
+                typeof(System.Windows.Documents.TextElement), new FrameworkPropertyMetadata(idioma));
         }
 
         private void ConfigurarTratamentoDeErros()

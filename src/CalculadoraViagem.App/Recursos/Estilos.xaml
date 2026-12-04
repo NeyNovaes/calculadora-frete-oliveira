@@ -15,6 +15,12 @@
     <SolidColorBrush x:Key="PincelTexto" Color="{StaticResource CorTexto}" />
     <SolidColorBrush x:Key="PincelTextoSecundario" Color="{StaticResource CorTextoSecundario}" />
     <SolidColorBrush x:Key="PincelBorda" Color="{StaticResource CorBorda}" />
+    <SolidColorBrush x:Key="PincelErro" Color="#C62828" />
+    <SolidColorBrush x:Key="PincelAlerta" Color="#7A4F00" />
+    <SolidColorBrush x:Key="PincelFundoAlerta" Color="#FFF4D6" />
+    <SolidColorBrush x:Key="PincelFundoDestaque" Color="#E8F0FB" />
+
+    <BooleanToVisibilityConverter x:Key="Visivel" />
 
     <Style x:Key="JanelaPadrao" TargetType="Window">
         <Setter Property="FontFamily" Value="Segoe UI" />
@@ -43,6 +49,55 @@
     <Style x:Key="TextoSecundario" TargetType="TextBlock">
         <Setter Property="Foreground" Value="{StaticResource PincelTextoSecundario}" />
         <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- Campo de texto: borda vermelha e dica com a mensagem quando há erro (docs/09, seção 5) -->
+    <Style TargetType="TextBox">
+        <Setter Property="Padding" Value="3,2" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Validation.ErrorTemplate">
+            <Setter.Value>
+                <ControlTemplate>
+                    <Border BorderBrush="{StaticResource PincelErro}" BorderThickness="2">
+                        <AdornedElementPlaceholder />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="Validation.HasError" Value="True">
+                <Setter Property="ToolTip"
+                        Value="{Binding RelativeSource={RelativeSource Self}, Path=(Validation.Errors)[0].ErrorContent}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style TargetType="ComboBox">
+        <Setter Property="Padding" Value="5,3" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="Padding" Value="12,3" />
+        <Setter Property="MinWidth" Value="72" />
+    </Style>
+
+    <!-- Rótulo de campo do formulário -->
+    <Style x:Key="Rotulo" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="0,0,6,0" />
+    </Style>
+
+    <!-- Unidade ao lado do campo (km, %, R$/L...) -->
+    <Style x:Key="Unidade" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="4,0,10,0" />
+        <Setter Property="Foreground" Value="{StaticResource PincelTextoSecundario}" />
+    </Style>
+
+    <!-- Linha "categoria ...... R$ valor" do resultado -->
+    <Style x:Key="ValorResultado" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Right" />
+        <Setter Property="FontFamily" Value="Consolas, Segoe UI" />
     </Style>
 
 </ResourceDictionary>

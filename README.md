@@ -2,7 +2,7 @@
 
 > Aplicativo Windows (um único `.exe`, sem instalação) para estimar, **antes da saída**, quanto custará deslocar veículo(s) e funcionário(s) da empresa até um destino: entregas de produtos, atendimentos de manutenção e viagens de vendedores.
 
-![status](https://img.shields.io/badge/status-documentação-blue) ![versão](https://img.shields.io/badge/versão-0.0.0-lightgrey) ![windows](https://img.shields.io/badge/Windows-7%20SP1%20a%2011-0078D6) ![.NET](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)
+![status](https://img.shields.io/badge/status-em%20desenvolvimento-blue) ![versão](https://img.shields.io/badge/versão-0.3.0-lightgrey) ![windows](https://img.shields.io/badge/Windows-7%20SP1%20a%2011-0078D6) ![.NET](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)
 
 ---
 
@@ -100,7 +100,7 @@ Para distribuir, basta o `CalculadoraViagem.exe`: as DLLs já estão dentro dele
 
 ## 8. Status
 
-Fase atual: **Fase 1, Setup e executável único**. Veja o [ROADMAP.md](ROADMAP.md).
+Concluídas as Fases 0 a 3: a calculadora já funciona com a distância digitada à mão. Próxima: **Fase 4, integração com o Google Maps**. Veja o [ROADMAP.md](ROADMAP.md).
 
 ## 9. Licença
 

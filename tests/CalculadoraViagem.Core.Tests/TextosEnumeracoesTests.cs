@@ -31,6 +31,7 @@ namespace CalculadoraViagem.Core.Tests
         [InlineData(CategoriaVeiculo.Picape, "Picape")]
         [InlineData(CategoriaVeiculo.Van, "Van / utilitário")]
         [InlineData(CategoriaVeiculo.Caminhao2Eixos, "Caminhão 2 eixos")]
+        [InlineData(CategoriaVeiculo.Caminhao3Eixos, "Caminhão 3 eixos")]
         public void Nome_da_categoria(CategoriaVeiculo categoria, string esperado)
         {
             Assert.Equal(esperado, categoria.Nome());

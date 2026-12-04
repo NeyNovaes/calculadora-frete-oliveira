@@ -4,7 +4,7 @@
 |---|---|
 | **Capacidade de carga** | Carga útil máxima permitida pelo fabricante do veículo, em kg |
 | **Carga na ida / na volta** | Percentual da capacidade de carga transportado em cada trecho. Padrão: ida 70%, volta 0% (vazio) |
-| **Categoria do veículo** | Leve, picape, van ou caminhão 2 eixos. Define as sugestões de desgaste, perda com carga e pedágio |
+| **Categoria do veículo** | Leve, picape, van, caminhão 2 eixos ou caminhão 3 eixos. Define as sugestões de desgaste, perda com carga e pedágio |
 | **Bate-volta** | Viagem de 1 dia, sem pernoite |
 | **Consumo vazio (km/L)** | Quantos quilômetros o veículo percorre com 1 litro de combustível, sem carga |
 | **Contingência** | Percentual somado ao subtotal para cobrir imprevistos |
@@ -13,7 +13,7 @@
 | **Distância total (DT)** | Km de ida × 2 (sempre ida e volta) + km extras |
 | **Horas extras** | Horas que passam do expediente durante a viagem, pagas ao funcionário |
 | **Margem de lucro** | Percentual somado ao custo total para formar o preço ao cliente (padrão 10%) |
-| **Multiplicador de pedágio** | Quantas vezes a tarifa de carro o veículo paga (caminhão 2 eixos = 2) |
+| **Multiplicador de pedágio** | Quantas vezes a tarifa de carro o veículo paga (caminhão 2 eixos = 2; 3 eixos = 3) |
 | **Perda de rendimento com carga** | Quanto o km/L cai com o veículo na carga máxima (ex.: 30% no caminhão) |
 | **Preço ao cliente** | Custo total + margem de lucro |
 | **Estimativa** | Um cálculo completo de custo de uma viagem |

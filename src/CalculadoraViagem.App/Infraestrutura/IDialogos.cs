@@ -1,0 +1,27 @@
+using System.Collections.Generic;
+using CalculadoraViagem.Core.Modelos;
+
+namespace CalculadoraViagem.App.Infraestrutura
+{
+    /// <summary>
+    /// Janelas e mensagens abertas pelos ViewModels. Separado em interface para que
+    /// os ViewModels sejam testados sem abrir janelas.
+    /// </summary>
+    public interface IDialogos
+    {
+        /// <summary>Abre o cadastro de veículo. Retorna o veículo salvo ou null se cancelado.</summary>
+        /// <param name="existente">Veículo a editar; null para um novo.</param>
+        /// <param name="nomesEmUso">Nomes dos outros veículos (para evitar repetição).</param>
+        Veiculo EditarVeiculo(Veiculo existente, IEnumerable<string> nomesEmUso);
+
+        /// <summary>Abre a lista de veículos (novo/editar/excluir) sobre a lista recebida.</summary>
+        void GerenciarVeiculos(IList<Veiculo> veiculos);
+
+        /// <summary>Abre as configurações. Retorna true se o usuário salvou.</summary>
+        bool EditarConfiguracoes(Configuracao configuracao);
+
+        bool Confirmar(string mensagem);
+
+        void Avisar(string mensagem);
+    }
+}

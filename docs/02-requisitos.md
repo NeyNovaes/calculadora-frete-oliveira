@@ -103,7 +103,7 @@ Fórmulas detalhadas em [05-regras-de-calculo.md](05-regras-de-calculo.md).
 | RN-04 | Quartos = funcionários (individual) ou ⌈funcionários ÷ pessoas por quarto⌉ (compartilhado) |
 | RN-05 | Hospedagem = noites × quartos × diária do hotel |
 | RN-06 | Alimentação = funcionários × dias × valor por pessoa/dia |
-| RN-07 | Pedágio = pedágio da ida (valor de carro) × 2 × soma dos multiplicadores de pedágio dos veículos (carro = 1; caminhão 2 eixos = 2) |
+| RN-07 | Pedágio = pedágio da ida (valor de carro) × 2 × soma dos multiplicadores de pedágio dos veículos (carro = 1; caminhão 2 eixos = 2; caminhão 3 eixos = 3) |
 | RN-08 | Desgaste por veículo = distância total × custo de desgaste R$/km do veículo |
 | RN-09 | Sem rota do Google, o usuário digita a distância e o cálculo segue normalmente |
 | RN-10 | Valores em `decimal`; cada categoria arredondada uma vez a 2 casas, meio para cima (`MidpointRounding.AwayFromZero`) |

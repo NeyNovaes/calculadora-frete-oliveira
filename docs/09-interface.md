@@ -26,7 +26,7 @@
 │                                              │ Desgaste        R$   210,00  │
 │ VEÍCULO(S)                    [+ Cadastrar]  │ Extras          R$    20,00  │
 │ ☑ Picape de exemplo · gas. · 11 km/L · 650 kg │ ──────────────────────────── │
-│ ☐ caminhão de exemplo · diesel · 4,5 km/L · ped. 2× ⚠  │ Subtotal        R$ 1.123,89  │
+│ ☐ caminhão de exemplo · diesel · 4,5 km/L · ped. 3× ⚠  │ Subtotal        R$ 1.123,89  │
 │ Carga ida [ 0 ]% (0 kg) · volta [ 0 ]%       │ Contingência 10% R$  112,39  │
 │ Gasolina R$/L [ 6,29 ]                       │                              │
 │                                              │ ╔══════════════════════════╗ │
@@ -68,7 +68,7 @@
 │                                                 │
 │ (?) Desgaste = pneus + óleo + manutenção +      │
 │     depreciação do ano ÷ km rodados no ano      │
-│ (?) Caminhão 2 eixos paga 2× a tarifa de carro  │
+│ (?) Caminhão paga a tarifa × nº de eixos (2/3)  │
 │                                                 │
 │                       [Cancelar] [Salvar]       │
 └─────────────────────────────────────────────────┘
@@ -95,7 +95,7 @@ Abas:
 | Capacidade de carga | > 0 | "Informe a carga máxima do fabricante em kg." |
 | Perda com carga | 0 a 60% | "Entre 0% e 60%." |
 | Carga ida / volta | 0 a 100% | "Entre 0% e 100% da capacidade." |
-| Multiplicador de pedágio | 1 a 9 | "Use 1 para carro, 2 para caminhão de 2 eixos." |
+| Multiplicador de pedágio | 1 a 9 | "Use 1 para carro, 2 para caminhão de 2 eixos, 3 para caminhão de 3 eixos." |
 | Preço do litro | > 0 para os combustíveis em uso | "Informe o preço do litro de {combustível}." |
 | Funcionários | 1 a 20 | "Entre 1 e 20 funcionários." |
 | Dias | 1 a 60 | "Entre 1 e 60 dias." |
@@ -110,6 +110,9 @@ Abas:
 - Campo inválido: borda vermelha + dica (tooltip) + mensagem abaixo do campo.
 - Com erro, o painel de resultado mostra "Preencha os campos destacados" em vez de valores.
 - Campos numéricos aceitam vírgula decimal e selecionam todo o texto ao receber foco.
+- A lista de pendências do painel de resultado nomeia o campo quando a mensagem é genérica (ex.: "Horas extras: número inválido.").
+- Os preços de combustível digitados viram o novo padrão (gravados ao clicar em Nova, ao abrir as Configurações e ao fechar o programa).
+- Na Fase 3 a margem de lucro fica no formulário (bloco "Extras e margens"), não no painel de resultado; Origem e Destino são só texto até a Fase 4.
 
 ## 6. Teclado e atalhos
 
