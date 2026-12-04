@@ -21,9 +21,11 @@ Calculadora de Custos de Viagem da empresa Oliveira: app **Windows desktop, exec
 - Cálculo **sempre ida e volta**; carga padrão ida 70% (vendas 40%) / volta 0% ajusta o consumo (RN-19).
 - `dependencias/*.exe` não vai para o Git (arquivo grande).
 
-## Comandos (a partir da Fase 1)
-- Build: `msbuild CalculadoraViagem.sln -p:Configuration=Release` (ou `dotnet build`)
-- Testes: `dotnet test`
+## Comandos
+- Build: `dotnet build CalculadoraViagem.sln -c Release`
+- Testes: `dotnet test CalculadoraViagem.sln -c Release --no-build`
+- Saída: `src/CalculadoraViagem.App/bin/Release/net48/CalculadoraViagem.exe`
+- Regras detalhadas e critério de entrega: skill `.claude/skills/calculadora-viagem-dev`
 
 ## Ao terminar uma tarefa
 Testes passando, documentação afetada atualizada, `CHANGELOG.md` (*Não lançado*) e item marcado no `ROADMAP.md`.

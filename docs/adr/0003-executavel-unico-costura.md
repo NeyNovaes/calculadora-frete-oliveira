@@ -4,7 +4,7 @@
 - **Data:** 2026-12-04
 
 ## Contexto
-O programa precisa ser **um único arquivo** que abra com dois cliques, sem instalador. O projeto usa algumas bibliotecas (Newtonsoft.Json, CommunityToolkit.Mvvm, PDFsharp) e a biblioteca `Core`, que normalmente geram DLLs separadas.
+O programa precisa ser **um único arquivo** que abra com dois cliques, sem instalador. O projeto usa algumas bibliotecas (Newtonsoft.Json, PDFsharp) e a biblioteca `Core`, que normalmente geram DLLs separadas.
 
 ## Decisão
 Usar **Costura.Fody** para embutir todas as DLLs gerenciadas como recurso dentro do `CalculadoraViagem.exe`. Configurações e dados ficam fora do `.exe`, em `%AppData%` ([ADR-0006](0006-persistencia-json-appdata.md)).

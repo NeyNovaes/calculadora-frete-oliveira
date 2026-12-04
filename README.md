@@ -79,25 +79,25 @@ Próximas versões: [ROADMAP.md](ROADMAP.md).
 
 ## 6. Stack
 
-C# 7.3 · WPF · .NET Framework 4.8 · MVVM (CommunityToolkit.Mvvm) · Newtonsoft.Json · PDFsharp-MigraDoc · Costura.Fody (embute as DLLs → um único `.exe`) · xUnit · Google Maps Platform (Places API + Routes API via REST).
+C# 7.3 · WPF · .NET Framework 4.8 · MVVM (base própria) · Newtonsoft.Json · PDFsharp-MigraDoc · Costura.Fody (embute as DLLs → um único `.exe`) · xUnit · Google Maps Platform (Places API + Routes API via REST).
 
 Motivos em [docs/adr/](docs/adr/).
 
 ## 7. Como compilar
 
-> ⚠️ O código ainda não existe (Fase 0, documentação). Esta seção será preenchida na Fase 1.
+Pré-requisitos: .NET SDK 8 ou mais novo e o *.NET Framework 4.8 Developer Pack* (vem com o Visual Studio).
 
 ```powershell
-# previsto (Visual Studio 2022 ou Build Tools + .NET Framework 4.8 Developer Pack)
-dotnet restore
-msbuild src\CalculadoraViagem.App -p:Configuration=Release
-dotnet test
-# saída: src\CalculadoraViagem.App\bin\Release\CalculadoraViagem.exe
+dotnet build CalculadoraViagem.sln -c Release
+dotnet test  CalculadoraViagem.sln -c Release --no-build
+# saída: src\CalculadoraViagem.App\bin\Release\net48\CalculadoraViagem.exe
 ```
+
+Para distribuir, basta o `CalculadoraViagem.exe`: as DLLs já estão dentro dele. Os arquivos `.exe.config` e `.pdb` gerados ao lado não são necessários. O CI (GitHub Actions) gera o `.exe` a cada push, em *Actions → CI → Artifacts*.
 
 ## 8. Status
 
-Fase atual: **Fase 0, Documentação**. Veja o [ROADMAP.md](ROADMAP.md).
+Fase atual: **Fase 1, Setup e executável único**. Veja o [ROADMAP.md](ROADMAP.md).
 
 ## 9. Licença
 

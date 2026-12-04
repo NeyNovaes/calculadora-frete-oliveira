@@ -16,13 +16,13 @@ Aplicativo **desktop Windows**, distribuído como **um único `CalculadoraViagem
 | Runtime | **.NET Framework 4.8** | Única opção .NET moderna que roda do Windows 7 SP1 ao 11; já vem no Windows 10 (1903+) e no 11 ([ADR-0002](adr/0002-plataforma-wpf-net48.md)) |
 | Linguagem | C# 7.3 | Padrão do .NET Framework 4.8 |
 | Interface | WPF + MVVM | Nativa, leve, boa para formulários; separa tela e lógica |
-| MVVM | CommunityToolkit.Mvvm (classes base `ObservableObject`, `RelayCommand`) | Menos código repetitivo; compatível com .NET Framework |
+| MVVM | Base própria (`ObservableObject`, `RelayCommand`) | Sem dependência extra; geradores de código não funcionam em C# 7.3 ([ADR-0007](adr/0007-mvvm-base-propria-xunit.md)) |
 | JSON | Newtonsoft.Json | Estável no .NET Framework |
 | HTTP | `HttpClient` + TLS 1.2 forçado | Necessário para o Google no Windows 7 |
 | Segredo | DPAPI (`ProtectedData`) | Criptografa a chave do Google por usuário do Windows, sem senha extra |
 | PDF | PDFsharp-MigraDoc (versão com suporte a .NET Framework) | Gera PDF sem depender da impressora "Microsoft Print to PDF", que não existe no Windows 7 |
 | Executável único | Costura.Fody | Embute as DLLs no `.exe` ([ADR-0003](adr/0003-executavel-unico-costura.md)) |
-| Testes | xUnit + FluentAssertions | Padrão de mercado, roda no CI |
+| Testes | xUnit (`Assert` padrão) | Padrão de mercado, roda no CI, sem licença comercial ([ADR-0007](adr/0007-mvvm-base-propria-xunit.md)) |
 | CI | GitHub Actions (`windows-latest`) | Build, testes e `.exe` como artefato |
 
 ## 3. Diagrama de contexto (C4 nível 1)

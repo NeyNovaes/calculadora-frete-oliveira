@@ -16,6 +16,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - Instalador offline do .NET Framework 4.8 em `dependencias/`.
 - Modelo de prompt reutilizável para novos projetos em `prompts/`.
 
+### Adicionado (Fase 1)
+- Solução `CalculadoraViagem.sln`: projetos Core, App (WPF) e Core.Tests (xUnit), .NET Framework 4.8 / C# 7.3.
+- Executável único com Costura.Fody, ícone, manifesto (Windows 7–11, DPI por monitor, sem administrador).
+- Inicialização com cultura pt-BR, TLS 1.2, verificação do .NET 4.8 e log de erros.
+- Janela compacta inicial (880×620) com informações do ambiente.
+- CI no GitHub Actions gerando o `.exe` como artefato.
+- ADR-0007: MVVM com base própria e testes só com xUnit.
+- Skill do projeto `calculadora-viagem-dev`.
+
 ### Removido
 - Alerta de limite de horas de direção (RN-14), pela resposta .
 - Opção "só ida".
