@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ## [Não lançado]
 
 ### Adicionado
+- Fase 5.1: resumo textual completo da estimativa, versão para o cliente, botão Copiar (Ctrl+Shift+C) e envio pelo WhatsApp Web/Desktop. `IExportService` e `ResumoTexto` ficam no Core puro, testados pelo CT-29.
 - Rota automática pelo Google (Fase 4): sugestões de endereço ao digitar origem e destino (a partir de 3 letras, 300 ms após a última tecla), distância, tempo de direção e pedágio da ida preenchidos sozinhos, cache das rotas na sessão.
 - Botão "Ver rota no Google Maps" (abre o navegador, sem custo) e botão "Tentar de novo".
 - Aba "Google" nas Configurações: colar, testar, salvar e remover a chave. A chave fica em `segredo.bin`, criptografada com DPAPI, e a tela mostra só os 4 últimos caracteres.

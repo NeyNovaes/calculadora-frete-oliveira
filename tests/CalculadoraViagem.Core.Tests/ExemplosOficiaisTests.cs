@@ -1,5 +1,6 @@
 using System;
 using CalculadoraViagem.Core.Modelos;
+using CalculadoraViagem.Core.Exportacao;
 using Xunit;
 
 namespace CalculadoraViagem.Core.Tests
@@ -10,6 +11,34 @@ namespace CalculadoraViagem.Core.Tests
     /// </summary>
     public class ExemplosOficiaisTests
     {
+        [Fact]
+        public void CT29_exemplo1_gera_resumo_com_total_e_preco_ao_cliente()
+        {
+            var parametros = ExemplosOficiais.Exemplo1();
+            parametros.Descricao = "Visita a clientes da região";
+            var resultado = CalculadoraCustos.Calcular(parametros);
+            var resumo = new ResumoTexto().Gerar(parametros, resultado,
+                new DateTime(2026, 12, 4, 14, 32, 0), "Sede", "Destino", false);
+
+            Assert.Contains("Data: 04/12/2026 14:32    Tipo: Vendas", resumo);
+            Assert.Contains("Rota: Sede → Destino (ida e volta) · 600,0 km", resumo);
+            Assert.Contains("Combustível", resumo);
+            Assert.Contains("343,09", resumo);
+            Assert.Contains("CUSTO TOTAL", resumo);
+            Assert.Contains("1.236,28", resumo);
+            Assert.Contains("Lucro", resumo);
+            Assert.Contains("123,63", resumo);
+            Assert.Contains("PREÇO AO CLIENTE", resumo);
+            Assert.Contains("1.359,91", resumo);
+
+            var cliente = new ResumoTexto().Gerar(parametros, resultado,
+                new DateTime(2026, 12, 4, 14, 32, 0), "Sede", "Destino", true);
+            Assert.DoesNotContain("Lucro", cliente);
+            Assert.DoesNotContain("Combustível", cliente);
+            Assert.DoesNotContain("CUSTO TOTAL", cliente);
+            Assert.Contains("1.359,91", cliente);
+        }
+
         [Fact]
         public void Exemplo1_vendas_sem_carga()
         {

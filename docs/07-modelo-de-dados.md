@@ -183,8 +183,8 @@ public interface ISegredoService
 
 public interface IExportService
 {
-    void ExportarPdf(ParametrosViagem p, ResultadoCalculo r, string caminho);
-    string GerarTexto(ParametrosViagem p, ResultadoCalculo r);
+    string Gerar(ParametrosViagem p, ResultadoCalculo r, DateTime data,
+        string origem, string destino, bool versaoCliente);
 }
 ```
 

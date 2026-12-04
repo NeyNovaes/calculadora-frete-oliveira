@@ -75,6 +75,18 @@ namespace CalculadoraViagem.App.Infraestrutura
             }
         }
 
+        public void CopiarTexto(string texto)
+        {
+            try
+            {
+                Clipboard.SetText(texto ?? string.Empty);
+            }
+            catch (Exception e) when (e is Win32Exception || e is InvalidOperationException)
+            {
+                Avisar("Não foi possível copiar o texto para a área de transferência.");
+            }
+        }
+
         private static MessageBoxResult Mensagem(string texto, MessageBoxButton botoes, MessageBoxImage icone, MessageBoxResult padrao)
         {
             var dono = Dono();

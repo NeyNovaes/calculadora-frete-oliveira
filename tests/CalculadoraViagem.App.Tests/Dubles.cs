@@ -65,6 +65,10 @@ namespace CalculadoraViagem.App.Tests
         public List<string> UrlsAbertas = new List<string>();
 
         public void AbrirUrl(string url) => UrlsAbertas.Add(url);
+
+        public List<string> TextosCopiados = new List<string>();
+
+        public void CopiarTexto(string texto) => TextosCopiados.Add(texto);
     }
 
     /// <summary>Serviço de rotas programável; responde na hora (tarefas já concluídas).</summary>

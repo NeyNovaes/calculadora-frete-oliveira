@@ -26,5 +26,8 @@ namespace CalculadoraViagem.App.Infraestrutura
 
         /// <summary>Abre o endereço no navegador padrão.</summary>
         void AbrirUrl(string url);
+
+        /// <summary>Copia o texto para a área de transferência do Windows.</summary>
+        void CopiarTexto(string texto);
     }
 }

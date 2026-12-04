@@ -56,6 +56,42 @@ namespace CalculadoraViagem.App.Tests
         }
 
         [Fact]
+        public void CT29_copiar_e_whatsapp_usam_resumos_certos()
+        {
+            var vm = Criar();
+            vm.Origem.Texto = "Sede";
+            vm.Destino.Texto = "Cliente";
+            DigitarExemplo1(vm);
+
+            Assert.True(vm.CopiarResumoCommand.CanExecute(null));
+            Assert.True(vm.AbrirWhatsAppCommand.CanExecute(null));
+
+            vm.CopiarResumoCommand.Execute(null);
+
+            Assert.Single(_dialogos.TextosCopiados);
+            Assert.Contains("1.236,28", _dialogos.TextosCopiados[0]);
+            Assert.Contains("1.359,91", _dialogos.TextosCopiados[0]);
+            Assert.Equal("Resumo copiado.", vm.Status);
+
+            vm.AbrirWhatsAppCommand.Execute(null);
+
+            Assert.Single(_dialogos.UrlsAbertas);
+            Assert.StartsWith("https://wa.me/?text=", _dialogos.UrlsAbertas[0]);
+            Assert.DoesNotContain("Lucro", Uri.UnescapeDataString(_dialogos.UrlsAbertas[0].Substring("https://wa.me/?text=".Length)));
+            Assert.DoesNotContain("CUSTO TOTAL", Uri.UnescapeDataString(_dialogos.UrlsAbertas[0].Substring("https://wa.me/?text=".Length)));
+            Assert.Equal("WhatsApp aberto no navegador.", vm.Status);
+        }
+
+        [Fact]
+        public void CT29_copiar_e_whatsapp_ficam_desabilitados_sem_resultado()
+        {
+            var vm = Criar();
+
+            Assert.False(vm.CopiarResumoCommand.CanExecute(null));
+            Assert.False(vm.AbrirWhatsAppCommand.CanExecute(null));
+        }
+
+        [Fact]
         public void Abre_com_padroes_e_hotel_e_alimentacao_vazios()
         {
             var vm = Criar();
