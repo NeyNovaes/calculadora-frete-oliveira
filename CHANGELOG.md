@@ -6,6 +6,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Adicionado
+- Rota automática pelo Google (Fase 4): sugestões de endereço ao digitar origem e destino (a partir de 3 letras, 300 ms após a última tecla), distância, tempo de direção e pedágio da ida preenchidos sozinhos, cache das rotas na sessão.
+- Botão "Ver rota no Google Maps" (abre o navegador, sem custo) e botão "Tentar de novo".
+- Aba "Google" nas Configurações: colar, testar, salvar e remover a chave. A chave fica em `segredo.bin`, criptografada com DPAPI, e a tela mostra só os 4 últimos caracteres.
+- Sem chave, sem internet, chave inválida, cota esgotada, tempo esgotado ou sem rota: mensagem clara e o programa segue no modo manual.
+- 55 testes novos (serviço do Google com respostas simuladas, chave criptografada, autocompletar, rota na tela).
+
 ## [0.3.0] — 2026-12-04
 Fase 3: janela com km manual.
 

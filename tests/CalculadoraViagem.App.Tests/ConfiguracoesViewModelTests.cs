@@ -8,7 +8,12 @@ namespace CalculadoraViagem.App.Tests
     {
         private readonly Configuracao _config = Configuracao.Padrao();
 
-        private ConfiguracoesViewModel Criar() => new ConfiguracoesViewModel(_config, @"C:\dados", "v0.3.0", "Windows");
+        private readonly SegredoFalso _segredo = new SegredoFalso();
+        private readonly RotasFalsas _rotas = new RotasFalsas();
+        private readonly DialogosFalsos _dialogos = new DialogosFalsos();
+
+        private ConfiguracoesViewModel Criar() =>
+            new ConfiguracoesViewModel(_config, @"C:\dados", "v0.3.0", "Windows", _segredo, _rotas, _dialogos.AbrirUrl);
 
         [Fact]
         public void Mostra_os_valores_atuais()
@@ -79,6 +84,96 @@ namespace CalculadoraViagem.App.Tests
             Assert.False(fechou);
             Assert.Equal(mensagem, vm.ErroDe(campo));
             Assert.Equal(margemAntes, _config.MargemLucroPadrao); // nada gravado pela metade
+        }
+
+        [Fact]
+        public void Situacao_da_chave_mostra_so_o_final()
+        {
+            Assert.Equal("Nenhuma chave configurada: a distância é digitada à mão.", Criar().SituacaoChave);
+
+            _segredo.Chave = "AIzaSecreta1234x9Qa";
+            var vm = Criar();
+
+            Assert.Equal("Chave configurada (termina em …x9Qa).", vm.SituacaoChave);
+            Assert.DoesNotContain("Secreta", vm.SituacaoChave);
+        }
+
+        [Fact]
+        public async System.Threading.Tasks.Task Testar_chave_mostra_o_resultado()
+        {
+            string testada = null;
+            _rotas.AoTestar = c => testada = c;
+            var vm = Criar();
+            Assert.False(vm.TestarChaveCommand.CanExecute(null));
+            vm.NovaChave = "nova";
+
+            await vm.TestarChaveAsync();
+
+            Assert.Equal("nova", testada);
+            Assert.Equal("Chave OK: sugestões e rotas funcionando. Clique em Salvar.", vm.MensagemChave);
+            Assert.False(vm.Testando);
+
+            _rotas.AoTestar = c => { throw new CalculadoraViagem.Core.Abstracoes.FalhaRotaException(CalculadoraViagem.Core.Abstracoes.TipoFalhaRota.ChaveInvalida); };
+            await vm.TestarChaveAsync();
+            Assert.Equal("Chave do Google inválida ou sem permissão. Confira em Configurações.", vm.MensagemChave);
+            Assert.Equal(0, _segredo.Gravacoes); // testar não grava
+        }
+
+        [Fact]
+        public void Salvar_grava_a_chave_nova()
+        {
+            var vm = Criar();
+            vm.NovaChave = "  AIzaNova  ";
+
+            vm.Salvar();
+
+            Assert.Equal("AIzaNova", _segredo.Chave);
+        }
+
+        [Fact]
+        public void Chave_com_espaco_no_meio_e_recusada()
+        {
+            var vm = Criar();
+            vm.NovaChave = "AIza Nova";
+
+            vm.Salvar();
+
+            Assert.NotNull(vm.ErroDe(nameof(vm.NovaChave)));
+            Assert.Equal(0, _segredo.Gravacoes);
+        }
+
+        [Fact]
+        public void Salvar_sem_chave_nova_mantem_a_atual()
+        {
+            _segredo.Chave = "atual";
+            var vm = Criar();
+
+            vm.Salvar();
+
+            Assert.Equal("atual", _segredo.Chave);
+            Assert.Equal(0, _segredo.Gravacoes);
+        }
+
+        [Fact]
+        public void Remover_chave_apaga_ao_salvar()
+        {
+            _segredo.Chave = "atual";
+            var vm = Criar();
+
+            vm.RemoverChaveCommand.Execute(null);
+            Assert.Equal("A chave será removida ao salvar.", vm.SituacaoChave);
+            Assert.Equal("atual", _segredo.Chave);
+
+            vm.Salvar();
+            Assert.Null(_segredo.Chave);
+        }
+
+        [Fact]
+        public void Ajuda_abre_o_console_do_Google()
+        {
+            Criar().AjudaChaveCommand.Execute(null);
+
+            Assert.Equal(ConfiguracoesViewModel.UrlAjudaChave, Assert.Single(_dialogos.UrlsAbertas));
         }
     }
 }

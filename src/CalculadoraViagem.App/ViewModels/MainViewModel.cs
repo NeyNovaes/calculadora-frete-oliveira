@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Input;
 using CalculadoraViagem.App.Infraestrutura;
 using CalculadoraViagem.App.Infraestrutura.Mvvm;
@@ -75,7 +77,13 @@ namespace CalculadoraViagem.App.ViewModels
         private readonly Configuracao _config;
 
         private TipoViagem _tipo;
-        private string _descricao, _origem, _destino;
+        private readonly IRotaService _rotas;
+        private readonly Func<DateTime> _agora;
+        private string _descricao;
+        private CancellationTokenSource _rotaPendente;
+        private Rota _rota;
+        private bool _aplicandoRota, _calculandoRota;
+        private string _infoRota, _mensagemRota;
         private string _distanciaIda, _kmExtras, _cargaIda, _cargaVolta;
         private string _precoGasolina, _precoEtanol, _precoDiesel;
         private string _funcionarios, _dias, _noites, _pessoasPorQuarto;
@@ -87,11 +95,25 @@ namespace CalculadoraViagem.App.ViewModels
         private ResultadoCalculo _resultado;
         private string _status;
 
-        public MainViewModel(IConfigRepository repositorio, IDialogos dialogos)
+        /// <param name="rotas">Google Maps (Fase 4); sem chave, o programa fica no modo manual (RN-09).</param>
+        /// <param name="agora">Relógio, para a hora da rota na barra de status.</param>
+        public MainViewModel(IConfigRepository repositorio, IDialogos dialogos, IRotaService rotas, Func<DateTime> agora = null,
+            Func<TimeSpan, CancellationToken, Task> esperar = null)
         {
             _repositorio = repositorio;
             _dialogos = dialogos;
+            _rotas = rotas;
+            _agora = agora ?? (() => DateTime.Now);
             _config = repositorio.Carregar();
+
+            Origem = new EnderecoViewModel(rotas, esperar);
+            Destino = new EnderecoViewModel(rotas, esperar);
+            Origem.EscolhaMudou += (s, e) => AoMudarEndereco();
+            Destino.EscolhaMudou += (s, e) => AoMudarEndereco();
+            Origem.Falhou += (s, e) => MostrarFalhaRota(e);
+            Destino.Falhou += (s, e) => MostrarFalhaRota(e);
+            VerRotaCommand = new RelayCommand(VerRota, () => !string.IsNullOrWhiteSpace(Origem.Texto) && !string.IsNullOrWhiteSpace(Destino.Texto));
+            TentarRotaCommand = new RelayCommand(() => { var t = CalcularRotaAsync(); }, () => Origem.Escolhido != null && Destino.Escolhido != null && !_calculandoRota);
 
             Veiculos = new ObservableCollection<VeiculoItemViewModel>();
             NovaCommand = new RelayCommand(Nova);
@@ -138,11 +160,40 @@ namespace CalculadoraViagem.App.ViewModels
 
         public string Descricao { get { return _descricao; } set { Set(ref _descricao, value); } }
 
-        public string Origem { get { return _origem; } set { Set(ref _origem, value); } }
+        public EnderecoViewModel Origem { get; }
 
-        public string Destino { get { return _destino; } set { Set(ref _destino, value); } }
+        public EnderecoViewModel Destino { get; }
 
-        public string DistanciaIda { get { return _distanciaIda; } set { Campo(ref _distanciaIda, value); } }
+        public ICommand VerRotaCommand { get; }
+
+        public ICommand TentarRotaCommand { get; }
+
+        /// <summary>Há chave do Google configurada.</summary>
+        public bool RotaAutomatica => _rotas.Disponivel;
+
+        public bool CalculandoRota { get { return _calculandoRota; } private set { Set(ref _calculandoRota, value); } }
+
+        /// <summary>Ex.: "Google: 300 km · 4 h 10 min · pedágio R$ 25,40 (carro)".</summary>
+        public string InfoRota { get { return _infoRota; } private set { Set(ref _infoRota, value); } }
+
+        /// <summary>Falha ou aviso da rota automática.</summary>
+        public string MensagemRota { get { return _mensagemRota; } private set { Set(ref _mensagemRota, value); } }
+
+        /// <summary>Tempo de direção na ida, como referência para as horas extras.</summary>
+        public string DuracaoIdaTexto => _rota?.DuracaoIda == null ? string.Empty : "direção na ida: " + FormatarDuracao(_rota.DuracaoIda.Value);
+
+        public string DistanciaIda
+        {
+            get { return _distanciaIda; }
+            set
+            {
+                Campo(ref _distanciaIda, value);
+                if (!_aplicandoRota && !_carregando && _rota != null && !_rota.Manual)
+                {
+                    InfoRota = "Distância alterada à mão (o Google indicou " + Numeros.ParaEdicao(_rota.DistanciaIdaKm) + " km).";
+                }
+            }
+        }
 
         public string KmExtras { get { return _kmExtras; } set { Campo(ref _kmExtras, value); } }
 
@@ -268,8 +319,12 @@ namespace CalculadoraViagem.App.ViewModels
             {
                 _tipo = TipoViagem.Entrega;
                 _descricao = string.Empty;
-                _origem = _config.CidadeSede;
-                _destino = string.Empty;
+                Origem.Definir(_config.CidadeSede);
+                Destino.Definir(string.Empty);
+                CancelarRota();
+                _rota = null;
+                _infoRota = null;
+                _mensagemRota = RotaAutomatica ? null : FalhaRotaException.MensagemPara(TipoFalhaRota.SemChave);
                 _distanciaIda = string.Empty;
                 _kmExtras = string.Empty;
                 _cargaIdaEditada = false;
@@ -332,6 +387,8 @@ namespace CalculadoraViagem.App.ViewModels
             if (!_dialogos.EditarConfiguracoes(_config)) return;
             _repositorio.Salvar(_config);
             Status = "Configurações salvas. Os novos padrões valem a partir da próxima estimativa (Nova).";
+            OnPropertyChanged(nameof(RotaAutomatica));
+            MensagemRota = RotaAutomatica ? null : FalhaRotaException.MensagemPara(TipoFalhaRota.SemChave);
         }
 
         /// <summary>
@@ -346,6 +403,123 @@ namespace CalculadoraViagem.App.ViewModels
             mudou |= LembrarPreco(Combustivel.Etanol, _precoEtanol);
             mudou |= LembrarPreco(Combustivel.Diesel, _precoDiesel);
             if (mudou) _repositorio.Salvar(_config);
+        }
+
+        // ---------------- Rota (Fase 4) ----------------
+
+        private void AoMudarEndereco()
+        {
+            if (Origem.Escolhido != null && Destino.Escolhido != null)
+            {
+                var t = CalcularRotaAsync();
+            }
+            else
+            {
+                CancelarRota();
+            }
+        }
+
+        /// <summary>Calcula a rota entre os endereços escolhidos e preenche distância e pedágio (UC-02).</summary>
+        public async Task CalcularRotaAsync()
+        {
+            var origem = Origem.Escolhido;
+            var destino = Destino.Escolhido;
+            if (origem == null || destino == null) return;
+
+            CancelarRota();
+            var cts = new CancellationTokenSource();
+            _rotaPendente = cts;
+            CalculandoRota = true;
+            MensagemRota = null;
+            InfoRota = "Calculando a rota…";
+            try
+            {
+                var rota = await _rotas.CalcularRotaAsync(origem, destino, cts.Token);
+                if (cts.IsCancellationRequested) return;
+                AplicarRota(rota);
+            }
+            catch (OperationCanceledException)
+            {
+                // outra rota foi pedida
+            }
+            catch (FalhaRotaException e)
+            {
+                if (cts.IsCancellationRequested) return;
+                InfoRota = null;
+                MostrarFalhaRota(e);
+            }
+            finally
+            {
+                if (_rotaPendente == cts)
+                {
+                    _rotaPendente = null;
+                    CalculandoRota = false;
+                }
+            }
+        }
+
+        private void AplicarRota(Rota rota)
+        {
+            _rota = rota;
+            _aplicandoRota = true;
+            try
+            {
+                DistanciaIda = Numeros.ParaEdicao(rota.DistanciaIdaKm);
+                if (rota.PedagioIdaEstimado.HasValue) Pedagio = Numeros.ParaEdicao(rota.PedagioIdaEstimado.Value);
+            }
+            finally
+            {
+                _aplicandoRota = false;
+            }
+
+            var info = "Google: " + rota.DistanciaIdaKm.ToString("N1", Numeros.PtBr) + " km na ida";
+            if (rota.DuracaoIda.HasValue) info += " · " + FormatarDuracao(rota.DuracaoIda.Value);
+            if (!rota.PedagioIdaEstimado.HasValue) info += " · há pedágio, mas o Google não informou o valor: digite";
+            else if (rota.PedagioIdaEstimado.Value == 0m) info += " · sem pedágio previsto";
+            else info += " · pedágio " + rota.PedagioIdaEstimado.Value.ToString("C", Numeros.PtBr) + " (carro)";
+            InfoRota = info;
+            MensagemRota = null;
+            OnPropertyChanged(nameof(DuracaoIdaTexto));
+            Status = "Rota calculada pelo Google · " + _agora().ToString("dd/MM/yyyy HH:mm", Numeros.PtBr);
+        }
+
+        private void MostrarFalhaRota(FalhaRotaException e)
+        {
+            MensagemRota = e.Message;
+            Status = e.Message;
+        }
+
+        private void CancelarRota()
+        {
+            if (_rotaPendente == null) return;
+            _rotaPendente.Cancel();
+            _rotaPendente = null;
+            CalculandoRota = false;
+        }
+
+        /// <summary>Abre a rota no navegador (Google Maps URLs, sem chave e sem custo).</summary>
+        private void VerRota()
+        {
+            _dialogos.AbrirUrl(UrlGoogleMaps(Origem, Destino));
+        }
+
+        public static string UrlGoogleMaps(EnderecoViewModel origem, EnderecoViewModel destino)
+        {
+            var url = "https://www.google.com/maps/dir/?api=1&travelmode=driving" +
+                      "&origin=" + Uri.EscapeDataString((origem.Texto ?? string.Empty).Trim()) +
+                      "&destination=" + Uri.EscapeDataString((destino.Texto ?? string.Empty).Trim());
+            if (origem.Escolhido != null) url += "&origin_place_id=" + Uri.EscapeDataString(origem.Escolhido.PlaceId);
+            if (destino.Escolhido != null) url += "&destination_place_id=" + Uri.EscapeDataString(destino.Escolhido.PlaceId);
+            return url;
+        }
+
+        public static string FormatarDuracao(TimeSpan duracao)
+        {
+            var minutos = (int)Math.Round(duracao.TotalMinutes, MidpointRounding.AwayFromZero);
+            var horas = minutos / 60;
+            minutos %= 60;
+            if (horas == 0) return minutos + " min";
+            return minutos == 0 ? horas + " h" : horas + " h " + minutos + " min";
         }
 
         // ---------------- Cálculo ----------------

@@ -1,9 +1,13 @@
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using CalculadoraViagem.App.ViewModels;
 using CalculadoraViagem.App.Views;
 using CalculadoraViagem.Core;
+using CalculadoraViagem.Core.Abstracoes;
 using CalculadoraViagem.Core.Modelos;
 
 namespace CalculadoraViagem.App.Infraestrutura
@@ -14,9 +18,13 @@ namespace CalculadoraViagem.App.Infraestrutura
         private readonly string _pastaDados;
         private readonly string _versao;
         private readonly string _ambiente;
+        private readonly ISegredoService _segredo;
+        private readonly IRotaService _rotas;
 
-        public DialogosWpf(string pastaDados, string versao, string ambiente)
+        public DialogosWpf(string pastaDados, string versao, string ambiente, ISegredoService segredo, IRotaService rotas)
         {
+            _segredo = segredo;
+            _rotas = rotas;
             _pastaDados = pastaDados;
             _versao = versao;
             _ambiente = ambiente;
@@ -39,7 +47,7 @@ namespace CalculadoraViagem.App.Infraestrutura
 
         public bool EditarConfiguracoes(Configuracao configuracao)
         {
-            var vm = new ConfiguracoesViewModel(configuracao, _pastaDados, _versao, _ambiente);
+            var vm = new ConfiguracoesViewModel(configuracao, _pastaDados, _versao, _ambiente, _segredo, _rotas, AbrirUrl);
             var janela = new ConfiguracoesWindow { DataContext = vm, Owner = Dono() };
             vm.FecharSolicitado += (s, salvo) => janela.DialogResult = salvo;
             return janela.ShowDialog() == true;
@@ -53,6 +61,18 @@ namespace CalculadoraViagem.App.Infraestrutura
         public void Avisar(string mensagem)
         {
             Mensagem(mensagem, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
+        }
+
+        public void AbrirUrl(string url)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            }
+            catch (Exception e) when (e is Win32Exception || e is InvalidOperationException)
+            {
+                Avisar("Não foi possível abrir o navegador. Endereço:\n" + url);
+            }
         }
 
         private static MessageBoxResult Mensagem(string texto, MessageBoxButton botoes, MessageBoxImage icone, MessageBoxResult padrao)

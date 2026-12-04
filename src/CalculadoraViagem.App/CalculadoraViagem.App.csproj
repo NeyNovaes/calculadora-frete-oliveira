@@ -35,6 +35,12 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
   </ItemGroup>
 
+  <!-- Assemblies do próprio .NET Framework (GAC): não precisam ser embutidos -->
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Security" />
+  </ItemGroup>
+
   <ItemGroup>
     <Resource Include="Recursos\icone.ico" />
   </ItemGroup>
