@@ -1,0 +1,138 @@
+# 🗺️ Roadmap
+
+Desenvolvimento **linear e progressivo**: cada fase só começa quando a anterior cumpre a sua *Definição de Pronto* (DoD). Nada de uma fase posterior entra antes da hora; ideias novas vão para o **Backlog** no fim deste arquivo.
+
+Legenda: ⬜ a fazer · 🟨 em andamento · ✅ concluído
+
+```mermaid
+gantt
+    title Fases do projeto
+    dateFormat  YYYY-MM-DD
+    axisFormat  %d/%m
+    section Fundação
+    F0 Documentação              :active, f0, 2026-12-04, 5d
+    F1 Setup e exe único         :f1, after f0, 3d
+    section v1.0
+    F2 Motor de cálculo (Core)   :f2, after f1, 5d
+    F3 Janela WPF (km manual)    :f3, after f2, 7d
+    F4 Google Maps               :f4, after f3, 5d
+    F5 Resumo e exportação       :f5, after f4, 4d
+    F6 Homologação e v1.0        :f6, after f5, 5d
+    section Evolução
+    F7 Histórico e realizado     :f7, after f6, 10d
+    F8 Multiusuário              :f8, after f7, 15d
+```
+
+> As datas são estimativas para mostrar a sequência; o que manda é a DoD de cada fase.
+
+---
+
+## 🟨 Fase 0 — Documentação · `v0.0.x`
+
+**Objetivo:** todo o sistema descrito antes de qualquer código.
+
+- [x] README, ROADMAP, CONTRIBUTING, CHANGELOG
+- [x] Visão e escopo · Requisitos · Casos de uso
+- [x] Fluxogramas e diagramas de estado
+- [x] Regras de cálculo com exemplos numéricos
+- [x] Arquitetura (C4, camadas, sequência, pastas, build)
+- [x] Modelo de dados · Integração Google Maps · Interface · Plano de testes
+- [x] ADRs iniciais
+- [x] Perguntas  respondidas e aplicadas ([respostas](docs/01-visao-e-escopo.md#9-respostas-e-decisões))
+- [x] Instalador offline do .NET Framework 4.8 em `dependencias/`
+- [ ] **Aprovação final** das regras de cálculo e dos 4 exemplos ([05](docs/05-regras-de-calculo.md)) pelo usuário
+
+**DoD:** regras de cálculo e exemplos aprovados por quem vai usar.
+
+## ⬜ Fase 1 — Setup e executável único · `v0.1.0`
+
+- [ ] Repositório Git + `.gitignore` (Visual Studio) + `main` protegida
+- [ ] Solução `CalculadoraViagem.sln` com os projetos `Core`, `App` e `Tests`
+- [ ] WPF .NET Framework 4.8, projetos no formato SDK, `LangVersion 7.3`, `Nullable` desativado
+- [ ] Costura.Fody configurado → **um único `.exe`**
+- [ ] Ícone, nome, versão e informações do arquivo (`AssemblyInfo`)
+- [ ] CI (GitHub Actions `windows-latest`): build Release + testes + publicação do `.exe` como artefato
+- [ ] **Prova de execução**: janela "Olá" abrindo com 2 cliques no Windows 10/11 e numa VM Windows 7 SP1
+
+**DoD:** `.exe` único gerado pelo CI e aberto com sucesso no Windows 7 e 10/11.
+
+## ⬜ Fase 2 — Motor de cálculo (Core) · `v0.2.0`
+
+Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
+
+- [ ] Modelos `ParametrosViagem`, `Veiculo`, `ResultadoCalculo`
+- [ ] Validação das entradas com mensagens em português
+- [ ] Cálculo por categoria: combustível (com carga, RN-19), pedágio (multiplicador), hospedagem, alimentação, horas extras, desgaste, extras, contingência
+- [ ] Noites e quartos (RN-03, RN-04) · Alertas e bloqueios (RN-13, RN-17)
+- [ ] Preço ao cliente e lucro (RN-16)
+- [ ] Indicadores: por km, por funcionário, por dia
+- [ ] `decimal` e arredondamento oficial (RN-10)
+- [ ] Testes com os exemplos de [docs/05-regras-de-calculo.md](docs/05-regras-de-calculo.md)
+
+**DoD:** cobertura ≥ 95% no Core; os exemplos oficiais batem ao centavo.
+
+## ⬜ Fase 3 — Janela WPF com km manual · `v0.3.0`
+
+- [ ] Janela compacta (≈ 880×620) conforme [docs/09-interface.md](docs/09-interface.md)
+- [ ] MVVM: `MainViewModel` ligado ao Core; resultado atualiza ao digitar
+- [ ] Validação visual nos campos; formatação R$ e km em pt-BR
+- [ ] Cadastro de veículos (categoria com sugestões) e Configurações (valores padrão)
+- [ ] Frota atual pré-cadastrada na primeira execução, marcada "a conferir"
+- [ ] Persistência em `%AppData%\Oliveira\CalculadoraViagem\config.json`
+- [ ] Navegação por teclado (Tab/Enter) e atalhos
+
+**DoD:** estimativa completa digitando a distância; testes dos ViewModels passando.
+
+## ⬜ Fase 4 — Integração Google Maps · `v0.4.0`
+
+- [ ] Tela de configuração da chave da API (guardada criptografada com DPAPI)
+- [ ] Sugestões de endereço (Places Autocomplete, Brasil) ao digitar origem/destino
+- [ ] Rota (Routes API): distância, duração e pedágio estimado
+- [ ] TLS 1.2 forçado (necessário no Windows 7)
+- [ ] Botão "Ver rota no Google Maps" (abre o navegador)
+- [ ] Erros, tempo limite e queda automática para km manual (RN-09)
+
+**DoD:** rota entre duas cidades reais calculada no Windows 7 e no 10/11; sem internet o app continua no modo manual.
+
+## ⬜ Fase 5 — Resumo e exportação · `v0.5.0`
+
+- [ ] Exportar PDF do resumo
+- [ ] Copiar resumo em texto · Enviar por WhatsApp (abre `wa.me` no navegador)
+- [ ] Imprimir
+- [ ] Comparar dois cenários lado a lado
+
+**DoD:** PDF com todos os campos e totais idênticos à tela.
+
+## ⬜ Fase 6 — Homologação e publicação · `v1.0.0`
+
+- [ ] Teste com o usuário real e 5 viagens já realizadas
+- [ ] Ajustes de usabilidade
+- [ ] Teste final em Windows 7 SP1, 10 e 11 (DPI 100%, 125%, 150%)
+- [ ] Manual do usuário (1 página) e nota de versão
+- [ ] Distribuição do `.exe` (pasta da rede ou pendrive)
+
+**DoD:** estimativas das 5 viagens reais com diferença ≤ 10% do custo real; usuário aprova.
+
+## ⬜ Fase 7 — Histórico e custo realizado · `v1.1.0`
+
+- [ ] Salvar estimativas (tipo, cliente, data) em banco local SQLite
+- [ ] Registrar o custo **realizado** e comparar com o estimado
+- [ ] Destinos e funcionários frequentes
+- [ ] Exportar histórico para Excel (CSV)
+
+## ⬜ Fase 8 — Multiusuário · `v2.0.0`
+
+- [ ] Banco compartilhado (pasta de rede ou servidor)
+- [ ] Usuários e perfis (solicitante, aprovador, administrador)
+- [ ] Fluxo de aprovação de viagem
+- [ ] Painel de custos por mês, veículo e tipo de viagem
+- [ ] Atualização automática do `.exe`
+
+---
+
+## 📥 Backlog (ideias, sem fase definida)
+
+- Preço médio do combustível automático por região (ANP)
+- Rotas com várias entregas (roteirização)
+- Integração com abastecimento e manutenção da frota
+- Alerta de manutenção preventiva por km
