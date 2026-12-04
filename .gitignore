@@ -1,0 +1,16 @@
+# Instaladores grandes (baixar de novo pela origem indicada em dependencias/README.md)
+dependencias/*.exe
+
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+packages/
+
+# Segredos e dados locais
+*.env
+segredo.bin
+config.json
