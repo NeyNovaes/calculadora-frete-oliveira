@@ -39,6 +39,8 @@ description: Regras de desenvolvimento da Calculadora de Custos de Viagem da Oli
 - Nomes de domínio em **português** (`ParametrosViagem`, `CustoCombustivel`). Textos para o usuário em pt-BR.
 
 ## Critério de entrega (obrigatório)
+Atalho para os passos 1 a 4: `powershell -ExecutionPolicy Bypass -File ferramentaserificar.ps1` (deve terminar em `APROVADO`). O CI do GitHub está parado por cobrança da conta, então este script é a verificação oficial.
+
 1. `dotnet build CalculadoraViagem.sln -c Release`: **0 erros e 0 avisos**.
 2. `dotnet test CalculadoraViagem.sln -c Release --no-build`: todos os testes passando.
 3. `src/CalculadoraViagem.App/bin/Release/net48/` sem nenhum `.dll`.
@@ -59,7 +61,9 @@ description: Regras de desenvolvimento da Calculadora de Custos de Viagem da Oli
 - **API do GitHub por `curl` no Windows:** acentos na linha de comando corrompem o JSON. Grave o corpo num arquivo UTF-8 e envie com `--data-binary @arquivo`.
 - **Windows 7:**
   - forçar TLS 1.2 (já está em `App.OnStartup`);
-  - sem .NET 4.8, o app mostra um aviso apontando para `dependencias/`.
+  - sem .NET 4.8, o app mostra um aviso apontando para `dependencias/`;
+  - não há PC nem VM com Windows 7: o usuário testa manualmente na Fase 6. Não afirme compatibilidade sem esse teste.
+- **Scripts `.ps1` com acento:** grave em UTF-8 **com BOM**, senão o PowerShell 5.1 mostra os acentos quebrados.
 
 ## Comunicação
 - Português do Brasil.
