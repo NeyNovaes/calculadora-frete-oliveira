@@ -8,8 +8,8 @@ namespace CalculadoraViagem.Core.Abstracoes
     {
         string Gerar(ParametrosViagem parametros, ResultadoCalculo resultado, DateTime data,
             string origem, string destino, bool versaoCliente);
-    
-            void ExportarPdf(ParametrosViagem parametros, ResultadoCalculo resultado, DateTime data,
-                string origem, string destino, bool versaoCliente, string caminho);
+
+        void ExportarPdf(ParametrosViagem parametros, ResultadoCalculo resultado, DateTime data,
+            string origem, string destino, bool versaoCliente, string caminho);
     }
 }
