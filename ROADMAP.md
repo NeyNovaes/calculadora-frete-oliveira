@@ -88,14 +88,16 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 
 **DoD:** estimativa completa digitando a distância; testes dos ViewModels passando. ✅ Exemplo 1 digitado na tela dá R$ 1.236,28; 69 testes do App (ViewModels, leitura de números, config.json) e 89 do Core; janelas conferidas por captura de tela no Windows 11.
 
-## ⬜ Fase 4 — Integração Google Maps · `v0.4.0`
+## 🟨 Fase 4 — Integração Google Maps · `v0.4.0`
 
-- [ ] Tela de configuração da chave da API (guardada criptografada com DPAPI)
-- [ ] Sugestões de endereço (Places Autocomplete, Brasil) ao digitar origem/destino
-- [ ] Rota (Routes API): distância, duração e pedágio estimado
-- [ ] TLS 1.2 forçado (necessário no Windows 7)
-- [ ] Botão "Ver rota no Google Maps" (abre o navegador)
-- [ ] Erros, tempo limite e queda automática para km manual (RN-09)
+- [x] Tela de configuração da chave da API (guardada criptografada com DPAPI)
+- [x] Sugestões de endereço (Places Autocomplete, Brasil) ao digitar origem/destino
+- [x] Rota (Routes API): distância, duração e pedágio estimado
+- [x] TLS 1.2 forçado (necessário no Windows 7)
+- [x] Botão "Ver rota no Google Maps" (abre o navegador)
+- [x] Erros, tempo limite e queda automática para km manual (RN-09)
+- [ ] Teste com chave real: rota entre duas cidades da empresa e conferência do pedágio do Google no Brasil
+- [ ] Teste no Windows 7 (usuário, Fase 6)
 
 **DoD:** rota entre duas cidades reais calculada no Windows 7 e no 10/11; sem internet o app continua no modo manual.
 

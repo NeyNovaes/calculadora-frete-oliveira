@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Threading;
 using CalculadoraViagem.App.Infraestrutura;
+using CalculadoraViagem.App.Infraestrutura.Google;
 using CalculadoraViagem.App.Infraestrutura.Persistencia;
 using CalculadoraViagem.App.ViewModels;
 using CalculadoraViagem.App.Views;
@@ -52,8 +53,10 @@ namespace CalculadoraViagem.App
             var versao = Assembly.GetExecutingAssembly().GetName().Version;
             var textoVersao = "v" + versao.Major + "." + versao.Minor + "." + versao.Build;
             var textoAmbiente = ambiente.SistemaOperacional + (ambiente.Sistema64Bits ? " · 64 bits" : " · 32 bits");
-            var dialogos = new DialogosWpf(PastasAplicativo.Raiz, textoVersao, textoAmbiente);
-            var viewModel = new MainViewModel(repositorio, dialogos);
+            var segredo = new SegredoDpapi(PastasAplicativo.Raiz, _logger.Erro);
+            var rotas = new GoogleRotaService(segredo.LerChaveGoogle, _logger.Erro);
+            var dialogos = new DialogosWpf(PastasAplicativo.Raiz, textoVersao, textoAmbiente, segredo, rotas);
+            var viewModel = new MainViewModel(repositorio, dialogos, rotas);
 
             var janela = new MainWindow { DataContext = viewModel };
             janela.Closing += (s, args) => viewModel.LembrarPrecos();

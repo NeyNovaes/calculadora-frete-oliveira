@@ -79,6 +79,25 @@
                     <TextBlock Grid.Row="10" Grid.Column="2" Style="{StaticResource Unidade}" Text="%" />
                 </Grid>
             </TabItem>
+            <TabItem Header="Google">
+                <StackPanel Margin="10">
+                    <TextBlock Text="{Binding SituacaoChave}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <TextBlock Style="{StaticResource Rotulo}" Text="Nova chave da API do Google" Margin="0,0,0,4" />
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="_Testar" Command="{Binding TestarChaveCommand}" Margin="6,0,0,0" />
+                        <TextBox Text="{Binding NovaChave, UpdateSourceTrigger=PropertyChanged}" FontFamily="Consolas" />
+                    </DockPanel>
+                    <TextBlock Text="{Binding MensagemChave}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                    <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Margin="0,10,0,0"
+                               Text="A chave fica gravada criptografada neste computador, para este usuário do Windows. Ela não vai para o config.json." />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button Content="Onde criar a chave" Command="{Binding AjudaChaveCommand}" />
+                        <Button Content="Remover chave" Command="{Binding RemoverChaveCommand}" Margin="6,0,0,0" />
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Margin="0,10,0,0"
+                               Text="Sem chave, a calculadora funciona normalmente: basta digitar a distância." />
+                </StackPanel>
+            </TabItem>
             <TabItem Header="Sobre">
                 <StackPanel Margin="10">
                     <TextBlock FontWeight="SemiBold" Text="Calculadora de Custos de Viagem — Oliveira" />

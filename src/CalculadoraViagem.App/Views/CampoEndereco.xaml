@@ -1,0 +1,17 @@
+<UserControl x:Class="CalculadoraViagem.App.Views.CampoEndereco"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Campo com sugestões do Google (UC-02). DataContext = EnderecoViewModel. -->
+    <Grid>
+        <TextBox x:Name="Caixa" Text="{Binding Texto, UpdateSourceTrigger=PropertyChanged}"
+                 PreviewKeyDown="AoTeclarNaCaixa" />
+        <Popup x:Name="Janela" IsOpen="{Binding ListaAberta, Mode=TwoWay}" StaysOpen="False"
+               PlacementTarget="{Binding ElementName=Caixa}" Placement="Bottom" AllowsTransparency="True">
+            <Border Background="{StaticResource PincelPainel}" BorderBrush="{StaticResource PincelBorda}" BorderThickness="1"
+                    MinWidth="{Binding ActualWidth, ElementName=Caixa}" MaxWidth="460">
+                <ListBox x:Name="Lista" ItemsSource="{Binding Sugestoes}" DisplayMemberPath="Texto" MaxHeight="220"
+                         BorderThickness="0" KeyDown="AoTeclarNaLista" PreviewMouseLeftButtonUp="AoClicarNaLista" />
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

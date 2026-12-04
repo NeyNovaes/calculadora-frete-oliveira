@@ -1,24 +1,39 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Input;
 using CalculadoraViagem.App.Infraestrutura;
 using CalculadoraViagem.App.Infraestrutura.Mvvm;
+using CalculadoraViagem.Core.Abstracoes;
 using CalculadoraViagem.Core.Modelos;
 using CalculadoraViagem.Core.Validacao;
 
 namespace CalculadoraViagem.App.ViewModels
 {
     /// <summary>
-    /// Janela "Configurações" (UC-05; docs/09, seção 4), aba de valores padrão e aba "Sobre".
-    /// A aba Google entra na Fase 4.
+    /// Janela "Configurações" (UC-05; docs/09, seção 4): valores padrão, chave do Google e "Sobre".
     /// </summary>
     public sealed class ConfiguracoesViewModel : ViewModelComErros
     {
-        private readonly Configuracao _config;
+        public const string UrlAjudaChave = "https://console.cloud.google.com/google/maps-apis/credentials";
 
-        public ConfiguracoesViewModel(Configuracao config, string pastaDados, string versao, string ambiente)
+        private readonly Configuracao _config;
+        private readonly ISegredoService _segredo;
+        private readonly IRotaService _rotas;
+        private string _novaChave, _mensagemChave, _chaveAtual;
+        private bool _removerChave, _testando;
+
+        public ConfiguracoesViewModel(Configuracao config, string pastaDados, string versao, string ambiente,
+            ISegredoService segredo, IRotaService rotas, Action<string> abrirUrl)
         {
             _config = config;
+            _segredo = segredo;
+            _rotas = rotas;
+            _chaveAtual = segredo.LerChaveGoogle();
+            TestarChaveCommand = new RelayCommand(() => { var t = TestarChaveAsync(); }, () => !_testando && !string.IsNullOrWhiteSpace(_novaChave));
+            RemoverChaveCommand = new RelayCommand(RemoverChave, () => _chaveAtual != null && !_removerChave);
+            AjudaChaveCommand = new RelayCommand(() => abrirUrl(UrlAjudaChave));
             PastaDados = pastaDados;
             Versao = versao;
             Ambiente = ambiente;
@@ -44,6 +59,64 @@ namespace CalculadoraViagem.App.ViewModels
         public ICommand SalvarCommand { get; }
 
         public ICommand CancelarCommand { get; }
+
+        public ICommand TestarChaveCommand { get; }
+
+        public ICommand RemoverChaveCommand { get; }
+
+        public ICommand AjudaChaveCommand { get; }
+
+        /// <summary>Chave nova colada pelo usuário (gravada só ao Salvar).</summary>
+        public string NovaChave
+        {
+            get { return _novaChave; }
+            set
+            {
+                if (Set(ref _novaChave, value)) MensagemChave = null;
+            }
+        }
+
+        /// <summary>Ex.: "Chave configurada (termina em …x9Qa)". Nunca mostra a chave inteira.</summary>
+        public string SituacaoChave
+        {
+            get
+            {
+                if (_removerChave) return "A chave será removida ao salvar.";
+                if (_chaveAtual == null) return "Nenhuma chave configurada: a distância é digitada à mão.";
+                var fim = _chaveAtual.Length > 4 ? _chaveAtual.Substring(_chaveAtual.Length - 4) : string.Empty;
+                return "Chave configurada (termina em …" + fim + ").";
+            }
+        }
+
+        public string MensagemChave { get { return _mensagemChave; } private set { Set(ref _mensagemChave, value); } }
+
+        public bool Testando { get { return _testando; } private set { Set(ref _testando, value); } }
+
+        public async Task TestarChaveAsync()
+        {
+            Testando = true;
+            MensagemChave = "Testando…";
+            try
+            {
+                await _rotas.TestarChaveAsync(_novaChave, CancellationToken.None);
+                MensagemChave = "Chave OK: sugestões e rotas funcionando. Clique em Salvar.";
+            }
+            catch (FalhaRotaException e)
+            {
+                MensagemChave = e.Message;
+            }
+            finally
+            {
+                Testando = false;
+            }
+        }
+
+        private void RemoverChave()
+        {
+            _removerChave = true;
+            NovaChave = string.Empty;
+            OnPropertyChanged(nameof(SituacaoChave));
+        }
 
         public string PastaDados { get; }
 
@@ -89,8 +162,16 @@ namespace CalculadoraViagem.App.ViewModels
             if (pessoas.HasValue && pessoas.Value != decimal.Truncate(pessoas.Value))
                 Adicionar(erros, nameof(PessoasPorQuarto), Numeros.MensagemInteiro);
 
+            var chave = (_novaChave ?? string.Empty).Trim();
+            if (chave.Length > 0 && chave.IndexOfAny(new[] { ' ', '\t', '\r', '\n' }) >= 0)
+                Adicionar(erros, nameof(NovaChave), "A chave não tem espaços. Copie de novo do Google Cloud.");
+
             DefinirErros(erros);
             if (erros.Count > 0) return;
+
+            // Chave nova é gravada mesmo sem teste (o teste é recomendado, não obrigatório)
+            if (chave.Length > 0) _segredo.SalvarChaveGoogle(chave);
+            else if (_removerChave) _segredo.SalvarChaveGoogle(null);
 
             _config.CidadeSede = (CidadeSede ?? string.Empty).Trim();
             DefinirPreco(Combustivel.Gasolina, gasolina);

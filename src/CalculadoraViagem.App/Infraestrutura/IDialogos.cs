@@ -23,5 +23,8 @@ namespace CalculadoraViagem.App.Infraestrutura
         bool Confirmar(string mensagem);
 
         void Avisar(string mensagem);
+
+        /// <summary>Abre o endereço no navegador padrão.</summary>
+        void AbrirUrl(string url);
     }
 }

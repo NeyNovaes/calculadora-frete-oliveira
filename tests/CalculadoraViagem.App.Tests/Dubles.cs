@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 using CalculadoraViagem.App.Infraestrutura;
 using CalculadoraViagem.Core.Abstracoes;
 using CalculadoraViagem.Core.Modelos;
@@ -59,10 +61,62 @@ namespace CalculadoraViagem.App.Tests
         }
 
         public void Avisar(string mensagem) => Avisos.Add(mensagem);
+
+        public List<string> UrlsAbertas = new List<string>();
+
+        public void AbrirUrl(string url) => UrlsAbertas.Add(url);
+    }
+
+    /// <summary>Serviço de rotas programável; responde na hora (tarefas já concluídas).</summary>
+    internal sealed class RotasFalsas : IRotaService
+    {
+        public bool Disponivel { get; set; } = true;
+        public Func<string, IList<SugestaoEndereco>> AoSugerir = t => new List<SugestaoEndereco>();
+        public Func<SugestaoEndereco, SugestaoEndereco, Rota> AoCalcular = (o, d) => new Rota { DistanciaIdaKm = 300m };
+        public Action<string> AoTestar = c => { };
+        public List<string> TextosSugeridos = new List<string>();
+        public List<string> Tokens = new List<string>();
+        public int Rotas;
+
+        public Task<IList<SugestaoEndereco>> SugerirAsync(string texto, string tokenSessao, CancellationToken ct)
+        {
+            TextosSugeridos.Add(texto);
+            Tokens.Add(tokenSessao);
+            return Task.FromResult(AoSugerir(texto));
+        }
+
+        public Task<Rota> CalcularRotaAsync(SugestaoEndereco origem, SugestaoEndereco destino, CancellationToken ct)
+        {
+            Rotas++;
+            return Task.FromResult(AoCalcular(origem, destino));
+        }
+
+        public Task TestarChaveAsync(string chave, CancellationToken ct)
+        {
+            AoTestar(chave);
+            return Task.FromResult(0);
+        }
+    }
+
+    internal sealed class SegredoFalso : ISegredoService
+    {
+        public string Chave;
+        public int Gravacoes;
+
+        public string LerChaveGoogle() => Chave;
+
+        public void SalvarChaveGoogle(string chave)
+        {
+            Chave = string.IsNullOrWhiteSpace(chave) ? null : chave;
+            Gravacoes++;
+        }
     }
 
     internal static class Fabrica
     {
+        /// <summary>Espera do debounce que termina na hora.</summary>
+        public static Task SemEspera(TimeSpan t, CancellationToken ct) => Task.FromResult(0);
+
         /// <summary>Picape do Exemplo 1 (docs/05): 11 km/L, 15% de perda, R$ 0,35/km, 650 kg.</summary>
         public static Veiculo Picape()
         {

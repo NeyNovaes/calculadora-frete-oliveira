@@ -17,6 +17,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\CalculadoraViagem.App\CalculadoraViagem.App.csproj" />
     <ProjectReference Include="..\..\src\CalculadoraViagem.Core\CalculadoraViagem.Core.csproj" />
   </ItemGroup>

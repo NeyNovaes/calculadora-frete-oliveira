@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using CalculadoraViagem.App.ViewModels;
 using CalculadoraViagem.Core.Modelos;
@@ -9,13 +10,14 @@ namespace CalculadoraViagem.App.Tests
     {
         private readonly RepositorioFalso _repo;
         private readonly DialogosFalsos _dialogos = new DialogosFalsos();
+        private readonly RotasFalsas _rotas = new RotasFalsas();
 
         public MainViewModelTests()
         {
             _repo = new RepositorioFalso(Fabrica.Config(Fabrica.Picape(), Fabrica.Caminhao()));
         }
 
-        private MainViewModel Criar() => new MainViewModel(_repo, _dialogos);
+        private MainViewModel Criar() => new MainViewModel(_repo, _dialogos, _rotas, () => new DateTime(2026, 12, 4, 14, 32, 0), Fabrica.SemEspera);
 
         private static VeiculoItemViewModel Item(MainViewModel vm, string nome) => vm.Veiculos.Single(v => v.Nome == nome);
 
@@ -250,7 +252,7 @@ namespace CalculadoraViagem.App.Tests
             var strada = Fabrica.Picape();
             strada.KmPorLitroVazio = 0m;
             var repo = new RepositorioFalso(Fabrica.Config(strada));
-            var vm = new MainViewModel(repo, _dialogos);
+            var vm = new MainViewModel(repo, _dialogos, _rotas);
             DigitarExemplo1(vm);
 
             Assert.False(vm.TemResultado);
@@ -263,7 +265,7 @@ namespace CalculadoraViagem.App.Tests
         {
             var inativo = Fabrica.Caminhao();
             inativo.Ativo = false;
-            var vm = new MainViewModel(new RepositorioFalso(Fabrica.Config(Fabrica.Picape(), inativo)), _dialogos);
+            var vm = new MainViewModel(new RepositorioFalso(Fabrica.Config(Fabrica.Picape(), inativo)), _dialogos, _rotas);
 
             Assert.Single(vm.Veiculos);
         }

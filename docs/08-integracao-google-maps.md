@@ -50,7 +50,9 @@ X-Goog-FieldMask: routes.distanceMeters,routes.duration,routes.travelAdvisory.to
 
 - `distanceMeters ÷ 1000` → `DistanciaIdaKm`
 - `duration` (ex.: `"20400s"`) → `DuracaoIda`
-- `travelAdvisory.tollInfo.estimatedPrice[]` (moeda BRL) → `PedagioIdaEstimado`, se existir
+- `travelAdvisory.tollInfo.estimatedPrice[]` (moeda BRL, somando as praças) → `PedagioIdaEstimado`
+  - sem `tollInfo`: o Google não espera pedágio → R$ 0,00;
+  - `tollInfo` sem preço: há pedágio, mas o valor é desconhecido → o campo fica como o usuário digitou.
 
 > ⚠️ **Pedágio:** a estimativa de pedágio do Google depende de cobertura por país/região e vale para **veículo de passeio** (o próprio Google avisa que pode diferir para veículos comerciais). Por isso cada veículo tem um multiplicador de pedágio (RN-07). **Validar na Fase 4** se as rotas brasileiras retornam o valor. Se não, o campo continua manual. Para caminhões, sempre conferir à mão.
 

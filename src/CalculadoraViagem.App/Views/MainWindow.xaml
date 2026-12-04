@@ -1,6 +1,7 @@
 <Window x:Class="CalculadoraViagem.App.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:CalculadoraViagem.App.Views"
         Title="{Binding Titulo}"
         Icon="/CalculadoraViagem;component/Recursos/icone.ico"
         Style="{StaticResource JanelaPadrao}"
@@ -78,9 +79,9 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <TextBlock Style="{StaticResource Rotulo}" Text="Origem" />
-                            <TextBox Grid.Column="1" Text="{Binding Origem, UpdateSourceTrigger=PropertyChanged}" />
+                            <v:CampoEndereco Grid.Column="1" DataContext="{Binding Origem}" />
                             <TextBlock Grid.Column="2" Style="{StaticResource Rotulo}" Text="Destino" Margin="12,0,6,0" />
-                            <TextBox Grid.Column="3" Text="{Binding Destino, UpdateSourceTrigger=PropertyChanged}" />
+                            <v:CampoEndereco Grid.Column="3" DataContext="{Binding Destino}" />
                         </Grid>
                         <StackPanel Style="{StaticResource Linha}">
                             <TextBlock Style="{StaticResource Rotulo}" Text="Distância de ida *" />
@@ -90,8 +91,39 @@
                             <TextBox Style="{StaticResource Numero}" Text="{Binding KmExtras, UpdateSourceTrigger=PropertyChanged}" />
                             <TextBlock Style="{StaticResource Unidade}" Text="km" />
                         </StackPanel>
-                        <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11"
-                                   Text="Cálculo sempre de ida e volta: a volta tem a mesma distância da ida." />
+                        <TextBlock FontSize="11" Text="{Binding InfoRota}" Margin="0,0,0,3">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource TextoSecundario}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding InfoRota}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <Border Background="{StaticResource PincelFundoAlerta}" CornerRadius="3" Padding="6,3" Margin="0,0,0,4">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding MensagemRota}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <TextBlock Text="{Binding MensagemRota}" Foreground="{StaticResource PincelAlerta}" TextWrapping="Wrap" FontSize="11" />
+                        </Border>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                <Button Content="Tentar de novo" Command="{Binding TentarRotaCommand}" Padding="6,1" MinWidth="0" FontSize="11"
+                                        ToolTip="Consultar o Google de novo" />
+                                <Button Content="Ver rota no Google Maps" Command="{Binding VerRotaCommand}" Padding="6,1" MinWidth="0"
+                                        FontSize="11" Margin="6,0,0,0" ToolTip="Abre a rota no navegador (gratuito)" />
+                            </StackPanel>
+                            <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" VerticalAlignment="Center"
+                                       Text="Sempre ida e volta (volta = ida)." />
+                        </DockPanel>
 
                         <DockPanel Margin="0,10,0,6">
                             <Button DockPanel.Dock="Right" Content="+ Cadastrar" Command="{Binding CadastrarVeiculoCommand}"
@@ -189,6 +221,7 @@
                             <TextBlock Style="{StaticResource Unidade}" Text="h por funcionário  ×  R$" Margin="4,0,6,0" />
                             <TextBox Style="{StaticResource Numero}" Text="{Binding ValorHoraExtra, UpdateSourceTrigger=PropertyChanged}" />
                             <TextBlock Style="{StaticResource Unidade}" Text="por hora" />
+                            <TextBlock Style="{StaticResource Unidade}" Text="{Binding DuracaoIdaTexto}" />
                         </StackPanel>
 
                         <TextBlock Style="{StaticResource Secao}" Text="EXTRAS E MARGENS" />
