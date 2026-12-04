@@ -2,12 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.IO;
 using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using CalculadoraViagem.App.Infraestrutura;
 using CalculadoraViagem.App.Infraestrutura.Mvvm;
+using CalculadoraViagem.App.Infraestrutura.Exportacao;
 using CalculadoraViagem.Core;
 using CalculadoraViagem.Core.Abstracoes;
 using CalculadoraViagem.Core.Exportacao;
@@ -106,7 +108,7 @@ namespace CalculadoraViagem.App.ViewModels
             _repositorio = repositorio;
             _dialogos = dialogos;
             _rotas = rotas;
-            _exportador = exportador ?? new ResumoTexto();
+            _exportador = exportador ?? new PdfExportService();
             _agora = agora ?? (() => DateTime.Now);
             _config = repositorio.Carregar();
 
@@ -120,6 +122,8 @@ namespace CalculadoraViagem.App.ViewModels
             TentarRotaCommand = new RelayCommand(() => { var t = CalcularRotaAsync(); }, () => Origem.Escolhido != null && Destino.Escolhido != null && !_calculandoRota);
             CopiarResumoCommand = new RelayCommand(CopiarResumo, () => TemResultado);
             AbrirWhatsAppCommand = new RelayCommand(AbrirWhatsApp, () => TemResultado);
+            ExportarPdfCommand = new RelayCommand(ExportarPdf, () => TemResultado);
+            ImprimirCommand = new RelayCommand(Imprimir, () => TemResultado);
 
             Veiculos = new ObservableCollection<VeiculoItemViewModel>();
             NovaCommand = new RelayCommand(Nova);
@@ -177,6 +181,10 @@ namespace CalculadoraViagem.App.ViewModels
         public ICommand CopiarResumoCommand { get; }
 
         public ICommand AbrirWhatsAppCommand { get; }
+
+        public ICommand ExportarPdfCommand { get; }
+
+        public ICommand ImprimirCommand { get; }
 
         /// <summary>Há chave do Google configurada.</summary>
         public bool RotaAutomatica => _rotas.Disponivel;
@@ -527,6 +535,37 @@ namespace CalculadoraViagem.App.ViewModels
             var texto = _exportador.Gerar(_parametros, _resultado, _agora(), Origem.Texto, Destino.Texto, true);
             _dialogos.AbrirUrl("https://wa.me/?text=" + Uri.EscapeDataString(texto));
             Status = "WhatsApp aberto no navegador.";
+        }
+
+        private void ExportarPdf()
+        {
+            if (_parametros == null || _resultado == null) return;
+
+            var data = _agora();
+            var destino = (Destino.Texto ?? string.Empty).Trim();
+            var nomeDestino = string.Concat(destino.Split(Path.GetInvalidFileNameChars()))
+                .Replace(" ", "-");
+            if (string.IsNullOrWhiteSpace(nomeDestino)) nomeDestino = "Destino";
+            var nomeSugerido = "Estimativa-" + data.ToString("yyyyMMdd-HHmm", Numeros.PtBr) +
+                "-" + nomeDestino + ".pdf";
+
+            var caminho = _dialogos.EscolherArquivoPdf(nomeSugerido);
+            if (string.IsNullOrWhiteSpace(caminho)) return;
+
+            var versaoCliente = _dialogos.Confirmar("Deseja gerar a versão para o cliente (sem custos internos e lucro)?");
+            _exportador.ExportarPdf(_parametros, _resultado, data, Origem.Texto, Destino.Texto,
+                versaoCliente, caminho);
+            Status = "PDF salvo em: " + caminho;
+
+            if (_dialogos.PerguntarAbrirArquivo(caminho))
+                _dialogos.AbrirUrl("file:///" + caminho.Replace("\\", "/"));
+        }
+
+        private void Imprimir()
+        {
+            if (_parametros == null || _resultado == null) return;
+            _dialogos.ImprimirResumo(_parametros, _resultado, _agora(), Origem.Texto, Destino.Texto);
+            Status = "Resumo enviado para impressão.";
         }
 
         public static string UrlGoogleMaps(EnderecoViewModel origem, EnderecoViewModel destino)

@@ -92,6 +92,39 @@ namespace CalculadoraViagem.App.Tests
         }
 
         [Fact]
+        public void Pdf_cancelado_nao_grava_e_nao_mostra_status()
+        {
+            var vm = Criar();
+            DigitarExemplo1(vm);
+            _dialogos.CaminhoPdfEscolhido = null;
+
+            vm.ExportarPdfCommand.Execute(null);
+
+            Assert.DoesNotContain("PDF salvo", vm.Status);
+            Assert.NotNull(_dialogos.NomeSugeridoPdf);
+            Assert.EndsWith(".pdf", _dialogos.NomeSugeridoPdf);
+        }
+
+        [Fact]
+        public void Pdf_gravado_mostra_status_com_caminho()
+        {
+            var exportador = new ExportadorFalso();
+            var vm = new MainViewModel(_repo, _dialogos, _rotas,
+                () => new DateTime(2026, 12, 4, 14, 32, 0), Fabrica.SemEspera, exportador);
+            DigitarExemplo1(vm);
+            vm.Destino.Texto = "Cliente";
+            _dialogos.CaminhoPdfEscolhido = @"C:\temp\Estimativa.pdf";
+            _dialogos.RespostaConfirmar = true;
+
+            vm.ExportarPdfCommand.Execute(null);
+
+            Assert.Equal(1, exportador.ChamadasPdf);
+            Assert.True(exportador.VersaoCliente);
+            Assert.Equal(@"C:\temp\Estimativa.pdf", exportador.Caminho);
+            Assert.Equal("PDF salvo em: C:\\temp\\Estimativa.pdf", vm.Status);
+        }
+
+        [Fact]
         public void Abre_com_padroes_e_hotel_e_alimentacao_vazios()
         {
             var vm = Criar();

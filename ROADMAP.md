@@ -105,7 +105,7 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 
 Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do repositório; regras em `.github/copilot-instructions.md`.
 
-- [ ] Exportar PDF do resumo
+- [x] Exportar PDF do resumo e imprimir
 - [x] Copiar resumo em texto · Enviar por WhatsApp (abre `wa.me` no navegador)
 - [ ] Imprimir
 - [ ] Comparar dois cenários lado a lado

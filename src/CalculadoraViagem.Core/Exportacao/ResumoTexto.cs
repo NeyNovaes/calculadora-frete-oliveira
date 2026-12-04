@@ -7,7 +7,7 @@ using CalculadoraViagem.Core.Modelos;
 namespace CalculadoraViagem.Core.Exportacao
 {
     /// <summary>Gera o resumo textual conforme docs/09-interface.md, seção 7.</summary>
-    public sealed class ResumoTexto : IExportService
+    public sealed class ResumoTexto
     {
         private static readonly CultureInfo PtBr = new CultureInfo("pt-BR");
 

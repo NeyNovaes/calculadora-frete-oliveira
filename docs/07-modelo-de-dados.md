@@ -185,6 +185,8 @@ public interface IExportService
 {
     string Gerar(ParametrosViagem p, ResultadoCalculo r, DateTime data,
         string origem, string destino, bool versaoCliente);
+    void ExportarPdf(ParametrosViagem p, ResultadoCalculo r, DateTime data,
+        string origem, string destino, bool versaoCliente, string caminho);
 }
 ```
 

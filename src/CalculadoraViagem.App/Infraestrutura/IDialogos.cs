@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System;
 using CalculadoraViagem.Core.Modelos;
 
 namespace CalculadoraViagem.App.Infraestrutura
@@ -29,5 +30,15 @@ namespace CalculadoraViagem.App.Infraestrutura
 
         /// <summary>Copia o texto para a área de transferência do Windows.</summary>
         void CopiarTexto(string texto);
+
+        /// <summary>Abre o diálogo para salvar PDF e retorna o caminho escolhido; null cancela.</summary>
+        string EscolherArquivoPdf(string nomeSugerido);
+
+        /// <summary>Pergunta se o arquivo recém-gerado deve ser aberto.</summary>
+        bool PerguntarAbrirArquivo(string caminho);
+
+        /// <summary>Imprime o resumo pela impressora escolhida pelo usuário.</summary>
+        void ImprimirResumo(ParametrosViagem parametros, ResultadoCalculo resultado, DateTime data,
+            string origem, string destino);
     }
 }

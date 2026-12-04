@@ -7,6 +7,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ## [Não lançado]
 
 ### Adicionado
+- Fase 5.2: exportação PDF com PDFsharp-MigraDoc, SaveFileDialog em Documentos/Estimativas de Viagem, opção de abrir o arquivo e impressão pelo PrintDialog/FlowDocument no Windows 7+. Testes do PDF incluem os totais R$ 1.236,28 e R$ 1.359,91 do Exemplo 1.
 - Fase 5.1: resumo textual completo da estimativa, versão para o cliente, botão Copiar (Ctrl+Shift+C) e envio pelo WhatsApp Web/Desktop. `IExportService` e `ResumoTexto` ficam no Core puro, testados pelo CT-29.
 - Rota automática pelo Google (Fase 4): sugestões de endereço ao digitar origem e destino (a partir de 3 letras, 300 ms após a última tecla), distância, tempo de direção e pedágio da ida preenchidos sozinhos, cache das rotas na sessão.
 - Botão "Ver rota no Google Maps" (abre o navegador, sem custo) e botão "Tentar de novo".
