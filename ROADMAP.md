@@ -61,20 +61,20 @@ gantt
 
 **DoD:** `.exe` único gerado e aberto com sucesso no Windows 10/11, com `ferramentas/verificar.ps1` aprovado. (Windows 7 e CI no GitHub ficam pendentes, por decisão do usuário em 04/12/2026.)
 
-## ⬜ Fase 2 — Motor de cálculo (Core) · `v0.2.0`
+## ✅ Fase 2 — Motor de cálculo (Core) · `v0.2.0`
 
 Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 
-- [ ] Modelos `ParametrosViagem`, `Veiculo`, `ResultadoCalculo`
-- [ ] Validação das entradas com mensagens em português
-- [ ] Cálculo por categoria: combustível (com carga, RN-19), pedágio (multiplicador), hospedagem, alimentação, horas extras, desgaste, extras, contingência
-- [ ] Noites e quartos (RN-03, RN-04) · Alertas e bloqueios (RN-13, RN-17)
-- [ ] Preço ao cliente e lucro (RN-16)
-- [ ] Indicadores: por km, por funcionário, por dia
-- [ ] `decimal` e arredondamento oficial (RN-10)
-- [ ] Testes com os exemplos de [docs/05-regras-de-calculo.md](docs/05-regras-de-calculo.md)
+- [x] Modelos `ParametrosViagem`, `Veiculo`, `ResultadoCalculo` (+ `DetalheVeiculo` por veículo)
+- [x] Validação das entradas com mensagens em português (`ValidadorParametros`)
+- [x] Cálculo por categoria: combustível (com carga, RN-19), pedágio (multiplicador), hospedagem, alimentação, horas extras, desgaste, extras, contingência
+- [x] Noites e quartos (RN-03, RN-04) · Alertas e bloqueios (RN-13, RN-17)
+- [x] Preço ao cliente e lucro (RN-16) · Sugestões por categoria (RN-18) · Carga padrão por tipo de viagem
+- [x] Indicadores: por km, por funcionário, por dia
+- [x] `decimal` e arredondamento oficial (RN-10)
+- [x] Testes com os exemplos de [docs/05-regras-de-calculo.md](docs/05-regras-de-calculo.md): 83 testes; mutações no arredondamento e nos km são detectadas
 
-**DoD:** cobertura ≥ 95% no Core; os exemplos oficiais batem ao centavo.
+**DoD:** cobertura ≥ 95% no Core; os exemplos oficiais batem ao centavo. ✅ 95,5% de linhas (100% das executáveis), 98,5% de ramos; Exemplos 1–4 ao centavo.
 
 ## ⬜ Fase 3 — Janela WPF com km manual · `v0.3.0`
 

@@ -39,7 +39,7 @@ description: Regras de desenvolvimento da Calculadora de Custos de Viagem da Oli
 - Nomes de domínio em **português** (`ParametrosViagem`, `CustoCombustivel`). Textos para o usuário em pt-BR.
 
 ## Critério de entrega (obrigatório)
-Atalho para os passos 1 a 4: `powershell -ExecutionPolicy Bypass -File ferramentaserificar.ps1` (deve terminar em `APROVADO`). O CI do GitHub está parado por cobrança da conta, então este script é a verificação oficial.
+Atalho para os passos 1 a 4: `powershell -ExecutionPolicy Bypass -File ferramentas\verificar.ps1` (deve terminar em `APROVADO`). O CI do GitHub está parado por cobrança da conta, então este script é a verificação oficial.
 
 1. `dotnet build CalculadoraViagem.sln -c Release`: **0 erros e 0 avisos**.
 2. `dotnet test CalculadoraViagem.sln -c Release --no-build`: todos os testes passando.
@@ -51,6 +51,12 @@ Atalho para os passos 1 a 4: `powershell -ExecutionPolicy Bypass -File ferrament
    - o item no `ROADMAP.md`;
    - os `docs/` afetados.
 7. Fazer commit em Conventional Commits em português e terminar a mensagem com a linha de coautoria.
+
+## Testes: como provar que valem
+- Os exemplos oficiais ficam em `tests/.../ExemplosOficiais.cs`. Se o `docs/05` mudar, atualize os dois juntos.
+- Cobertura: `dotnet test tests/CalculadoraViagem.Core.Tests -c Release --collect:"XPlat Code Coverage"`. Meta ≥ 95% no Core. As linhas `const decimal` aparecem como não cobertas, o que é um artefato.
+- Teste que passa de primeira: faça uma **mutação** rápida na regra (ex.: `AwayFromZero` → `ToEven`), veja falhar e restaure.
+- Valores esperados vêm do documento, calculados à parte (Python `Decimal` com `ROUND_HALF_UP`), nunca copiados da saída do próprio código.
 
 ## Armadilhas já encontradas
 - **WPF:**

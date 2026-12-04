@@ -19,6 +19,14 @@ flowchart TB
 
 O CI roda unitários e integração a cada push. Os testes **não** chamam o Google de verdade.
 
+**Cobertura** (coverlet):
+
+```powershell
+dotnet test tests/CalculadoraViagem.Core.Tests -c Release --collect:"XPlat Code Coverage"
+```
+
+> As declarações `const decimal` aparecem como não cobertas no relatório. É um artefato: o compilador copia o valor para quem usa a constante. Fase 2: 95,5% das linhas no relatório bruto, 100% das linhas executáveis, 98,5% dos ramos.
+
 ## 2. Casos de teste do cálculo
 
 | ID | Regra | Cenário | Resultado esperado |

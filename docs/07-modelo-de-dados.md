@@ -60,7 +60,7 @@ classDiagram
     class ParametrosViagem {
         +TipoViagem Tipo
         +string Descricao
-        +Rota Rota
+        +decimal DistanciaIdaKm
         +decimal CargaIdaPercentual
         +decimal CargaVoltaPercentual
         +decimal KmExtras
@@ -103,8 +103,19 @@ classDiagram
         +decimal CustoPorKm
         +decimal CustoPorFuncionario
         +decimal CustoPorDia
+        +List~DetalheVeiculo~ Veiculos
         +List~string~ Alertas
     }
+
+    class DetalheVeiculo {
+        +string Nome
+        +decimal KmPorLitroIda
+        +decimal KmPorLitroVolta
+        +decimal Litros
+        +decimal CargaIdaKg
+        +decimal CustoCombustivel
+    }
+    ResultadoCalculo "1" --> "1..*" DetalheVeiculo
 
     class Configuracao {
         +int VersaoEsquema
@@ -122,7 +133,11 @@ classDiagram
     }
 
     class CalculadoraCustos {
+        <<static>>
         +ResultadoCalculo Calcular(ParametrosViagem p)
+        +decimal ConsumoComCarga(Veiculo v, decimal carga)
+        +int Noites(ParametrosViagem p)
+        +int Quartos(ParametrosViagem p)
     }
     class ValidadorParametros {
         +IList~ErroValidacao~ Validar(ParametrosViagem p)
@@ -132,7 +147,7 @@ classDiagram
         +string Mensagem
     }
 
-    ParametrosViagem "1" --> "1" Rota
+    Rota ..> ParametrosViagem : preenche DistanciaIdaKm (Fase 4)
     ParametrosViagem "1" --> "1..*" Veiculo
     ParametrosViagem --> TipoViagem
     ParametrosViagem --> TipoQuarto
