@@ -44,7 +44,7 @@ gantt
 
 **DoD:** regras de cálculo e exemplos aprovados por quem vai usar.
 
-## 🟨 Fase 1 — Setup e executável único · `v0.1.0`
+## ✅ Fase 1 — Setup e executável único · `v0.1.0`
 
 - [x] Repositório Git ([GitHub](https://github.com/NeyNovaes/calculadora-frete-oliveira)) + `.gitignore` + `.gitattributes`
 - [ ] Proteger a branch `main` no GitHub (em repositório privado exige plano pago; alternativa: disciplina de PR)
@@ -53,12 +53,13 @@ gantt
 - [x] Costura.Fody configurado → **um único `.exe`** (≈ 45 KB, sem DLLs ao lado)
 - [x] Ícone, nome, versão e informações do arquivo; manifesto (sem administrador, DPI por monitor, Windows 7–11)
 - [x] Inicialização: cultura pt-BR, TLS 1.2, aviso se faltar o .NET 4.8, log de erros em `%AppData%`
-- [x] CI (GitHub Actions `windows-latest`): build Release + testes + conferência de DLLs + `.exe` como artefato
+- [x] CI (GitHub Actions `windows-latest`): build Release + testes + conferência de DLLs + `.exe` como artefato. ⚠️ **Não executa** até a cobrança da conta GitHub ser regularizada (*Settings → Billing & plans*)
+- [x] Verificação local equivalente ao CI: `ferramentas/verificar.ps1` (build sem avisos, testes, executável único, abertura da janela)
 - [x] **Prova de execução no Windows 11**: `.exe` copiado sozinho abre a janela compacta
-- [ ] **Prova de execução no Windows 7 SP1** (VM ou PC real): pendente
+- [ ] ~~Prova de execução no Windows 7 SP1~~ → **adiada para a Fase 6** (teste manual do usuário; não há PC nem VM com Windows 7 agora)
 - [x] Skill do projeto em `.claude/skills/calculadora-viagem-dev`
 
-**DoD:** `.exe` único gerado pelo CI e aberto com sucesso no Windows 7 e 10/11.
+**DoD:** `.exe` único gerado e aberto com sucesso no Windows 10/11, com `ferramentas/verificar.ps1` aprovado. (Windows 7 e CI no GitHub ficam pendentes, por decisão do usuário em 04/12/2026.)
 
 ## ⬜ Fase 2 — Motor de cálculo (Core) · `v0.2.0`
 
@@ -111,7 +112,7 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 
 - [ ] Teste com o usuário real e 5 viagens já realizadas
 - [ ] Ajustes de usabilidade
-- [ ] Teste final em Windows 7 SP1, 10 e 11 (DPI 100%, 125%, 150%)
+- [ ] Teste final em Windows 7 SP1 (manual, pelo usuário), 10 e 11 (DPI 100%, 125%, 150%)
 - [ ] Manual do usuário (1 página) e nota de versão
 - [ ] Distribuição do `.exe` (pasta da rede ou pendrive)
 

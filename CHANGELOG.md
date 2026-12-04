@@ -24,6 +24,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - CI no GitHub Actions gerando o `.exe` como artefato.
 - ADR-0007: MVVM com base própria e testes só com xUnit.
 - Skill do projeto `calculadora-viagem-dev`.
+- Script `ferramentas/verificar.ps1`: verificação local equivalente ao CI.
 
 ### Removido
 - Alerta de limite de horas de direção (RN-14), pela resposta .
