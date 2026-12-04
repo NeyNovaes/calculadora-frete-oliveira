@@ -96,12 +96,14 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 - [x] TLS 1.2 forçado (necessário no Windows 7)
 - [x] Botão "Ver rota no Google Maps" (abre o navegador)
 - [x] Erros, tempo limite e queda automática para km manual (RN-09)
-- [ ] Teste com chave real: rota entre duas cidades da empresa e conferência do pedágio do Google no Brasil
+- [ ] Teste com chave real: rota entre duas cidades da empresa e conferência do pedágio do Google no Brasil — **pausado em 04/12/2026** pelo usuário: o Google recusou criar a conta de faturamento (erro detalhe de faturamento omitido). O código está na `main` e, sem chave, o programa segue no modo manual. Projeto no Google Cloud já criado: `identificador do projeto omitido`.
 - [ ] Teste no Windows 7 (usuário, Fase 6)
 
 **DoD:** rota entre duas cidades reais calculada no Windows 7 e no 10/11; sem internet o app continua no modo manual.
 
 ## ⬜ Fase 5 — Resumo e exportação · `v0.5.0`
+
+Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do repositório; regras em `.github/copilot-instructions.md`.
 
 - [ ] Exportar PDF do resumo
 - [ ] Copiar resumo em texto · Enviar por WhatsApp (abre `wa.me` no navegador)
