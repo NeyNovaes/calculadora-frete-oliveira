@@ -69,6 +69,47 @@ namespace CalculadoraViagem.App.Tests
         public List<string> TextosCopiados = new List<string>();
 
         public void CopiarTexto(string texto) => TextosCopiados.Add(texto);
+
+        public string CaminhoPdfEscolhido { get; set; }
+        public bool RespostaAbrirPdf = false;
+        public bool RespostaImprimir = false;
+        public string NomeSugeridoPdf;
+        public int ChamadasImprimir;
+
+        public string EscolherArquivoPdf(string nomeSugerido)
+        {
+            NomeSugeridoPdf = nomeSugerido;
+            return CaminhoPdfEscolhido;
+        }
+
+        public bool PerguntarAbrirArquivo(string caminho) => RespostaAbrirPdf;
+
+        public void ImprimirResumo(CalculadoraViagem.Core.Modelos.ParametrosViagem parametros,
+            ResultadoCalculo resultado, System.DateTime data, string origem, string destino)
+        {
+            ChamadasImprimir++;
+        }
+    }
+
+    internal sealed class ExportadorFalso : IExportService
+    {
+        public int ChamadasPdf;
+        public bool VersaoCliente;
+        public string Caminho;
+
+        public string Gerar(ParametrosViagem parametros, ResultadoCalculo resultado, System.DateTime data,
+            string origem, string destino, bool versaoCliente)
+        {
+            return "Resumo falso";
+        }
+
+        public void ExportarPdf(ParametrosViagem parametros, ResultadoCalculo resultado, System.DateTime data,
+            string origem, string destino, bool versaoCliente, string caminho)
+        {
+            ChamadasPdf++;
+            VersaoCliente = versaoCliente;
+            Caminho = caminho;
+        }
     }
 
     /// <summary>Serviço de rotas programável; responde na hora (tarefas já concluídas).</summary>

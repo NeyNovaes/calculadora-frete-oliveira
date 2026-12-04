@@ -160,3 +160,8 @@ Na Fase 5.1, **Copiar** envia esse modelo textual completo para a área de trans
 (Ctrl+Shift+C). **WhatsApp** abre `wa.me` com a versão para o cliente; os dois comandos
 ficam desabilitados sem um resultado válido. Após a ação, a barra de status mostra
 `Resumo copiado.` ou `WhatsApp aberto no navegador.`.
+
+Na Fase 5.2, **PDF** abre o `SaveFileDialog` na pasta `Documentos\Estimativas de Viagem`,
+com nome sugerido `Estimativa-AAAAMMDD-HHmm-<destino>.pdf`, oferece a versão para o cliente
+e pergunta se o arquivo deve ser aberto. **Imprimir** abre o `PrintDialog` WPF e envia um
+`FlowDocument` com o mesmo resumo. Ambos ficam desabilitados sem um resultado válido.

@@ -4,6 +4,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using Microsoft.Win32;
+using CalculadoraViagem.Core.Exportacao;
 using CalculadoraViagem.App.ViewModels;
 using CalculadoraViagem.App.Views;
 using CalculadoraViagem.Core;
@@ -85,6 +89,55 @@ namespace CalculadoraViagem.App.Infraestrutura
             {
                 Avisar("Não foi possível copiar o texto para a área de transferência.");
             }
+        }
+
+        public string EscolherArquivoPdf(string nomeSugerido)
+        {
+            var pasta = System.IO.Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                "Estimativas de Viagem");
+            if (!System.IO.Directory.Exists(pasta))
+            {
+                try { System.IO.Directory.CreateDirectory(pasta); }
+                catch (System.IO.IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+
+            var dialogo = new SaveFileDialog
+            {
+                Title = "Exportar estimativa em PDF",
+                Filter = "Arquivo PDF (*.pdf)|*.pdf",
+                DefaultExt = ".pdf",
+                AddExtension = true,
+                InitialDirectory = System.IO.Directory.Exists(pasta) ? pasta : Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                FileName = nomeSugerido
+            };
+            return dialogo.ShowDialog() == true ? dialogo.FileName : null;
+        }
+
+        public bool PerguntarAbrirArquivo(string caminho)
+        {
+            return Confirmar("PDF salvo em:\n" + caminho + "\n\nDeseja abrir o arquivo?");
+        }
+
+        public void ImprimirResumo(ParametrosViagem parametros, ResultadoCalculo resultado, DateTime data,
+            string origem, string destino)
+        {
+            var dialogo = new PrintDialog();
+            if (dialogo.ShowDialog() != true) return;
+
+            var texto = new ResumoTexto().Gerar(parametros, resultado, data, origem, destino, false);
+            var documento = new FlowDocument
+            {
+                PagePadding = new Thickness(50),
+                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
+                FontSize = 11
+            };
+            foreach (var linha in texto.Split(new[] { Environment.NewLine }, StringSplitOptions.None))
+                documento.Blocks.Add(new Paragraph(new Run(linha)));
+
+            var paginator = ((IDocumentPaginatorSource)documento).DocumentPaginator;
+            dialogo.PrintDocument(paginator, "Estimativa de custo de viagem");
         }
 
         private static MessageBoxResult Mensagem(string texto, MessageBoxButton botoes, MessageBoxImage icone, MessageBoxResult padrao)

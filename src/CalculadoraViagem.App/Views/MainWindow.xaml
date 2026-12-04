@@ -11,6 +11,7 @@
     <Window.InputBindings>
         <KeyBinding Key="N" Modifiers="Control" Command="{Binding NovaCommand}" />
         <KeyBinding Key="C" Modifiers="Control+Shift" Command="{Binding CopiarResumoCommand}" />
+        <KeyBinding Key="P" Modifiers="Control" Command="{Binding ExportarPdfCommand}" />
     </Window.InputBindings>
 
     <Window.Resources>
@@ -370,6 +371,8 @@
                             </TextBlock>
 
                             <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Content="PDF" Command="{Binding ExportarPdfCommand}" />
+                                <Button Content="Imprimir" Command="{Binding ImprimirCommand}" Margin="6,0,0,0" />
                                 <Button Content="Copiar" Command="{Binding CopiarResumoCommand}" />
                                 <Button Content="WhatsApp" Command="{Binding AbrirWhatsAppCommand}" Margin="6,0,0,0" />
                             </StackPanel>
