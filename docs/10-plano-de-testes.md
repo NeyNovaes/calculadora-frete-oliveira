@@ -12,7 +12,7 @@ flowchart TB
 
 | Nível | Ferramenta | Onde | Meta |
 |---|---|---|---|
-| Unitário (Core) | xUnit + FluentAssertions | `tests/CalculadoraViagem.Core.Tests` | Cobertura ≥ 95% |
+| Unitário (Core) | xUnit | `tests/CalculadoraViagem.Core.Tests` | Cobertura ≥ 95% |
 | ViewModel | xUnit + dublês (fakes) de `IRotaService`, `IConfigRepository` | `tests/CalculadoraViagem.App.Tests` | Fluxos principais |
 | Integração | xUnit com JSONs gravados do Google | idem | Leitura das respostas sem chamar a internet |
 | Manual | Roteiro abaixo | VMs Windows 7 SP1, 10, 11 | 100% do roteiro ao fechar cada fase |

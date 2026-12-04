@@ -27,7 +27,7 @@ gantt
 
 ---
 
-## 🟨 Fase 0 — Documentação · `v0.0.x`
+## ✅ Fase 0 — Documentação · `v0.0.x`
 
 **Objetivo:** todo o sistema descrito antes de qualquer código.
 
@@ -40,19 +40,23 @@ gantt
 - [x] ADRs iniciais
 - [x] Perguntas P1–P12 respondidas e aplicadas ([respostas](docs/01-visao-e-escopo.md#9-respostas-e-decisões))
 - [x] Instalador offline do .NET Framework 4.8 em `dependencias/`
-- [ ] **Aprovação final** das regras de cálculo e dos 4 exemplos ([05](docs/05-regras-de-calculo.md)) pelo usuário
+- [x] **Aprovação final** das regras de cálculo e dos 4 exemplos ([05](docs/05-regras-de-calculo.md)) pelo usuário
 
 **DoD:** regras de cálculo e exemplos aprovados por quem vai usar.
 
-## ⬜ Fase 1 — Setup e executável único · `v0.1.0`
+## 🟨 Fase 1 — Setup e executável único · `v0.1.0`
 
-- [ ] Repositório Git + `.gitignore` (Visual Studio) + `main` protegida
-- [ ] Solução `CalculadoraViagem.sln` com os projetos `Core`, `App` e `Tests`
-- [ ] WPF .NET Framework 4.8, projetos no formato SDK, `LangVersion 7.3`, `Nullable` desativado
-- [ ] Costura.Fody configurado → **um único `.exe`**
-- [ ] Ícone, nome, versão e informações do arquivo (`AssemblyInfo`)
-- [ ] CI (GitHub Actions `windows-latest`): build Release + testes + publicação do `.exe` como artefato
-- [ ] **Prova de execução**: janela "Olá" abrindo com 2 cliques no Windows 10/11 e numa VM Windows 7 SP1
+- [x] Repositório Git ([GitHub privado](https://github.com/NeyNovaes/calculadora-frete-oliveira)) + `.gitignore` + `.gitattributes`
+- [ ] Proteger a branch `main` no GitHub (em repositório privado exige plano pago; alternativa: disciplina de PR)
+- [x] Solução `CalculadoraViagem.sln` com os projetos `Core`, `App` e `Core.Tests`
+- [x] WPF .NET Framework 4.8, projetos no formato SDK, `LangVersion 7.3`, `Nullable` desativado (`Directory.Build.props`)
+- [x] Costura.Fody configurado → **um único `.exe`** (≈ 45 KB, sem DLLs ao lado)
+- [x] Ícone, nome, versão e informações do arquivo; manifesto (sem administrador, DPI por monitor, Windows 7–11)
+- [x] Inicialização: cultura pt-BR, TLS 1.2, aviso se faltar o .NET 4.8, log de erros em `%AppData%`
+- [x] CI (GitHub Actions `windows-latest`): build Release + testes + conferência de DLLs + `.exe` como artefato
+- [x] **Prova de execução no Windows 11**: `.exe` copiado sozinho abre a janela compacta
+- [ ] **Prova de execução no Windows 7 SP1** (VM ou PC real): pendente
+- [x] Skill do projeto em `.claude/skills/calculadora-viagem-dev`
 
 **DoD:** `.exe` único gerado pelo CI e aberto com sucesso no Windows 7 e 10/11.
 

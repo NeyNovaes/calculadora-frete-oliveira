@@ -10,6 +10,7 @@ Cada decisão técnica importante vira um arquivo curto e numerado. Uma decisão
 | [0004](0004-google-maps-rest.md) | Google Maps via REST, sem mapa embutido | Aceito |
 | [0005](0005-dinheiro-decimal.md) | Valores monetários em `decimal` | Aceito |
 | [0006](0006-persistencia-json-appdata.md) | Persistência em JSON no `%AppData%` | Aceito |
+| [0007](0007-mvvm-base-propria-xunit.md) | MVVM com base própria e testes só com xUnit | Aceito |
 
 ## Modelo
 

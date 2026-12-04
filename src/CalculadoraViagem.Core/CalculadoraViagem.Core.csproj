@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Regras de negócio puras: sem WPF, sem rede, sem disco, sem relógio.
+    Ver docs/06-arquitetura.md, seção 4.
+  -->
+  <PropertyGroup>
+    <RootNamespace>CalculadoraViagem.Core</RootNamespace>
+    <AssemblyTitle>Calculadora de Custos de Viagem — Regras</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CalculadoraViagem.Core.Tests" />
+  </ItemGroup>
+
+</Project>
