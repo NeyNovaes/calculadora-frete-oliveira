@@ -10,6 +10,7 @@ using CalculadoraViagem.App.Infraestrutura;
 using CalculadoraViagem.App.Infraestrutura.Mvvm;
 using CalculadoraViagem.Core;
 using CalculadoraViagem.Core.Abstracoes;
+using CalculadoraViagem.Core.Exportacao;
 using CalculadoraViagem.Core.Modelos;
 using CalculadoraViagem.Core.Validacao;
 
@@ -93,16 +94,19 @@ namespace CalculadoraViagem.App.ViewModels
         private bool _cargaIdaEditada;
         private bool _carregando;
         private ResultadoCalculo _resultado;
+        private ParametrosViagem _parametros;
+        private readonly IExportService _exportador;
         private string _status;
 
         /// <param name="rotas">Google Maps (Fase 4); sem chave, o programa fica no modo manual (RN-09).</param>
         /// <param name="agora">Relógio, para a hora da rota na barra de status.</param>
         public MainViewModel(IConfigRepository repositorio, IDialogos dialogos, IRotaService rotas, Func<DateTime> agora = null,
-            Func<TimeSpan, CancellationToken, Task> esperar = null)
+            Func<TimeSpan, CancellationToken, Task> esperar = null, IExportService exportador = null)
         {
             _repositorio = repositorio;
             _dialogos = dialogos;
             _rotas = rotas;
+            _exportador = exportador ?? new ResumoTexto();
             _agora = agora ?? (() => DateTime.Now);
             _config = repositorio.Carregar();
 
@@ -114,6 +118,8 @@ namespace CalculadoraViagem.App.ViewModels
             Destino.Falhou += (s, e) => MostrarFalhaRota(e);
             VerRotaCommand = new RelayCommand(VerRota, () => !string.IsNullOrWhiteSpace(Origem.Texto) && !string.IsNullOrWhiteSpace(Destino.Texto));
             TentarRotaCommand = new RelayCommand(() => { var t = CalcularRotaAsync(); }, () => Origem.Escolhido != null && Destino.Escolhido != null && !_calculandoRota);
+            CopiarResumoCommand = new RelayCommand(CopiarResumo, () => TemResultado);
+            AbrirWhatsAppCommand = new RelayCommand(AbrirWhatsApp, () => TemResultado);
 
             Veiculos = new ObservableCollection<VeiculoItemViewModel>();
             NovaCommand = new RelayCommand(Nova);
@@ -167,6 +173,10 @@ namespace CalculadoraViagem.App.ViewModels
         public ICommand VerRotaCommand { get; }
 
         public ICommand TentarRotaCommand { get; }
+
+        public ICommand CopiarResumoCommand { get; }
+
+        public ICommand AbrirWhatsAppCommand { get; }
 
         /// <summary>Há chave do Google configurada.</summary>
         public bool RotaAutomatica => _rotas.Disponivel;
@@ -503,6 +513,22 @@ namespace CalculadoraViagem.App.ViewModels
             _dialogos.AbrirUrl(UrlGoogleMaps(Origem, Destino));
         }
 
+        private void CopiarResumo()
+        {
+            if (_parametros == null || _resultado == null) return;
+            var texto = _exportador.Gerar(_parametros, _resultado, _agora(), Origem.Texto, Destino.Texto, false);
+            _dialogos.CopiarTexto(texto);
+            Status = "Resumo copiado.";
+        }
+
+        private void AbrirWhatsApp()
+        {
+            if (_parametros == null || _resultado == null) return;
+            var texto = _exportador.Gerar(_parametros, _resultado, _agora(), Origem.Texto, Destino.Texto, true);
+            _dialogos.AbrirUrl("https://wa.me/?text=" + Uri.EscapeDataString(texto));
+            Status = "WhatsApp aberto no navegador.";
+        }
+
         public static string UrlGoogleMaps(EnderecoViewModel origem, EnderecoViewModel destino)
         {
             var url = "https://www.google.com/maps/dir/?api=1&travelmode=driving" +
@@ -570,6 +596,7 @@ namespace CalculadoraViagem.App.ViewModels
             }
 
             DefinirErros(erros);
+            _parametros = p;
             Resultado = erros.Count == 0 ? CalculadoraCustos.Calcular(p) : null;
             Pendencias = erros.SelectMany(e => e.Value.Select(m => Pendencia(e.Key, m))).Distinct().ToList();
             OnPropertyChanged(nameof(Pendencias));

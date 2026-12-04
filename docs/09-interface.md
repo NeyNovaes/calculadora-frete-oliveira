@@ -155,3 +155,8 @@ Estimativa: valores reais podem variar.
 ```
 
 > Opção ao exportar: **"Versão para o cliente"**, que mostra só rota, data e preço final, sem custos internos nem lucro.
+
+Na Fase 5.1, **Copiar** envia esse modelo textual completo para a área de transferência
+(Ctrl+Shift+C). **WhatsApp** abre `wa.me` com a versão para o cliente; os dois comandos
+ficam desabilitados sem um resultado válido. Após a ação, a barra de status mostra
+`Resumo copiado.` ou `WhatsApp aberto no navegador.`.

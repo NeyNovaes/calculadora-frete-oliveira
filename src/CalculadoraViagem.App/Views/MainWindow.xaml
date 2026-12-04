@@ -10,6 +10,7 @@
 
     <Window.InputBindings>
         <KeyBinding Key="N" Modifiers="Control" Command="{Binding NovaCommand}" />
+        <KeyBinding Key="C" Modifiers="Control+Shift" Command="{Binding CopiarResumoCommand}" />
     </Window.InputBindings>
 
     <Window.Resources>
@@ -367,6 +368,11 @@
                                 <Run Text="· R$/funcionário" />
                                 <Run Text="{Binding Resultado.CustoPorFuncionario, Mode=OneWay, StringFormat=N2}" />
                             </TextBlock>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <Button Content="Copiar" Command="{Binding CopiarResumoCommand}" />
+                                <Button Content="WhatsApp" Command="{Binding AbrirWhatsAppCommand}" Margin="6,0,0,0" />
+                            </StackPanel>
 
                             <ItemsControl ItemsSource="{Binding Alertas}" Margin="0,8,0,0" Focusable="False">
                                 <ItemsControl.ItemTemplate>
