@@ -6,6 +6,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.2.0] — 2026-12-04
+Fases 0, 1 e 2: documentação, executável único e motor de cálculo.
+
 ### Adicionado
 - Documentação inicial do projeto (Fase 0): README, ROADMAP, CONTRIBUTING, visão e escopo, requisitos, casos de uso, fluxogramas, regras de cálculo, arquitetura, modelo de dados, integração Google Maps, interface, plano de testes, glossário e ADRs 0001–0006.
 - Definida a plataforma: aplicativo Windows de executável único (WPF, .NET Framework 4.8), Windows 7 SP1 a 11, janela compacta.
@@ -25,6 +28,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - ADR-0007: MVVM com base própria e testes só com xUnit.
 - Skill do projeto `calculadora-viagem-dev`.
 - Script `ferramentas/verificar.ps1`: verificação local equivalente ao CI.
+
+### Adicionado (Fase 2)
+- Motor de cálculo no Core: `CalculadoraCustos`, `ValidadorParametros`, `Arredondamento`, `SugestaoCategoria`, `ValoresPadrao`.
+- Modelos `ParametrosViagem`, `Veiculo`, `ResultadoCalculo` e `DetalheVeiculo`.
+- 83 testes (Exemplos 1–4 ao centavo, regras, validações, textos); cobertura de 95,5% das linhas e 98,5% dos ramos.
 
 ### Removido
 - Alerta de limite de horas de direção (RN-14), pela resposta P8.

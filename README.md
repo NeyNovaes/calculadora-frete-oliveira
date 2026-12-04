@@ -92,7 +92,7 @@ dotnet build CalculadoraViagem.sln -c Release
 dotnet test  CalculadoraViagem.sln -c Release --no-build
 
 # ou tudo de uma vez (build, testes, executável único e abertura da janela):
-powershell -ExecutionPolicy Bypass -File ferramentaserificar.ps1
+powershell -ExecutionPolicy Bypass -File ferramentas\verificar.ps1
 # saída: src\CalculadoraViagem.App\bin\Release\net48\CalculadoraViagem.exe
 ```
 
