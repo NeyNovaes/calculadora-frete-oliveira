@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using CalculadoraViagem.App.ViewModels;
 using CalculadoraViagem.Core.Modelos;
@@ -420,7 +420,7 @@ namespace CalculadoraViagem.App.Tests
         }
 
         [Fact]
-        public void Sem_cenario_A_comparar_abre_com_guardar_como_A()
+        public void Primeiro_clique_guarda_A_e_o_segundo_compara()
         {
             var vm = Criar();
             DigitarExemplo1(vm);
@@ -429,8 +429,14 @@ namespace CalculadoraViagem.App.Tests
             vm.CompararCommand.Execute(null);
 
             Assert.Equal("Comparar", vm.TextoComparar);
-            Assert.Single(_dialogos.Comparacoes);
-            Assert.True(_dialogos.Comparacoes[0].TemComparacao);
+            Assert.Empty(_dialogos.Comparacoes); // só guardou A
+            Assert.StartsWith("Cenário A guardado.", vm.Status);
+
+            vm.Dias = "3"; // muda a estimativa: vira o cenário B
+            vm.CompararCommand.Execute(null);
+
+            var comparacao = Assert.Single(_dialogos.Comparacoes);
+            Assert.True(comparacao.TemComparacao);
         }
     }
 }

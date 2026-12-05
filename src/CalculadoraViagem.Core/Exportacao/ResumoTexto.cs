@@ -87,7 +87,7 @@ namespace CalculadoraViagem.Core.Exportacao
                 p.PrecoLitro.TryGetValue(veiculo.Combustivel, out preco);
                 if (i > 0) sb.Append("; ");
                 sb.Append(veiculo.Nome)
-                  .Append(" (").Append(valor(veiculo.KmPorLitroVazio, 0))
+                  .Append(" (").Append(veiculo.KmPorLitroVazio.ToString("0.##", PtBr))
                   .Append(" km/L vazio, ").Append(veiculo.Combustivel.Nome())
                   .Append(" R$ ").Append(valor(preco, 2)).Append("/L)");
             }

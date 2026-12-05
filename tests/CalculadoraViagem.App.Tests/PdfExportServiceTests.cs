@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Text;
 using System.Collections.Generic;
@@ -35,9 +35,13 @@ namespace CalculadoraViagem.App.Tests
                 Assert.True(bytes.Length > 1000);
                 Assert.StartsWith("%PDF", Encoding.ASCII.GetString(bytes, 0, Math.Min(bytes.Length, 8)));
 
-                var texto = Encoding.GetEncoding("Windows-1252").GetString(File.ReadAllBytes(caminho));
+                var texto = ExtrairTexto(caminho); // texto desenhado na página, não metadados
                 Assert.Contains("1.236,28", texto);
                 Assert.Contains("1.359,91", texto);
+                Assert.Contains("Lucro", texto);        // prova que a extração lê o conteúdo
+                Assert.Contains("Combustível", texto);
+                Assert.Contains("343,09", texto);
+                Assert.Contains("Visita a clientes da região", texto);
             }
             finally
             {
@@ -61,7 +65,7 @@ namespace CalculadoraViagem.App.Tests
                     new DateTime(2026, 12, 4, 14, 32, 0),
                     "Sede", "Destino", true, caminho);
 
-                var texto = Encoding.GetEncoding("Windows-1252").GetString(File.ReadAllBytes(caminho));
+                var texto = ExtrairTexto(caminho); // texto desenhado na página, não metadados
                 Assert.Contains("1.359,91", texto);
                 Assert.DoesNotContain("Lucro", texto);
                 Assert.DoesNotContain("Combustível", texto);
@@ -94,6 +98,14 @@ namespace CalculadoraViagem.App.Tests
             {
                 foreach (var item in sequencia)
                     Coletar(pagina, item, texto);
+                return;
+            }
+
+            var operador = objeto as COperator; // Tj/TJ guardam o texto nos operandos
+            if (operador != null)
+            {
+                foreach (var operando in operador.Operands)
+                    Coletar(pagina, operando, texto);
                 return;
             }
 

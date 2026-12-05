@@ -130,7 +130,7 @@ namespace CalculadoraViagem.App.Infraestrutura
             var documento = new FlowDocument
             {
                 PagePadding = new Thickness(50),
-                FontFamily = new System.Windows.Media.FontFamily("Segoe UI"),
+                FontFamily = new System.Windows.Media.FontFamily("Consolas"), // monoespaçada: alinha os pontilhados
                 FontSize = 11
             };
             foreach (var linha in texto.Split(new[] { Environment.NewLine }, StringSplitOptions.None))

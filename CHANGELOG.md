@@ -6,6 +6,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+## [0.5.0] — 2026-12-04
+Fase 5 (resumo e exportação) e código da Fase 4 (Google Maps), que ainda aguarda a chave com faturamento ativo para o teste real.
+
+### Corrigido (revisão do código do Copilot)
+- PDF: o teste encontrava os totais só nos metadados do arquivo; agora lê o texto desenhado na página. O teste da versão para o cliente passava sem verificar nada (texto Unicode codificado); com fonte WinAnsi o conteúdo fica legível e o teste confere de fato.
+- Resumo: consumo com casas decimais ("12,5 km/L", antes arredondado para "13").
+- Comparar: o primeiro clique só guarda o cenário A, em vez de abrir uma comparação de A com ele mesmo.
+- Botões do painel de resultado quebram linha e cabem na janela compacta; impressão com fonte monoespaçada (pontilhados alinhados); abrir o PDF salvo direto pelo caminho do arquivo.
+
 ### Adicionado
 - Fase 5.3: comparação A × B em janela modal, com categorias lado a lado, diferença em reais e percentual, indicação do cenário mais barato e ações Limpar comparação/Trocar A pelo atual.
 - Fase 5.2: exportação PDF com PDFsharp-MigraDoc, SaveFileDialog em Documentos/Estimativas de Viagem, opção de abrir o arquivo e impressão pelo PrintDialog/FlowDocument no Windows 7+. Testes do PDF incluem os totais R$ 1.236,28 e R$ 1.359,91 do Exemplo 1.
