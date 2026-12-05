@@ -40,6 +40,8 @@
                            Text="{Binding Versao}" />
                 <StackPanel Orientation="Horizontal">
                     <Button Content="_Nova" Command="{Binding NovaCommand}" ToolTip="Nova estimativa (Ctrl+N)" />
+                    <Button Content="Limpar" Command="{Binding LimparCommand}" Margin="6,0,0,0"
+                            ToolTip="Limpa os campos preenchidos e recomeça a estimativa" />
                     <Button Content="_Veículos" Command="{Binding GerenciarVeiculosCommand}" Margin="6,0,0,0" />
                     <Button Content="_Configurações" Command="{Binding ConfiguracoesCommand}" Margin="6,0,0,0" />
                     <Button Content="Ajuda (F1)" Command="{Binding AjudaCommand}" Margin="6,0,0,0" />

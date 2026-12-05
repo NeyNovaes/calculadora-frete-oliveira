@@ -130,6 +130,7 @@ namespace CalculadoraViagem.App.ViewModels
 
             Veiculos = new ObservableCollection<VeiculoItemViewModel>();
             NovaCommand = new RelayCommand(Nova);
+            LimparCommand = new RelayCommand(Limpar);
             CadastrarVeiculoCommand = new RelayCommand(CadastrarVeiculo);
             GerenciarVeiculosCommand = new RelayCommand(GerenciarVeiculos);
             ConfiguracoesCommand = new RelayCommand(AbrirConfiguracoes);
@@ -169,6 +170,8 @@ namespace CalculadoraViagem.App.ViewModels
         public ObservableCollection<VeiculoItemViewModel> Veiculos { get; }
 
         public ICommand NovaCommand { get; }
+
+        public ICommand LimparCommand { get; }
 
         public ICommand CadastrarVeiculoCommand { get; }
 
@@ -400,6 +403,13 @@ namespace CalculadoraViagem.App.ViewModels
             OnPropertyChanged(string.Empty); // todas as propriedades
             Recalcular();
             Status = "Nova estimativa.";
+        }
+
+        private void Limpar()
+        {
+            LimparComparacao();
+            Nova();
+            Status = "Campos limpos.";
         }
 
         private void CadastrarVeiculo()

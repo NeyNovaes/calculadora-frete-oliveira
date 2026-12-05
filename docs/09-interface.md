@@ -12,7 +12,7 @@
 
 ```
 ┌─ Calculadora de Custos de Viagem — Oliveira ────────────────────────── _ □ x ┐
-│ [Nova] [Veículos] [Configurações]                           v1.0.0         │
+│ [Nova] [Limpar] [Veículos] [Configurações]                 v1.0.0         │
 ├──────────────────────────────────────────────┬──────────────────────────────┤
 │ VIAGEM                                       │ RESULTADO                    │
 │ Tipo [Vendas      ▼]  Descrição [__________] │ 600,0 km · 4 h 10 min (ida)  │
