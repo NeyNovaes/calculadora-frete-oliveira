@@ -50,17 +50,11 @@ namespace CalculadoraViagem.App.Infraestrutura.Exportacao
 
             secao.AddParagraph("Estimativa: valores reais podem variar.", "Normal");
 
-            var renderizador = new PdfDocumentRenderer(true);
+            // WinAnsi (unicode: false): cobre os acentos do português e deixa o texto legível no arquivo
+            var renderizador = new PdfDocumentRenderer(false);
             renderizador.Document = documento;
             renderizador.RenderDocument();
-            renderizador.PdfDocument.Info.Subject =
-                "Total " + resultado.Total.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")) +
-                " - Preco ao cliente " + resultado.PrecoSugeridoCliente.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"));
-            renderizador.PdfDocument.Info.Keywords =
-                resultado.Total.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")) + " " +
-                resultado.PrecoSugeridoCliente.ToString("N2", System.Globalization.CultureInfo.GetCultureInfo("pt-BR"));
-            renderizador.PdfDocument.Options.CompressContentStreams = false;
-            renderizador.PdfDocument.Options.NoCompression = true;
+            renderizador.PdfDocument.Info.Title = "Estimativa de custo de viagem";
             renderizador.PdfDocument.Save(caminho);
         }
 
@@ -78,7 +72,7 @@ namespace CalculadoraViagem.App.Infraestrutura.Exportacao
 
             var textoOrigem = string.IsNullOrWhiteSpace(origem) ? "Origem não informada" : origem.Trim();
             var textoDestino = string.IsNullOrWhiteSpace(destino) ? "Destino não informado" : destino.Trim();
-            secao.AddParagraph("Rota: " + textoOrigem + " → " + textoDestino +
+            secao.AddParagraph("Rota: " + textoOrigem + " até " + textoDestino +
                 " (ida e volta) · " + resultado.DistanciaTotalKm.ToString("N1", CultureInfo("pt-BR")) + " km");
 
             if (!versaoCliente)
@@ -139,9 +133,11 @@ namespace CalculadoraViagem.App.Infraestrutura.Exportacao
             return string.Join(", ", parametros.Veiculos.Select(v => v.Nome));
         }
 
+        private static readonly System.Globalization.CultureInfo PtBr = new System.Globalization.CultureInfo("pt-BR");
+
         private static System.Globalization.CultureInfo CultureInfo(string nome)
         {
-            return new System.Globalization.CultureInfo(nome);
+            return PtBr;
         }
     }
 }

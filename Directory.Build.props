@@ -10,7 +10,7 @@
     <Prefer32Bit>false</Prefer32Bit>
 
     <!-- Identificação gravada no .exe (Propriedades > Detalhes no Windows) -->
-    <Version>0.3.0</Version>
+    <Version>0.5.0</Version>
     <Company>Oliveira</Company>
     <Product>Calculadora de Custos de Viagem</Product>
     <Copyright>© 2026 Oliveira. Uso interno.</Copyright>

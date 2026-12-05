@@ -565,7 +565,7 @@ namespace CalculadoraViagem.App.ViewModels
             Status = "PDF salvo em: " + caminho;
 
             if (_dialogos.PerguntarAbrirArquivo(caminho))
-                _dialogos.AbrirUrl("file:///" + caminho.Replace("\\", "/"));
+                _dialogos.AbrirUrl(caminho);
         }
 
         private void Imprimir()
@@ -579,13 +579,16 @@ namespace CalculadoraViagem.App.ViewModels
         {
             if (_parametros == null || _resultado == null) return;
 
-            var atual = CriarCenario("Cenário B", _parametros, _resultado);
             if (_cenarioA == null)
             {
+                // Primeiro clique só guarda A; comparar A com ele mesmo não informa nada
                 _cenarioA = CriarCenario("Cenário A", _parametros, _resultado);
-                atual = CriarCenario("Cenário B", _parametros, _resultado);
                 OnPropertyChanged(nameof(TextoComparar));
+                Status = "Cenário A guardado. Altere a estimativa e clique em Comparar.";
+                return;
             }
+
+            var atual = CriarCenario("Cenário B", _parametros, _resultado);
 
             _comparacao = new ComparacaoViewModel(_cenarioA, atual,
                 () => CriarCenario("Cenário atual", _parametros, _resultado),

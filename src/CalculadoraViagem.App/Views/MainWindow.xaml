@@ -1,4 +1,4 @@
-<Window x:Class="CalculadoraViagem.App.Views.MainWindow"
+﻿<Window x:Class="CalculadoraViagem.App.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:v="clr-namespace:CalculadoraViagem.App.Views"
@@ -370,13 +370,20 @@
                                 <Run Text="{Binding Resultado.CustoPorFuncionario, Mode=OneWay, StringFormat=N2}" />
                             </TextBlock>
 
-                            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-                                <Button Content="PDF" Command="{Binding ExportarPdfCommand}" />
-                                <Button Content="Imprimir" Command="{Binding ImprimirCommand}" Margin="6,0,0,0" />
-                                <Button Content="Copiar" Command="{Binding CopiarResumoCommand}" />
-                                <Button Content="WhatsApp" Command="{Binding AbrirWhatsAppCommand}" Margin="6,0,0,0" />
-                                <Button Content="{Binding TextoComparar}" Command="{Binding CompararCommand}" Margin="6,0,0,0" />
-                            </StackPanel>
+                            <WrapPanel Margin="0,8,0,0">
+                                <WrapPanel.Resources>
+                                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                        <Setter Property="MinWidth" Value="0" />
+                                        <Setter Property="Padding" Value="8,2" />
+                                        <Setter Property="Margin" Value="0,0,6,6" />
+                                    </Style>
+                                </WrapPanel.Resources>
+                                <Button Content="PDF" Command="{Binding ExportarPdfCommand}" ToolTip="Exportar PDF (Ctrl+P)" />
+                                <Button Content="Imprimir" Command="{Binding ImprimirCommand}" />
+                                <Button Content="Copiar" Command="{Binding CopiarResumoCommand}" ToolTip="Copiar resumo (Ctrl+Shift+C)" />
+                                <Button Content="WhatsApp" Command="{Binding AbrirWhatsAppCommand}" ToolTip="Versão para o cliente, sem custos internos" />
+                                <Button Content="{Binding TextoComparar}" Command="{Binding CompararCommand}" />
+                            </WrapPanel>
 
                             <ItemsControl ItemsSource="{Binding Alertas}" Margin="0,8,0,0" Focusable="False">
                                 <ItemsControl.ItemTemplate>

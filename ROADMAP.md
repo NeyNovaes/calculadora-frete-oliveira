@@ -101,7 +101,7 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 
 **DoD:** rota entre duas cidades reais calculada no Windows 7 e no 10/11; sem internet o app continua no modo manual.
 
-## ⬜ Fase 5 — Resumo e exportação · `v0.5.0`
+## ✅ Fase 5 — Resumo e exportação · `v0.5.0`
 
 Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do repositório; regras em `.github/copilot-instructions.md`.
 
@@ -109,7 +109,7 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 - [x] Copiar resumo em texto · Enviar por WhatsApp (abre `wa.me` no navegador)
 - [x] Comparar dois cenários lado a lado
 
-**DoD:** PDF com todos os campos e totais idênticos à tela.
+**DoD:** PDF com todos os campos e totais idênticos à tela. ✅ O teste lê o texto desenhado na página do PDF do Exemplo 1 (R$ 1.236,28 e R$ 1.359,91). Implementado pelo GitHub Copilot (issues #1–#3) e revisado pelo Claude.
 
 ## ⬜ Fase 6 — Homologação e publicação · `v1.0.0`
 
