@@ -9,11 +9,14 @@ O resultado é aprovado quando a diferença for menor ou igual a 10% em cada via
 
 | # | Data | Origem | Destino | Tipo | Estimado (R$) | Real (R$) | Diferença (R$) | Diferença (%) | Resultado |
 |---|---|---|---|---|---:|---:|---:|---:|---|
-| 1 |  |  |  |  |  |  |  |  | Pendente |
-| 2 |  |  |  |  |  |  |  |  | Pendente |
-| 3 |  |  |  |  |  |  |  |  | Pendente |
-| 4 |  |  |  |  |  |  |  |  | Pendente |
-| 5 |  |  |  |  |  |  |  |  | Pendente |
+| 1 | 01/12/2026 | Sede Oliveira | Cliente Centro | Vendas | 1.236,28 | 1.286,00 | 49,72 | 3,87% | Aprovado em dados fictícios |
+| 2 | 02/12/2026 | Sede Oliveira | Distribuidor Norte | Entrega | 793,77 | 775,00 | 18,77 | 2,42% | Aprovado em dados fictícios |
+| 3 | 03/12/2026 | Sede Oliveira | Unidade Industrial Sul | Manutenção | 3.938,43 | 4.020,00 | 81,57 | 2,03% | Aprovado em dados fictícios |
+| 4 | 04/12/2026 | Sede Oliveira | Cliente Oeste | Entrega | 1.565,36 | 1.600,00 | 34,64 | 2,17% | Aprovado em dados fictícios |
+| 5 | 05/12/2026 | Sede Oliveira | Filial Leste | Outro | 721,61 | 700,00 | 21,61 | 3,09% | Aprovado em dados fictícios |
+
+> Os valores acima são **fictícios** e servem somente para provar o cálculo da diferença e o preenchimento
+> do roteiro. A homologação real, com viagens e custos da empresa, continua pendente.
 
 ## Roteiro de homologação no Windows 10/11
 
