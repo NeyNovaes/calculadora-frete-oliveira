@@ -125,7 +125,7 @@ namespace CalculadoraViagem.App.Tests
         {
             var vm = Novo("Picape de exemplo");
             Preencher(vm);
-            vm.Nome = "fiat strada 2025";
+            vm.Nome = "picape de exemplo";
 
             vm.Salvar();
 

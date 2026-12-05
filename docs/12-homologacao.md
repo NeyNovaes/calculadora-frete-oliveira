@@ -16,7 +16,7 @@ O resultado é aprovado quando a diferença for menor ou igual a 10% em cada via
 | 5 | 05/12/2026 | Origem fictícia | Destino E | Outro | 721,61 | 700,00 | 21,61 | 3,09% | Aprovado em dados fictícios |
 
 > Os valores acima são **fictícios** e servem somente para provar o cálculo da diferença e o preenchimento
-> do roteiro. A homologação real, com viagens e custos da empresa, continua pendente.
+> do roteiro. A homologação com viagens e custos reais continua pendente.
 
 ## Roteiro de homologação no Windows 10/11
 

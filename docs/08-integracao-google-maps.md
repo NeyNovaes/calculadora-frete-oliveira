@@ -112,7 +112,7 @@ Desde março de 2025 o Google cobra por **SKU** (tipo de chamada), e cada SKU te
 - `sessionToken` nas sugestões;
 - Cache das rotas da sessão (mesma origem e destino não geram nova chamada);
 - FieldMask mínimo;
-- Se o Google **não** retornar pedágio para as rotas brasileiras (validar na Fase 4), remover `TOLLS` da chamada. Ela cai para o SKU Essentials (10.000 grátis/mês) e o pedágio passa a ser digitado.
+- Se o Google **não** retornar pedágio para rotas brasileiras (validar na Fase 4), remover `TOLLS` da chamada. Ela cai para o SKU Essentials (10.000 grátis/mês) e o pedágio passa a ser digitado.
 
 ## 5. Erros e queda para o modo manual
 

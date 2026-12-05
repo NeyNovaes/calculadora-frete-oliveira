@@ -1,6 +1,6 @@
 # Prompt original (melhorado): Calculadora de Custos de Viagem
 
-> Versão consolidada do pedido inicial, já com as informações dadas durante a conversa (plataforma, janela, cadastro de veículo). Use-a para recomeçar ou explicar o projeto do zero.
+> Prompt genérico para iniciar ou explicar um projeto de calculadora de custos de viagem.
 
 ---
 
@@ -8,10 +8,10 @@
 Atue como **analista de sistemas e engenheiro de software sênior**. Primeiro documente o projeto em padrão profissional; só depois desenvolva, fase por fase.
 
 ## Contexto
-Uma organização precisa estimar custos de deslocamento, mas ainda não tem um processo padronizado.
+Uma organização precisa estimar custos de deslocamento para entregas, manutenção e viagens comerciais, mas ainda não tem um processo padronizado.
 
 ## Objetivo
-Criar uma **calculadora de custos de viagem** em que o responsável (financeiro/administrativo) preenche poucos campos e descobre quanto a empresa vai gastar para deslocar **1, 2, 3 ou mais funcionários** até um local.
+Criar uma **calculadora de custos de viagem** em que o responsável preenche poucos campos e estima o custo de deslocar funcionários e veículos até um destino.
 
 ## Plataforma (obrigatório)
 - **Windows**, **executável único**: dois cliques e já abre, sem instalação.
@@ -20,14 +20,14 @@ Criar uma **calculadora de custos de viagem** em que o responsável (financeiro/
 
 ## Funcionalidades mínimas
 1. **Distância em km**: de preferência pela **API do Google Maps**, digitando as cidades com autocompletar e usando a melhor rota; também deve aceitar a distância digitada à mão.
-2. **Cadastro de veículo**: nome e **quantos km o veículo faz com 1 litro** de combustível. Frota atual: 1 caminhão caminhão de exemplo (3 eixos: 1 dianteiro e 2 traseiros), 1 Van de exemplo, 1 Picape de exemplo, 1 Picape de exemplo, 1 Veículo leve de exemplo, 1 Veículo leve de exemplo.
+2. **Cadastro de veículo**: nome e **quantos km o veículo faz com 1 litro** de combustível. Veículos de exemplo: caminhão de 3 eixos, van, picapes e veículos leves, todos com dados estimados e editáveis.
 3. **Sempre ida e volta.** Carga estimada: **ida com 70% da carga permitida pelo fabricante, volta vazia** (afeta o consumo).
 4. Campo para o **valor do combustível**.
 5. Campo para a **diária do hotel** e a **estimativa de alimentação** (sem valor padrão; o usuário digita).
-6. Permitir estimar **horas extras** quando a viagem passa do expediente.
+6. Permitir estimar **horas extras** quando a viagem ultrapassa o expediente; deixar os valores configuráveis.
 7. Desgaste do veículo por km, estimado por categoria.
-8. Pedágio pelo Google Maps (caminhão paga a tarifa de carro × nº de eixos: o caminhão de exemplo, de 3 eixos, paga 3×).
-9. Funcionários dividem quarto (2 por quarto).
+8. Pedágio pelo Google Maps (caminhão paga a tarifa de carro × número de eixos).
+9. Configurar quartos individuais ou compartilhados e o número de pessoas por quarto.
 10. **Preço ao cliente** com 10% de lucro sobre o custo.
 11. Aceito sugestões suas de outros custos e recursos (ex.: margem de imprevistos, exportar PDF/WhatsApp, comparar cenários).
 

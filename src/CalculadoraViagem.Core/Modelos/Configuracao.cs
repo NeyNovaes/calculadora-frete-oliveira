@@ -5,7 +5,7 @@ namespace CalculadoraViagem.Core.Modelos
 {
     /// <summary>
     /// Veículos e valores padrão salvos no computador (docs/07, seção 3; ADR-0006).
-    /// Hotel e alimentação não têm padrão ().
+    /// Hotel e alimentação não têm padrão.
     /// </summary>
     /// <summary>Posição da janela principal, em unidades do WPF (1/96 pol.).</summary>
     public sealed class PosicaoJanela
@@ -41,7 +41,7 @@ namespace CalculadoraViagem.Core.Modelos
 
         public int VersaoEsquema { get; set; }
 
-        /// <summary>Origem padrão das viagens (endereço da empresa).</summary>
+        /// <summary>Origem padrão das viagens.</summary>
         public string CidadeSede { get; set; }
 
         public Dictionary<Combustivel, decimal> PrecoLitroPadrao { get; set; }
@@ -71,7 +71,7 @@ namespace CalculadoraViagem.Core.Modelos
             return tipo == TipoViagem.Vendas ? CargaIdaPadraoVendas : CargaIdaPadrao;
         }
 
-        /// <summary>Configuração da primeira execução: padrões combinados e a frota atual "a conferir".</summary>
+        /// <summary>Configuração da primeira execução: padrões e veículos de exemplo "a conferir".</summary>
         public static Configuracao Padrao()
         {
             var c = new Configuracao();

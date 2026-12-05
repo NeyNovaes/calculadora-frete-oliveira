@@ -2,7 +2,7 @@
 
 > **Fonte oficial** das fórmulas. O código do `CalculadoraViagem.Core` e os testes seguem este documento. Se o código e o documento divergirem, vale o documento e o código é corrigido (ou o documento é revisado e aprovado antes).
 >
-> Versão 1.2: inclui as respostas  de [01-visao-e-escopo.md](01-visao-e-escopo.md#9-respostas-e-decisões) e as regras de **ida e volta obrigatória** e **carga (ida 70%, volta vazia)**.
+> Versão 1.2: consolida as regras de **ida e volta obrigatória** e **carga (ida 70%, volta vazia)**. Valores demonstrativos são configuráveis no aplicativo.
 
 ## 1. Entradas
 
@@ -28,15 +28,15 @@
 | `N` | Noites de hospedagem | noites | 0 ≤ N ≤ Dias | Dias − 1 |
 | `Q` | Tipo de quarto | individual/compartilhado | — | compartilhado |
 | `PQ` | Pessoas por quarto | pessoas | 1 a 4 | 2 |
-| `H` | Diária do hotel (por quarto) | R$ | ≥ 0; **obrigatória se N > 0** | **vazio** () |
-| `A` | Alimentação por pessoa/dia | R$ | ≥ 0; **obrigatória** | **vazio** () |
+| `H` | Diária do hotel (por quarto) | R$ | ≥ 0; **obrigatória se N > 0** | **vazio** |
+| `A` | Alimentação por pessoa/dia | R$ | ≥ 0; **obrigatória** | **vazio** |
 | `HE` | Horas extras estimadas por funcionário (viagem toda) | h | 0 a 200 | 0 |
 | `VHE` | Valor da hora extra | R$/h | ≥ 0 | config. |
 | `Pd` | Pedágio da ida, valor de carro | R$ | ≥ 0 | Google ou 0,00 |
 | `Est` | Estacionamento (total) | R$ | ≥ 0 | 0,00 |
 | `Out` | Outros custos (total) | R$ | ≥ 0 | 0,00 |
-| `Ct` | Contingência | % | 0 a 50 | **10** () |
-| `ML` | Margem de lucro | % | 0 a 200 | **10** () |
+| `Ct` | Contingência | % | 0 a 50 | **10** (demonstrativo) |
+| `ML` | Margem de lucro | % | 0 a 200 | **10** (demonstrativo) |
 
 ## 2. Fórmulas
 
@@ -153,8 +153,8 @@
 |---|---|
 | Distância ida | 450 km, 30 km extras no destino |
 | Carga | ida 70%, volta 0% |
-| Veículo A | Picape (picape), gasolina, 10 km/L vazio, perda 15%, desgaste R$ 0,30/km, mult. 1, 2 lugares |
-| Veículo B | Veículo leve de exemplo (leve), etanol, 8 km/L vazio, perda 10%, desgaste R$ 0,25/km, mult. 1, 5 lugares |
+| Veículo A | Picape de exemplo, gasolina, 10 km/L vazio, perda 15%, desgaste R$ 0,30/km, mult. 1, 2 lugares |
+| Veículo B | Veículo leve de exemplo, etanol, 8 km/L vazio, perda 10%, desgaste R$ 0,25/km, mult. 1, 5 lugares |
 | Gasolina / etanol | R$ 6,29 / R$ 4,19 |
 | Funcionários / dias / noites | 3 / 3 / 2 |
 | Quarto | compartilhado, 2 por quarto → ⌈3 ÷ 2⌉ = 2 quartos |
@@ -186,13 +186,13 @@
 | Litros = 98,6313… + 120,7661… | 219,4 L |
 | Lugares = 7 ≥ 3 funcionários | sem alerta |
 
-### Exemplo 4 — Entrega com o caminhão de exemplo (3 eixos) e pedágio (multiplicador 3)
+### Exemplo 4 — Entrega com caminhão de 3 eixos e pedágio
 
 | Entrada | Valor |
 |---|---|
 | Distância ida | 200 km |
 | Carga | ida 70%, volta 0% |
-| Veículo | caminhão de exemplo (caminhão 3 eixos), diesel, 4,5 km/L vazio, perda 30%, desgaste R$ 1,15/km, mult. pedágio 3, 3 lugares |
+| Veículo | Caminhão de exemplo (3 eixos), diesel, 4,5 km/L vazio, perda 30%, desgaste R$ 1,15/km, mult. pedágio 3, 3 lugares |
 | Diesel | R$ 6,05/L |
 | Funcionários / dias / noites | 2 / 1 / 0 |
 | Alimentação | R$ 50,00 |
@@ -217,9 +217,9 @@
 | Preço ao cliente = 1.565,36 × 1,10 = 1.721,896 | **R$ 1.721,90** (lucro R$ 156,54) |
 | R$/km = 1.565,36 ÷ 400 = 3,9134 | R$ 3,91 |
 | R$/funcionário = 1.565,36 ÷ 2 | R$ 782,68 |
-| Carga estimada na ida | 70% da capacidade do caminhão de exemplo |
+| Carga estimada na ida | 70% da capacidade do veículo de exemplo |
 
-## 4. Valores sugeridos por categoria (, )
+## 4. Valores sugeridos por categoria
 
 Ao escolher a categoria no cadastro, o sistema **sugere** desgaste, perda de rendimento com carga e multiplicador de pedágio. O usuário pode alterar.
 
@@ -235,18 +235,18 @@ Ao escolher a categoria no cadastro, o sistema **sugere** desgaste, perda de ren
 >
 > **Perda de rendimento real:** compare o km/L de uma viagem vazia com o de uma viagem com carga máxima. Ex.: vazio 4,5 km/L e cheio 3,2 km/L → perda = 1 − 3,2 ÷ 4,5 ≈ 29%.
 
-## 5. Frota inicial pré-cadastrada
+## 5. Veículos de exemplo pré-cadastrados
 
-Na primeira execução, o programa cadastra a frota informada () com os valores abaixo, todos marcados **"a conferir"** até o usuário revisar e salvar cada um. São **estimativas**: consumo vazio de estrada e capacidade de carga útil típica do modelo. Devem ser trocados pelo consumo medido e pela carga útil do documento/manual de cada veículo.
+Na primeira execução, o programa cadastra veículos ilustrativos com os valores abaixo, todos marcados **"a conferir"**. São **estimativas genéricas**; substitua-os pelos dados reais dos veículos que serão usados.
 
 | Veículo | Categoria | Combustível | km/L vazio (estim.) | Capacidade de carga (estim.) | Carga na ida (70%) | Perda c/ carga máx. | Desgaste R$/km | Mult. pedágio | Lugares |
 |---|---|---|---|---|---|---|---|---|---|
-| Caminhão de exemplo | Caminhão 3 eixos | Diesel | 4,5 | 9.500 kg | 6.650 kg | 30% | 1,15 | 3 | 3 |
-| Van de exemplo | Van | Diesel | 9,0 | 1.500 kg | 1.050 kg | 20% | 0,55 | 1 (rodagem simples) | 3 |
-| Picape de exemplo | Picape | Gasolina | 12,0 | 650 kg | 455 kg | 15% | 0,30 | 1 | 2 |
-| Picape de exemplo | Picape | Gasolina | 11,0 | 700 kg | 490 kg | 15% | 0,30 | 1 | 2 |
-| Veículo leve de exemplo | Leve | Gasolina | 12,5 | 400 kg | 280 kg | 10% | 0,25 | 1 | 5 |
-| Veículo leve de exemplo | Leve | Gasolina | 13,0 | 400 kg | 280 kg | 10% | 0,25 | 1 | 5 |
+| Caminhão 3 eixos (exemplo) | Caminhão 3 eixos | Diesel | 4,5 | 9.500 kg | 6.650 kg | 30% | 1,15 | 3 | 3 |
+| Van (exemplo) | Van | Diesel | 9,0 | 1.500 kg | 1.050 kg | 20% | 0,55 | 1 | 3 |
+| Picape A (exemplo) | Picape | Gasolina | 12,0 | 650 kg | 455 kg | 15% | 0,30 | 1 | 2 |
+| Picape B (exemplo) | Picape | Gasolina | 11,0 | 700 kg | 490 kg | 15% | 0,30 | 1 | 2 |
+| Veículo leve A (exemplo) | Leve | Gasolina | 12,5 | 400 kg | 280 kg | 10% | 0,25 | 1 | 5 |
+| Veículo leve B (exemplo) | Leve | Gasolina | 13,0 | 400 kg | 280 kg | 10% | 0,25 | 1 | 5 |
 
 > Veículos flex: cadastre com o combustível que normalmente é usado. Se abastecer com etanol, troque o combustível e o consumo (o etanol rende cerca de 70% da gasolina).
 >

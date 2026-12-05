@@ -24,7 +24,7 @@ Prioridade (MoSCoW): **M** = obrigatório no v1.0 · **S** = deveria ter · **C*
 |---|---|---|---|
 | RF-10 | **Cadastrar veículo**: nome, placa (opcional), **categoria** (leve, picape, van, caminhão), combustível, **consumo vazio (quantos km faz com 1 litro)**, **capacidade de carga do fabricante (kg)**, perda de rendimento com carga máxima (%, sugerida pela categoria), custo de desgaste R$/km (sugerido pela categoria), lugares, multiplicador de pedágio (sugerido pela categoria). Acesso direto por um botão "+ Cadastrar veículo" na tela principal | M | 3 |
 | RF-13 | Editar e excluir veículos cadastrados | M | 3 |
-| RF-14 | Na primeira execução, **pré-cadastrar a frota atual** com valores estimados, marcados "a conferir" | S | 3 |
+| RF-14 | Na primeira execução, **pré-cadastrar veículos de exemplo** com valores estimados, marcados "a conferir" | S | 3 |
 | RF-11 | Selecionar **um ou mais veículos** para a viagem | M | 3 |
 | RF-12 | Informar o **preço do litro** de cada combustível usado, com valor padrão salvo | M | 3 |
 
@@ -60,7 +60,7 @@ Prioridade (MoSCoW): **M** = obrigatório no v1.0 · **S** = deveria ter · **C*
 
 | ID | Requisito | Prior. | Fase |
 |---|---|---|---|
-| RF-40 | Salvar **valores padrão** (preços dos combustíveis, valor da hora extra, contingência, margem de lucro, pessoas por quarto, cidade-sede). Hotel e alimentação **não** têm padrão () | S | 3 |
+| RF-40 | Salvar **valores padrão** (preços dos combustíveis, valor da hora extra, contingência, margem de lucro, pessoas por quarto, cidade-sede). Hotel e alimentação **não** têm padrão | S | 3 |
 | RF-41 | Exportar/importar configurações em arquivo JSON (backup ou cópia para outro PC) | C | 3 |
 | RF-43 | Informar a **chave da API do Google** em Configurações | M | 4 |
 
@@ -110,7 +110,7 @@ Fórmulas detalhadas em [05-regras-de-calculo.md](05-regras-de-calculo.md).
 | RN-11 | Contingência = subtotal × % de contingência |
 | RN-12 | Horas extras = funcionários × horas extras estimadas por funcionário × valor da hora extra |
 | RN-13 | Se funcionários > lugares somados dos veículos, mostrar **alerta** (não bloqueia) |
-| RN-14 | *Cancelada* (: a empresa não usa limite de horas de direção) |
+| RN-14 | *Cancelada*; alerta de limite de horas de direção fora do escopo atual |
 | RN-15 | Total = subtotal + contingência; indicadores (por km, por funcionário, por dia) usam o total |
 | RN-16 | Preço sugerido ao cliente = total × (1 + margem de lucro %); lucro = preço − total |
 | RN-17 | Diária do hotel obrigatória quando noites > 0; alimentação sempre obrigatória (aceita 0) |
