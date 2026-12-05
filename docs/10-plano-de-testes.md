@@ -65,7 +65,7 @@ dotnet test tests/CalculadoraViagem.Core.Tests -c Release --collect:"XPlat Code 
 | CT-27 | Salvar e recarregar configuração | Dados idênticos |
 | CT-28 | Chave salva com DPAPI e lida de volta | Mesma chave; arquivo não contém o texto puro |
 | CT-29 | Gerar texto do Exemplo 1 | Texto igual ao modelo de [09-interface.md](09-interface.md#7-modelo-do-resumo-pdf--texto) |
-| CT-38 | Comparar Exemplo 3 com Picape apenas | Diferenças por categoria em R$ e percentual conferidas ao centavo |
+| CT-38 | Comparar Exemplo 3 com uma picape apenas | Diferenças por categoria em R$ e percentual conferidas ao centavo |
 | CT-30 | Cadastrar veículo com consumo 11,5 e usar na estimativa | Aparece na lista, selecionado, cálculo usa 11,5 |
 | CT-31 | Excluir veículo selecionado | Sai da seleção; recalcula |
 | CT-32 | Noites > 0 e diária do hotel vazia; alimentação vazia | Erros "Informe a diária do hotel" e "Informe a alimentação" |

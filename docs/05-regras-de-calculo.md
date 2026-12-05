@@ -78,7 +78,7 @@
 - **Horas extras:** o usuário estima as horas que passam do expediente na viagem inteira, por funcionário. O tempo de direção do Google aparece ao lado do campo como referência.
 - **Preço ao cliente:** aplica-se a entregas e manutenções cobradas do cliente. Em viagens de vendas é só informativo.
 - **Consumo e carga:** cadastre o consumo **vazio** de estrada. O sistema aplica a perda de rendimento proporcional à carga: ida com 70% da capacidade do fabricante, volta vazia. A perda com carga máxima (`V.r`) é sugerida pela categoria e deve ser ajustada com a experiência dos motoristas.
-- **Carga por viagem:** o padrão da ida depende do tipo de viagem: **70%** em entrega, manutenção e outro; **40%** em vendas (padrão demonstrativo). A volta é 0%. Os valores podem ser alterados em cada estimativa (ex.: vendedor sem equipamento → ida 0%).
+- **Carga por viagem:** o padrão da ida depende do tipo de viagem: **70%** em entrega, manutenção e outro; **40%** em vendas (padrão demonstrativo). A volta é 0%. Os valores podem ser alterados em cada estimativa.
 
 ## 3. Exemplos oficiais (viram testes automatizados)
 
@@ -89,8 +89,8 @@
 | Entrada | Valor |
 |---|---|
 | Distância ida | 300 km, 0 km extras |
-| Carga | ida **0%** (o padrão de vendas é 40%; aqui o usuário alterou porque o vendedor foi sem equipamento), volta 0% |
-| Veículo | Picape (picape), gasolina, 11 km/L vazio, perda 15%, desgaste R$ 0,35/km, mult. pedágio 1, 2 lugares |
+| Carga | ida **0%** (o padrão demonstrativo de vendas é 40%; aqui o usuário alterou para não levar carga), volta 0% |
+| Veículo | Picape de exemplo, gasolina, 11 km/L vazio, perda 15%, desgaste R$ 0,35/km, mult. pedágio 1, 2 lugares |
 | Gasolina | R$ 6,29/L |
 | Funcionários / dias / noites | 2 / 2 / 1 (padrão) |
 | Quarto | compartilhado, 2 por quarto → 1 quarto |

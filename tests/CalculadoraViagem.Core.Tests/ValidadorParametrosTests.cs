@@ -137,7 +137,7 @@ namespace CalculadoraViagem.Core.Tests
         [Fact]
         public void Valida_veiculo_isolado_para_a_tela_de_cadastro()
         {
-            var v = new Veiculo { Nome = "Veículo leve", KmPorLitroVazio = 13m, CapacidadeCargaKg = 400m, PerdaRendimentoCargaMaxima = 10m };
+            var v = new Veiculo { Nome = "Veículo leve de exemplo", KmPorLitroVazio = 13m, CapacidadeCargaKg = 400m, PerdaRendimentoCargaMaxima = 10m };
             Assert.Empty(ValidadorParametros.ValidarVeiculo(v));
 
             v.KmPorLitroVazio = 0m;

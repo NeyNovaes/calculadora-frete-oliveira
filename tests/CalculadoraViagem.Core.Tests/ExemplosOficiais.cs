@@ -26,7 +26,7 @@ namespace CalculadoraViagem.Core.Tests
             };
         }
 
-        /// <summary>Exemplo 1: vendas sem equipamento (ida 0%), Picape, 2 pessoas, 2 dias.</summary>
+        /// <summary>Exemplo 1: vendas sem carga adicional (ida 0%), picape, 2 pessoas, 2 dias.</summary>
         public static ParametrosViagem Exemplo1()
         {
             return new ParametrosViagem
@@ -35,7 +35,7 @@ namespace CalculadoraViagem.Core.Tests
                 DistanciaIdaKm = 300m,
                 CargaIdaPercentual = 0m,
                 CargaVoltaPercentual = 0m,
-                Veiculos = { Veiculo("Picape", CategoriaVeiculo.Picape, Combustivel.Gasolina, 11m, 15m, 0.35m, 1m, 2, 650m) },
+                Veiculos = { Veiculo("Picape de exemplo", CategoriaVeiculo.Picape, Combustivel.Gasolina, 11m, 15m, 0.35m, 1m, 2, 650m) },
                 PrecoLitro = new Dictionary<Combustivel, decimal> { { Combustivel.Gasolina, 6.29m } },
                 Funcionarios = 2,
                 Dias = 2,
