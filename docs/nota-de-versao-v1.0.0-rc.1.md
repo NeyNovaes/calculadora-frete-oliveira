@@ -15,8 +15,12 @@ Data: 04/12/2026
 
 ## Distribuição
 
-Distribua o `.zip` gerado por `ferramentas\empacotar.ps1`. Ele contém o executável único,
-o manual do usuário e o instalador offline do .NET Framework 4.8, quando disponível.
+O `.zip` gerado por `ferramentas\empacotar.ps1` contém o executável único, o manual do
+usuário e os avisos de licença das bibliotecas de terceiros. O instalador offline do
+.NET Framework 4.8 é incluído quando disponível.
+
+PDFsharp e MigraDoc Foundation (PDFsharp-MigraDoc 1.50.5147) são distribuídos sob a
+licença MIT; o aviso de copyright e o texto da licença acompanham o pacote.
 
 ## Homologação pendente
 
