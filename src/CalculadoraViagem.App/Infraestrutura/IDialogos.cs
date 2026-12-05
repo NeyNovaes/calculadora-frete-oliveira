@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System;
 using CalculadoraViagem.Core.Modelos;
+using CalculadoraViagem.App.ViewModels;
 
 namespace CalculadoraViagem.App.Infraestrutura
 {
@@ -40,5 +41,8 @@ namespace CalculadoraViagem.App.Infraestrutura
         /// <summary>Imprime o resumo pela impressora escolhida pelo usuário.</summary>
         void ImprimirResumo(ParametrosViagem parametros, ResultadoCalculo resultado, DateTime data,
             string origem, string destino);
+
+        /// <summary>Abre a janela modal com a comparação dos cenários A × B.</summary>
+        void CompararCenarios(ComparacaoViewModel comparacao);
     }
 }

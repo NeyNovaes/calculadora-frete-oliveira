@@ -418,5 +418,19 @@ namespace CalculadoraViagem.App.Tests
             Assert.True(vm.TemResultado);
             Assert.NotEmpty(vm.Alertas);
         }
+
+        [Fact]
+        public void Sem_cenario_A_comparar_abre_com_guardar_como_A()
+        {
+            var vm = Criar();
+            DigitarExemplo1(vm);
+
+            Assert.Equal("Guardar como A", vm.TextoComparar);
+            vm.CompararCommand.Execute(null);
+
+            Assert.Equal("Comparar", vm.TextoComparar);
+            Assert.Single(_dialogos.Comparacoes);
+            Assert.True(_dialogos.Comparacoes[0].TemComparacao);
+        }
     }
 }

@@ -375,6 +375,7 @@
                                 <Button Content="Imprimir" Command="{Binding ImprimirCommand}" Margin="6,0,0,0" />
                                 <Button Content="Copiar" Command="{Binding CopiarResumoCommand}" />
                                 <Button Content="WhatsApp" Command="{Binding AbrirWhatsAppCommand}" Margin="6,0,0,0" />
+                                <Button Content="{Binding TextoComparar}" Command="{Binding CompararCommand}" Margin="6,0,0,0" />
                             </StackPanel>
 
                             <ItemsControl ItemsSource="{Binding Alertas}" Margin="0,8,0,0" Focusable="False">
