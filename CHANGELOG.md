@@ -9,7 +9,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 ### Alterado
 - Dados de frota e homologação substituídos por exemplos genéricos para apresentação pública do portfólio.
 - README esclarece que o repositório não concede licença de uso; artefatos locais de distribuição são ignorados pelo Git e o CI não publica binários.
-- O pacote distribuível inclui o aviso MIT do PDFsharp e MigraDoc Foundation.
+- O pacote distribuível inclui os avisos MIT do Newtonsoft.Json, PDFsharp e MigraDoc Foundation.
 
 ### Adicionado (Fase 6, em andamento)
 - Botão Limpar na barra da janela para zerar os campos da estimativa atual e limpar a comparação.

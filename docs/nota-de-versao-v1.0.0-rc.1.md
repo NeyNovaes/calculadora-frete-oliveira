@@ -19,8 +19,12 @@ O `.zip` gerado por `ferramentas\empacotar.ps1` contém o executável único, o 
 usuário e os avisos de licença das bibliotecas de terceiros. O instalador offline do
 .NET Framework 4.8 é incluído quando disponível.
 
-PDFsharp e MigraDoc Foundation (PDFsharp-MigraDoc 1.50.5147) são distribuídos sob a
-licença MIT; o aviso de copyright e o texto da licença acompanham o pacote.
+Newtonsoft.Json 13.0.3, PDFsharp e MigraDoc Foundation (PDFsharp-MigraDoc 1.50.5147)
+são distribuídos sob a licença MIT; os avisos de copyright e o texto da licença
+acompanham o pacote em `LICENCAS-TERCEIROS-MIT.txt`.
+
+O código da Calculadora não é open source. Todos os direitos permanecem reservados;
+a publicação do repositório não concede licença de uso, reprodução ou distribuição.
 
 ## Homologação pendente
 

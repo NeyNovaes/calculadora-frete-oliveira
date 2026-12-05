@@ -1,9 +1,14 @@
-PDFsharp and MigraDoc Foundation
-NuGet package: PDFsharp-MigraDoc 1.50.5147
+Licenças de terceiros incluídas em CalculadoraViagem.exe
 
+Newtonsoft.Json 13.0.3
+Copyright (c) 2007 James Newton-King
+
+PDFsharp and MigraDoc Foundation (PDFsharp-MigraDoc 1.50.5147)
 Copyright (c) 2005-2014 empira Software GmbH, Troisdorf (Germany)
 
-PDFsharp and MigraDoc Foundation are licensed under the MIT License:
+Os componentes acima são distribuídos sob a licença MIT:
+
+MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -23,6 +28,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Official license pages:
+Fontes dos termos:
+https://github.com/JamesNK/Newtonsoft.Json/blob/13.0.3/LICENSE.md
 https://www.pdfsharp.net/pdfsharp-1.5/Default.aspx?Page=PDFsharp_License&NS=
 https://www.pdfsharp.net/pdfsharp-1.5/Default.aspx?Page=MigraDoc_License&NS=
