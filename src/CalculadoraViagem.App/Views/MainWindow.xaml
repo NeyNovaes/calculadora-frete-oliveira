@@ -10,6 +10,7 @@
 
     <Window.InputBindings>
         <KeyBinding Key="N" Modifiers="Control" Command="{Binding NovaCommand}" />
+        <KeyBinding Key="F1" Command="{Binding AjudaCommand}" />
         <KeyBinding Key="C" Modifiers="Control+Shift" Command="{Binding CopiarResumoCommand}" />
         <KeyBinding Key="P" Modifiers="Control" Command="{Binding ExportarPdfCommand}" />
     </Window.InputBindings>
@@ -41,6 +42,7 @@
                     <Button Content="_Nova" Command="{Binding NovaCommand}" ToolTip="Nova estimativa (Ctrl+N)" />
                     <Button Content="_Veículos" Command="{Binding GerenciarVeiculosCommand}" Margin="6,0,0,0" />
                     <Button Content="_Configurações" Command="{Binding ConfiguracoesCommand}" Margin="6,0,0,0" />
+                    <Button Content="Ajuda (F1)" Command="{Binding AjudaCommand}" Margin="6,0,0,0" />
                 </StackPanel>
             </DockPanel>
         </Border>

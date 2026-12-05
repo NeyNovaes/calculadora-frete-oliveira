@@ -6,6 +6,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Adicionado (Fase 6, em andamento)
+- Janela principal lembra posição e tamanho (volta ao centro se o monitor não existir mais).
+- Manual do usuário de 1 página (`docs/manual/Manual-do-usuario.html`), embutido no .exe e aberto pelo F1 ou pelo botão Ajuda.
+- Versão `1.0.0-rc.1` exibida na janela.
+
 ## [0.5.0] — 2026-12-04
 Fase 5 (resumo e exportação) e código da Fase 4 (Google Maps), que ainda aguarda a chave com faturamento ativo para o teste real.
 

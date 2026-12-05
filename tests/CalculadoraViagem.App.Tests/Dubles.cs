@@ -67,6 +67,10 @@ namespace CalculadoraViagem.App.Tests
 
         public void AbrirUrl(string url) => UrlsAbertas.Add(url);
 
+        public int ManuaisAbertos;
+
+        public void AbrirManual() => ManuaisAbertos++;
+
         public List<string> TextosCopiados = new List<string>();
 
         public void CopiarTexto(string texto) => TextosCopiados.Add(texto);

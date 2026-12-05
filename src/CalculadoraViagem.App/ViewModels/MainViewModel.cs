@@ -134,8 +134,8 @@ namespace CalculadoraViagem.App.ViewModels
             GerenciarVeiculosCommand = new RelayCommand(GerenciarVeiculos);
             ConfiguracoesCommand = new RelayCommand(AbrirConfiguracoes);
 
-            var versao = Assembly.GetExecutingAssembly().GetName().Version;
-            Versao = "v" + versao.Major + "." + versao.Minor + "." + versao.Build;
+            Versao = VersaoDoPrograma();
+            AjudaCommand = new RelayCommand(() => _dialogos.AbrirManual());
 
             Nova();
         }
@@ -143,6 +143,24 @@ namespace CalculadoraViagem.App.ViewModels
         public string Titulo => InformacoesProduto.Nome;
 
         public string Versao { get; }
+
+        /// <summary>F1: manual do usuário (embutido no .exe).</summary>
+        public ICommand AjudaCommand { get; }
+
+        /// <summary>Ex.: "v1.0.0-rc.1" (versão informativa, sem o hash do commit).</summary>
+        public static string VersaoDoPrograma()
+        {
+            var assembly = Assembly.GetExecutingAssembly();
+            var info = (AssemblyInformationalVersionAttribute)Attribute.GetCustomAttribute(assembly, typeof(AssemblyInformationalVersionAttribute));
+            var texto = info?.InformationalVersion;
+            if (string.IsNullOrEmpty(texto))
+            {
+                var v = assembly.GetName().Version;
+                texto = v.Major + "." + v.Minor + "." + v.Build;
+            }
+            var mais = texto.IndexOf('+');
+            return "v" + (mais >= 0 ? texto.Substring(0, mais) : texto);
+        }
 
         public Configuracao Configuracao => _config;
 

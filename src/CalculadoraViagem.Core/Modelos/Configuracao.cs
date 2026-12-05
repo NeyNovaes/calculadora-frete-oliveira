@@ -7,6 +7,20 @@ namespace CalculadoraViagem.Core.Modelos
     /// Veículos e valores padrão salvos no computador (docs/07, seção 3; ADR-0006).
     /// Hotel e alimentação não têm padrão (P6).
     /// </summary>
+    /// <summary>Posição da janela principal, em unidades do WPF (1/96 pol.).</summary>
+    public sealed class PosicaoJanela
+    {
+        public double Esquerda { get; set; }
+
+        public double Topo { get; set; }
+
+        public double Largura { get; set; }
+
+        public double Altura { get; set; }
+
+        public bool Maximizada { get; set; }
+    }
+
     public sealed class Configuracao
     {
         public const int VersaoEsquemaAtual = 1;
@@ -47,6 +61,9 @@ namespace CalculadoraViagem.Core.Modelos
         public decimal CargaVoltaPadrao { get; set; }
 
         public List<Veiculo> Veiculos { get; set; }
+
+        /// <summary>Posição e tamanho da janela ao fechar (docs/09, seção 1). null = centralizada.</summary>
+        public PosicaoJanela Janela { get; set; }
 
         /// <summary>Carga padrão na ida conforme o tipo de viagem, usando os valores desta configuração.</summary>
         public decimal CargaIda(TipoViagem tipo)

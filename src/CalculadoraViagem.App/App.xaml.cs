@@ -59,7 +59,17 @@ namespace CalculadoraViagem.App
             var viewModel = new MainViewModel(repositorio, dialogos, rotas);
 
             var janela = new MainWindow { DataContext = viewModel };
-            janela.Closing += (s, args) => viewModel.LembrarPrecos();
+            PosicaoJanelaWpf.Aplicar(janela, viewModel.Configuracao.Janela);
+            janela.Closing += (s, args) =>
+            {
+                viewModel.LembrarPrecos();
+                viewModel.Configuracao.Janela = PosicaoJanelaWpf.Capturar(janela);
+                try { repositorio.Salvar(viewModel.Configuracao); }
+                catch (Exception erro) when (erro is System.IO.IOException || erro is UnauthorizedAccessException)
+                {
+                    _logger.Erro("Não foi possível salvar a posição da janela", erro); // não impede fechar
+                }
+            };
             MainWindow = janela;
             janela.Show();
 
