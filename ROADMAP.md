@@ -107,8 +107,7 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 
 - [x] Exportar PDF do resumo e imprimir
 - [x] Copiar resumo em texto · Enviar por WhatsApp (abre `wa.me` no navegador)
-- [ ] Imprimir
-- [ ] Comparar dois cenários lado a lado
+- [x] Comparar dois cenários lado a lado
 
 **DoD:** PDF com todos os campos e totais idênticos à tela.
 

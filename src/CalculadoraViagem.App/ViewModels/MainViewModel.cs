@@ -98,6 +98,8 @@ namespace CalculadoraViagem.App.ViewModels
         private ResultadoCalculo _resultado;
         private ParametrosViagem _parametros;
         private readonly IExportService _exportador;
+        private CenarioEstimativa _cenarioA;
+        private ComparacaoViewModel _comparacao;
         private string _status;
 
         /// <param name="rotas">Google Maps (Fase 4); sem chave, o programa fica no modo manual (RN-09).</param>
@@ -124,6 +126,7 @@ namespace CalculadoraViagem.App.ViewModels
             AbrirWhatsAppCommand = new RelayCommand(AbrirWhatsApp, () => TemResultado);
             ExportarPdfCommand = new RelayCommand(ExportarPdf, () => TemResultado);
             ImprimirCommand = new RelayCommand(Imprimir, () => TemResultado);
+            CompararCommand = new RelayCommand(Comparar, () => TemResultado);
 
             Veiculos = new ObservableCollection<VeiculoItemViewModel>();
             NovaCommand = new RelayCommand(Nova);
@@ -185,6 +188,10 @@ namespace CalculadoraViagem.App.ViewModels
         public ICommand ExportarPdfCommand { get; }
 
         public ICommand ImprimirCommand { get; }
+
+        public ICommand CompararCommand { get; }
+
+        public string TextoComparar => _cenarioA == null ? "Guardar como A" : "Comparar";
 
         /// <summary>Há chave do Google configurada.</summary>
         public bool RotaAutomatica => _rotas.Disponivel;
@@ -566,6 +573,134 @@ namespace CalculadoraViagem.App.ViewModels
             if (_parametros == null || _resultado == null) return;
             _dialogos.ImprimirResumo(_parametros, _resultado, _agora(), Origem.Texto, Destino.Texto);
             Status = "Resumo enviado para impressão.";
+        }
+
+        private void Comparar()
+        {
+            if (_parametros == null || _resultado == null) return;
+
+            var atual = CriarCenario("Cenário B", _parametros, _resultado);
+            if (_cenarioA == null)
+            {
+                _cenarioA = CriarCenario("Cenário A", _parametros, _resultado);
+                atual = CriarCenario("Cenário B", _parametros, _resultado);
+                OnPropertyChanged(nameof(TextoComparar));
+            }
+
+            _comparacao = new ComparacaoViewModel(_cenarioA, atual,
+                () => CriarCenario("Cenário atual", _parametros, _resultado),
+                LimparComparacao,
+                TrocarAComAtual);
+            _dialogos.CompararCenarios(_comparacao);
+        }
+
+        private void LimparComparacao()
+        {
+            _cenarioA = null;
+            _comparacao = null;
+            OnPropertyChanged(nameof(TextoComparar));
+        }
+
+        private void TrocarAComAtual()
+        {
+            if (_parametros == null || _resultado == null) return;
+            _cenarioA = CriarCenario("Cenário A", _parametros, _resultado);
+            OnPropertyChanged(nameof(TextoComparar));
+        }
+
+        private static CenarioEstimativa CriarCenario(string rotulo, ParametrosViagem parametros, ResultadoCalculo resultado)
+        {
+            return new CenarioEstimativa(rotulo, Clonar(parametros), Clonar(resultado));
+        }
+
+        private static ParametrosViagem Clonar(ParametrosViagem origem)
+        {
+            var copia = new ParametrosViagem
+            {
+                Tipo = origem.Tipo,
+                Descricao = origem.Descricao,
+                DistanciaIdaKm = origem.DistanciaIdaKm,
+                KmExtras = origem.KmExtras,
+                CargaIdaPercentual = origem.CargaIdaPercentual,
+                CargaVoltaPercentual = origem.CargaVoltaPercentual,
+                Funcionarios = origem.Funcionarios,
+                Dias = origem.Dias,
+                NoitesInformadas = origem.NoitesInformadas,
+                TipoQuarto = origem.TipoQuarto,
+                PessoasPorQuarto = origem.PessoasPorQuarto,
+                DiariaHotel = origem.DiariaHotel,
+                AlimentacaoPessoaDia = origem.AlimentacaoPessoaDia,
+                HorasExtrasPorFuncionario = origem.HorasExtrasPorFuncionario,
+                ValorHoraExtra = origem.ValorHoraExtra,
+                PedagioIdaCarro = origem.PedagioIdaCarro,
+                Estacionamento = origem.Estacionamento,
+                OutrosCustos = origem.OutrosCustos,
+                ContingenciaPercentual = origem.ContingenciaPercentual,
+                MargemLucroPercentual = origem.MargemLucroPercentual
+            };
+            foreach (var veiculo in origem.Veiculos)
+            {
+                var novo = new Veiculo
+                {
+                    Id = veiculo.Id,
+                    Nome = veiculo.Nome,
+                    Placa = veiculo.Placa,
+                    Categoria = veiculo.Categoria,
+                    Combustivel = veiculo.Combustivel,
+                    KmPorLitroVazio = veiculo.KmPorLitroVazio,
+                    CapacidadeCargaKg = veiculo.CapacidadeCargaKg,
+                    PerdaRendimentoCargaMaxima = veiculo.PerdaRendimentoCargaMaxima,
+                    DesgastePorKm = veiculo.DesgastePorKm,
+                    MultiplicadorPedagio = veiculo.MultiplicadorPedagio,
+                    Lugares = veiculo.Lugares,
+                    AConferir = veiculo.AConferir,
+                    Ativo = veiculo.Ativo
+                };
+                copia.Veiculos.Add(novo);
+            }
+            foreach (var preco in origem.PrecoLitro)
+                copia.PrecoLitro[preco.Key] = preco.Value;
+            return copia;
+        }
+
+        private static ResultadoCalculo Clonar(ResultadoCalculo origem)
+        {
+            var copia = new ResultadoCalculo
+            {
+                DistanciaTotalKm = origem.DistanciaTotalKm,
+                Litros = origem.Litros,
+                CargaIdaKg = origem.CargaIdaKg,
+                Noites = origem.Noites,
+                Quartos = origem.Quartos,
+                Combustivel = origem.Combustivel,
+                Pedagio = origem.Pedagio,
+                Hospedagem = origem.Hospedagem,
+                Alimentacao = origem.Alimentacao,
+                HorasExtras = origem.HorasExtras,
+                Desgaste = origem.Desgaste,
+                Extras = origem.Extras,
+                Subtotal = origem.Subtotal,
+                Contingencia = origem.Contingencia,
+                Total = origem.Total,
+                PrecoSugeridoCliente = origem.PrecoSugeridoCliente,
+                Lucro = origem.Lucro,
+                CustoPorKm = origem.CustoPorKm,
+                CustoPorFuncionario = origem.CustoPorFuncionario,
+                CustoPorDia = origem.CustoPorDia
+            };
+            foreach (var detalhe in origem.Veiculos)
+                copia.Veiculos.Add(new DetalheVeiculo
+                {
+                    Nome = detalhe.Nome,
+                    KmPorLitroIda = detalhe.KmPorLitroIda,
+                    KmPorLitroVolta = detalhe.KmPorLitroVolta,
+                    Litros = detalhe.Litros,
+                    CargaIdaKg = detalhe.CargaIdaKg,
+                    CustoCombustivel = detalhe.CustoCombustivel
+                });
+            foreach (var alerta in origem.Alertas)
+                copia.Alertas.Add(alerta);
+            return copia;
         }
 
         public static string UrlGoogleMaps(EnderecoViewModel origem, EnderecoViewModel destino)

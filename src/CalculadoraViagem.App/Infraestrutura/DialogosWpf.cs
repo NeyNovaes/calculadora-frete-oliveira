@@ -140,6 +140,12 @@ namespace CalculadoraViagem.App.Infraestrutura
             dialogo.PrintDocument(paginator, "Estimativa de custo de viagem");
         }
 
+        public void CompararCenarios(ComparacaoViewModel comparacao)
+        {
+            var janela = new ComparacaoWindow { DataContext = comparacao, Owner = Dono() };
+            janela.ShowDialog();
+        }
+
         private static MessageBoxResult Mensagem(string texto, MessageBoxButton botoes, MessageBoxImage icone, MessageBoxResult padrao)
         {
             var dono = Dono();

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using CalculadoraViagem.App.Infraestrutura;
+using CalculadoraViagem.App.ViewModels;
 using CalculadoraViagem.Core.Abstracoes;
 using CalculadoraViagem.Core.Modelos;
 using Xunit;
@@ -89,6 +90,10 @@ namespace CalculadoraViagem.App.Tests
         {
             ChamadasImprimir++;
         }
+
+        public List<ComparacaoViewModel> Comparacoes = new List<ComparacaoViewModel>();
+
+        public void CompararCenarios(ComparacaoViewModel comparacao) => Comparacoes.Add(comparacao);
     }
 
     internal sealed class ExportadorFalso : IExportService

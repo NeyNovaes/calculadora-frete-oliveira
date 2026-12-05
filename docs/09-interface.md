@@ -165,3 +165,8 @@ Na Fase 5.2, **PDF** abre o `SaveFileDialog` na pasta `Documentos\Estimativas de
 com nome sugerido `Estimativa-AAAAMMDD-HHmm-<destino>.pdf`, oferece a versão para o cliente
 e pergunta se o arquivo deve ser aberto. **Imprimir** abre o `PrintDialog` WPF e envia um
 `FlowDocument` com o mesmo resumo. Ambos ficam desabilitados sem um resultado válido.
+
+Na Fase 5.3, **Comparar** guarda o primeiro resultado válido como Cenário A. Os próximos
+resultados podem ser comparados em uma janela modal A × B, com diferença em reais e percentual
+por categoria, total e preço ao cliente. A janela indica o cenário mais barato e oferece
+**Limpar comparação** e **Trocar A pelo atual**.
