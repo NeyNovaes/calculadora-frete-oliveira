@@ -1,6 +1,6 @@
 # 🗺️ Roadmap
 
-Desenvolvimento **linear e progressivo**: cada fase só começa quando a anterior cumpre a sua *Definição de Pronto* (DoD). Nada de uma fase posterior entra antes da hora; ideias novas vão para o **Backlog** no fim deste arquivo.
+Desenvolvimento **linear e progressivo**: cada fase só começa quando a anterior cumpre a sua _Definição de Pronto_ (DoD). Nada de uma fase posterior entra antes da hora; ideias novas vão para o **Backlog** no fim deste arquivo.
 
 Legenda: ⬜ a fazer · 🟨 em andamento · ✅ concluído
 
@@ -53,7 +53,7 @@ gantt
 - [x] Costura.Fody configurado → **um único `.exe`** (≈ 45 KB, sem DLLs ao lado)
 - [x] Ícone, nome, versão e informações do arquivo; manifesto (sem administrador, DPI por monitor, Windows 7–11)
 - [x] Inicialização: cultura pt-BR, TLS 1.2, aviso se faltar o .NET 4.8, log de erros em `%AppData%`
-- [x] CI (GitHub Actions `windows-latest`): build Release + testes + conferência de DLLs + `.exe` como artefato. ⚠️ **Não executa** até a cobrança da conta GitHub ser regularizada (*Settings → Billing & plans*)
+- [x] CI (GitHub Actions `windows-latest`): build Release + testes + conferência de DLLs + `.exe` como artefato. ⚠️ **Não executa** até a cobrança da conta GitHub ser regularizada (_Settings → Billing & plans_)
 - [x] Verificação local equivalente ao CI: `ferramentas/verificar.ps1` (build sem avisos, testes, executável único, abertura da janela)
 - [x] **Prova de execução no Windows 11**: `.exe` copiado sozinho abre a janela compacta
 - [ ] ~~Prova de execução no Windows 7 SP1~~ → **adiada para a Fase 6** (teste manual do usuário; não há PC nem VM com Windows 7 agora)
@@ -115,8 +115,11 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 
 - [ ] Teste com o usuário real e 5 viagens já realizadas
 - [x] Ajustes de usabilidade: janela lembra posição e tamanho; F1/botão Ajuda abre o manual embutido no .exe; versão exibida `v1.0.0-rc.1`
-- [ ] **Próximo passo (sessão interrompida):** testes de `PosicaoJanelaWpf.Valida` e do F1; roteiro `docs/12-homologacao.md` com a tabela das 5 viagens (estimado × real, critério ≤ 10%); script `ferramentas/empacotar.ps1` (zip com .exe + manual + LEIA-ME + instalador do .NET); nota de versão
-- [ ] Teste final em Windows 7 SP1 (manual, pelo usuário), 10 e 11 (DPI 100%, 125%, 150%)
+- [x] Testes de `PosicaoJanelaWpf.Valida` e do F1
+- [x] Roteiro `docs/12-homologacao.md` com a tabela das 5 viagens (estimado × real, critério ≤ 10%)
+- [x] Script `ferramentas/empacotar.ps1` (zip com .exe + manual + LEIA-ME + instalador do .NET)
+- [x] Nota de versão `docs/nota-de-versao-v1.0.0-rc.1.md`
+- [ ] Teste final em Windows 10 e 11 (DPI 100%, 125%, 150%); Windows 7 excluído desta execução
 - [x] Manual do usuário (1 página): `docs/manual/Manual-do-usuario.html` · [ ] nota de versão
 - [ ] Distribuição do `.exe` (pasta da rede ou pendrive)
 

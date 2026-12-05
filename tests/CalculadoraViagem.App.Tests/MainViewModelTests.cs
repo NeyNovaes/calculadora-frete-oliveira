@@ -438,5 +438,15 @@ namespace CalculadoraViagem.App.Tests
             var comparacao = Assert.Single(_dialogos.Comparacoes);
             Assert.True(comparacao.TemComparacao);
         }
+
+        [Fact]
+        public void F1_abre_o_manual_embutido()
+        {
+            var vm = Criar();
+
+            vm.AjudaCommand.Execute(null);
+
+            Assert.Equal(1, _dialogos.ManuaisAbertos);
+        }
     }
 }
