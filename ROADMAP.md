@@ -113,7 +113,7 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 
 ## 🟨 Fase 6 — Homologação e publicação · `v1.0.0`
 
-- [ ] Teste com o usuário real e 5 viagens já realizadas
+- [ ] Teste com o usuário real e 5 viagens já realizadas — dados fictícios registrados em `docs/12-homologacao.md`; aguardam viagens reais
 - [x] Ajustes de usabilidade: janela lembra posição e tamanho; F1/botão Ajuda abre o manual embutido no .exe; versão exibida `v1.0.0-rc.1`
 - [x] Testes de `PosicaoJanelaWpf.Valida` e do F1
 - [x] Roteiro `docs/12-homologacao.md` com a tabela das 5 viagens (estimado × real, critério ≤ 10%)
