@@ -111,12 +111,13 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 
 **DoD:** PDF com todos os campos e totais idênticos à tela. ✅ O teste lê o texto desenhado na página do PDF do Exemplo 1 (R$ 1.236,28 e R$ 1.359,91). Implementado pelo GitHub Copilot (issues #1–#3) e revisado pelo Claude.
 
-## ⬜ Fase 6 — Homologação e publicação · `v1.0.0`
+## 🟨 Fase 6 — Homologação e publicação · `v1.0.0`
 
 - [ ] Teste com o usuário real e 5 viagens já realizadas
-- [ ] Ajustes de usabilidade
+- [x] Ajustes de usabilidade: janela lembra posição e tamanho; F1/botão Ajuda abre o manual embutido no .exe; versão exibida `v1.0.0-rc.1`
+- [ ] **Próximo passo (sessão interrompida):** testes de `PosicaoJanelaWpf.Valida` e do F1; roteiro `docs/12-homologacao.md` com a tabela das 5 viagens (estimado × real, critério ≤ 10%); script `ferramentas/empacotar.ps1` (zip com .exe + manual + LEIA-ME + instalador do .NET); nota de versão
 - [ ] Teste final em Windows 7 SP1 (manual, pelo usuário), 10 e 11 (DPI 100%, 125%, 150%)
-- [ ] Manual do usuário (1 página) e nota de versão
+- [x] Manual do usuário (1 página): `docs/manual/Manual-do-usuario.html` · [ ] nota de versão
 - [ ] Distribuição do `.exe` (pasta da rede ou pendrive)
 
 **DoD:** estimativas das 5 viagens reais com diferença ≤ 10% do custo real; usuário aprova.
