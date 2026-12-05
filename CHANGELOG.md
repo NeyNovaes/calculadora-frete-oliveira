@@ -6,6 +6,15 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 
 ## [Não lançado]
 
+### Adicionado (Fase 6, em andamento)
+- Botão Limpar na barra da janela para zerar os campos da estimativa atual e limpar a comparação.
+- Janela principal lembra posição e tamanho (volta ao centro se o monitor não existir mais).
+- Manual do usuário de 1 página (`docs/manual/Manual-do-usuario.html`), embutido no .exe e aberto pelo F1 ou pelo botão Ajuda.
+- Versão `1.0.0-rc.1` exibida na janela.
+- Testes automatizados da posição da janela e da abertura do manual pelo F1.
+- Roteiro de homologação em `docs/12-homologacao.md`, nota de versão e pacote distribuível gerado por `ferramentas/empacotar.ps1`.
+- Roteiro preenchido com cinco exemplos fictícios de viagens; não substitui a homologação real nem a aprovação do usuário.
+
 ## [0.5.0] — 2026-12-04
 Fase 5 (resumo e exportação) e código da Fase 4 (Google Maps), que ainda aguarda a chave com faturamento ativo para o teste real.
 

@@ -67,6 +67,28 @@ namespace CalculadoraViagem.App.Infraestrutura
             Mensagem(mensagem, MessageBoxButton.OK, MessageBoxImage.Information, MessageBoxResult.OK);
         }
 
+        public void AbrirManual()
+        {
+            // O manual vai embutido no .exe; é copiado para a pasta temporária e aberto no navegador
+            var recurso = Application.GetResourceStream(new Uri("Recursos/Manual.html", UriKind.Relative));
+            if (recurso == null) return;
+            var caminho = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "CalculadoraViagem-Manual.html");
+            try
+            {
+                using (var origem = recurso.Stream)
+                using (var destino = System.IO.File.Create(caminho))
+                {
+                    origem.CopyTo(destino);
+                }
+            }
+            catch (Exception e) when (e is System.IO.IOException || e is UnauthorizedAccessException)
+            {
+                Avisar("Não foi possível abrir o manual.");
+                return;
+            }
+            AbrirUrl(caminho);
+        }
+
         public void AbrirUrl(string url)
         {
             try

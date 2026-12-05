@@ -12,7 +12,7 @@
 
 ```
 ┌─ Calculadora de Custos de Viagem — Oliveira ────────────────────────── _ □ x ┐
-│ [Nova] [Veículos] [Configurações]                           v1.0.0         │
+│ [Nova] [Veículos] [Configurações] [Ajuda]                   v1.0.0         │
 ├──────────────────────────────────────────────┬──────────────────────────────┤
 │ VIAGEM                                       │ RESULTADO                    │
 │ Tipo [Vendas      ▼]  Descrição [__________] │ 600,0 km · 4 h 10 min (ida)  │
@@ -50,6 +50,7 @@
 - `*` campo obrigatório. A diária do hotel só é obrigatória quando noites > 0; com 0 noites ela fica desabilitada.
 - ⚠ ao lado do veículo = dados "a conferir" (veículo pré-cadastrado ainda não revisado).
 - O bloco "Preço ao cliente" aparece em destaque para Entrega e Manutenção. Em Vendas aparece discreto, só como informação.
+- O botão **Limpar** fica no canto inferior direito do painel da viagem, fixo enquanto os campos rolam.
 
 ## 3. Janela "Cadastrar veículo" (modal, ≈ 400×460)
 

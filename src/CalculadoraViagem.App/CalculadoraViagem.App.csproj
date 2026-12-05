@@ -44,6 +44,8 @@
 
   <ItemGroup>
     <Resource Include="Recursos\icone.ico" />
+    <!-- Fonte única do manual: docs/manual/Manual-do-usuario.html (F1 abre a cópia embutida) -->
+    <Resource Include="..\..\docs\manual\Manual-do-usuario.html" Link="Recursos\Manual.html" />
   </ItemGroup>
 
   <!--
