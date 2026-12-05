@@ -9,7 +9,7 @@ namespace CalculadoraViagem.Core.Tests
     public class ConfiguracaoTests
     {
         [Fact] // CT-35
-        public void Primeira_execucao_traz_a_frota_atual_a_conferir()
+        public void Primeira_execucao_traz_veiculos_de_exemplo_a_conferir()
         {
             var c = Configuracao.Padrao();
 
@@ -20,22 +20,22 @@ namespace CalculadoraViagem.Core.Tests
         }
 
         [Fact]
-        public void Frota_inicial_segue_a_tabela_do_docs_05()
+        public void Veiculos_iniciais_seguem_a_tabela_do_docs_05()
         {
-            var vw = FrotaInicial.Criar().Single(v => v.Nome == "Caminhão de exemplo");
-            var sprinter = FrotaInicial.Criar().Single(v => v.Nome == "Van de exemplo");
+            var caminhao = FrotaInicial.Criar().Single(v => v.Nome == "Caminhão 3 eixos (exemplo)");
+            var van = FrotaInicial.Criar().Single(v => v.Nome == "Van (exemplo)");
 
-            Assert.Equal(4.5m, vw.KmPorLitroVazio);
-            Assert.Equal(9500m, vw.CapacidadeCargaKg);
-            Assert.Equal(CategoriaVeiculo.Caminhao3Eixos, vw.Categoria); // 1 eixo dianteiro + 2 traseiros
-            Assert.Equal(3m, vw.MultiplicadorPedagio);
-            Assert.Equal(1.15m, vw.DesgastePorKm);
-            Assert.Equal(30m, vw.PerdaRendimentoCargaMaxima);
-            Assert.Equal(1m, sprinter.MultiplicadorPedagio); // : rodagem simples
+            Assert.Equal(4.5m, caminhao.KmPorLitroVazio);
+            Assert.Equal(9500m, caminhao.CapacidadeCargaKg);
+            Assert.Equal(CategoriaVeiculo.Caminhao3Eixos, caminhao.Categoria);
+            Assert.Equal(3m, caminhao.MultiplicadorPedagio);
+            Assert.Equal(1.15m, caminhao.DesgastePorKm);
+            Assert.Equal(30m, caminhao.PerdaRendimentoCargaMaxima);
+            Assert.Equal(1m, van.MultiplicadorPedagio);
         }
 
         [Fact]
-        public void Padroes_combinados_com_o_usuario()
+        public void Padroes_do_produto()
         {
             var c = new Configuracao();
 

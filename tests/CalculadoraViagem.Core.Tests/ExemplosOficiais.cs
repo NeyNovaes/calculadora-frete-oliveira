@@ -26,7 +26,7 @@ namespace CalculadoraViagem.Core.Tests
             };
         }
 
-        /// <summary>Exemplo 1: vendas sem equipamento (ida 0%), Picape, 2 pessoas, 2 dias.</summary>
+        /// <summary>Exemplo 1: vendas sem carga adicional (ida 0%), picape, 2 pessoas, 2 dias.</summary>
         public static ParametrosViagem Exemplo1()
         {
             return new ParametrosViagem
@@ -35,7 +35,7 @@ namespace CalculadoraViagem.Core.Tests
                 DistanciaIdaKm = 300m,
                 CargaIdaPercentual = 0m,
                 CargaVoltaPercentual = 0m,
-                Veiculos = { Veiculo("Picape", CategoriaVeiculo.Picape, Combustivel.Gasolina, 11m, 15m, 0.35m, 1m, 2, 650m) },
+                Veiculos = { Veiculo("Picape de exemplo", CategoriaVeiculo.Picape, Combustivel.Gasolina, 11m, 15m, 0.35m, 1m, 2, 650m) },
                 PrecoLitro = new Dictionary<Combustivel, decimal> { { Combustivel.Gasolina, 6.29m } },
                 Funcionarios = 2,
                 Dias = 2,
@@ -70,7 +70,7 @@ namespace CalculadoraViagem.Core.Tests
             };
         }
 
-        /// <summary>Exemplo 3: manutenção, 3 técnicos, Picape + Veículo leve de exemplo, 3 dias.</summary>
+        /// <summary>Exemplo 3: manutenção, 3 técnicos, picape + veículo leve, 3 dias.</summary>
         public static ParametrosViagem Exemplo3()
         {
             return new ParametrosViagem
@@ -82,7 +82,7 @@ namespace CalculadoraViagem.Core.Tests
                 CargaVoltaPercentual = 0m,
                 Veiculos =
                 {
-                    Veiculo("Picape", CategoriaVeiculo.Picape, Combustivel.Gasolina, 10m, 15m, 0.30m, 1m, 2),
+                    Veiculo("Picape de exemplo", CategoriaVeiculo.Picape, Combustivel.Gasolina, 10m, 15m, 0.30m, 1m, 2),
                     Veiculo("Veículo leve de exemplo", CategoriaVeiculo.Leve, Combustivel.Etanol, 8m, 10m, 0.25m, 1m, 5)
                 },
                 PrecoLitro = new Dictionary<Combustivel, decimal>
@@ -105,7 +105,7 @@ namespace CalculadoraViagem.Core.Tests
             };
         }
 
-        /// <summary>Exemplo 4: entrega com o caminhão de exemplo (3 eixos) e pedágio (multiplicador 3).</summary>
+        /// <summary>Exemplo 4: entrega com caminhão de 3 eixos e pedágio (multiplicador 3).</summary>
         public static ParametrosViagem Exemplo4()
         {
             return new ParametrosViagem
@@ -114,7 +114,7 @@ namespace CalculadoraViagem.Core.Tests
                 DistanciaIdaKm = 200m,
                 CargaIdaPercentual = 70m,
                 CargaVoltaPercentual = 0m,
-                Veiculos = { Veiculo("caminhão de exemplo", CategoriaVeiculo.Caminhao3Eixos, Combustivel.Diesel, 4.5m, 30m, 1.15m, 3m, 3, 9500m) },
+                Veiculos = { Veiculo("Caminhão de exemplo", CategoriaVeiculo.Caminhao3Eixos, Combustivel.Diesel, 4.5m, 30m, 1.15m, 3m, 3, 9500m) },
                 PrecoLitro = new Dictionary<Combustivel, decimal> { { Combustivel.Diesel, 6.05m } },
                 Funcionarios = 2,
                 Dias = 1,

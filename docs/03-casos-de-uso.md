@@ -130,7 +130,7 @@ flowchart LR
 
 - **A1 — Editar:** na lista de veículos, o usuário escolhe um, altera e salva. Estimativas abertas são recalculadas.
 - **A2 — Excluir:** o sistema pede confirmação; se o veículo estiver na estimativa atual, ele sai da seleção.
-- **A3 — Conferir veículo pré-cadastrado:** na primeira execução a frota atual já aparece com valores estimados e o selo "a conferir". Ao abrir, revisar e salvar, o selo sai.
+- **A3 — Conferir veículo pré-cadastrado:** na primeira execução os veículos de exemplo aparecem com valores estimados e o selo "a conferir". Ao abrir, revisar e salvar, o selo sai.
 
 **Exceções**
 

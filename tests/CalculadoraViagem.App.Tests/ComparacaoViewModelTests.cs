@@ -10,7 +10,7 @@ namespace CalculadoraViagem.App.Tests
     public class ComparacaoViewModelTests
     {
         [Fact]
-        public void Exemplo3_contra_so_saveiro_mostra_diferencas()
+        public void Exemplo3_contra_so_picape_mostra_diferencas()
         {
             var parametrosComVeiculoLeve = Exemplo3();
             var comVeiculoLeve = CalculadoraCustos.Calcular(parametrosComVeiculoLeve);
@@ -20,12 +20,12 @@ namespace CalculadoraViagem.App.Tests
 
             var vm = new ComparacaoViewModel(
                 new CenarioEstimativa("Picape + veículo leve", parametrosComVeiculoLeve, comVeiculoLeve),
-                new CenarioEstimativa("Só Picape", parametrosPicape, soPicape),
+                new CenarioEstimativa("Só picape", parametrosPicape, soPicape),
                 () => null, () => { }, () => { });
 
             Assert.True(vm.TemComparacao);
             Assert.Equal("Picape + veículo leve", vm.RotuloA);
-            Assert.Equal("Só Picape", vm.RotuloB);
+            Assert.Equal("Só picape", vm.RotuloB);
             Assert.Contains(vm.Linhas, l => l.Categoria == "CUSTO TOTAL");
             Assert.Contains(vm.Linhas, l => l.Categoria == "PREÇO AO CLIENTE");
 
@@ -59,7 +59,7 @@ namespace CalculadoraViagem.App.Tests
             };
             p.Veiculos.Add(new Veiculo
             {
-                Nome = "Picape", Categoria = CategoriaVeiculo.Picape, Combustivel = Combustivel.Gasolina,
+                Nome = "Picape de exemplo", Categoria = CategoriaVeiculo.Picape, Combustivel = Combustivel.Gasolina,
                 KmPorLitroVazio = 10m, CapacidadeCargaKg = 1000m, PerdaRendimentoCargaMaxima = 15m,
                 DesgastePorKm = 0.30m, MultiplicadorPedagio = 1m, Lugares = 2
             });

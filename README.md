@@ -1,6 +1,6 @@
 # 🚚 Calculadora de Custos de Viagem — Oliveira
 
-> Aplicativo Windows (um único `.exe`, sem instalação) para estimar, **antes da saída**, quanto custará deslocar veículo(s) e funcionário(s) da empresa até um destino: entregas de produtos, atendimentos de manutenção e viagens de vendedores.
+> Aplicativo Windows (um único `.exe`, sem instalação) para estimar, **antes da saída**, quanto custará deslocar veículo(s) e funcionário(s) até um destino: entregas, atendimentos de manutenção e viagens comerciais.
 
 ![status](https://img.shields.io/badge/status-em%20desenvolvimento-blue) ![versão](https://img.shields.io/badge/versão-0.3.0-lightgrey) ![windows](https://img.shields.io/badge/Windows-7%20SP1%20a%2011-0078D6) ![.NET](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4)
 
@@ -8,7 +8,7 @@
 
 ## 1. Problema
 
-Organizações que realizam deslocamentos precisam de um processo padronizado para prever custos. Isso dificulta:
+Organizações que realizam deslocamentos precisam de um processo padronizado para prever custos. Sem ele, o setor administrativo só descobre quanto custou uma viagem **depois** que ela aconteceu. Isso dificulta:
 
 - dar preço de frete ou de visita técnica ao cliente;
 - aprovar ou negar viagens com base em números;
@@ -31,7 +31,7 @@ Um programa de janela compacta: **dois cliques no `.exe` e já abre**. O respons
 | 1 | Rota automática | Origem/destino com sugestões do Google; distância, tempo e pedágio estimado |
 | 2 | Distância manual | Alternativa sem internet/Google |
 | 3 | Ida e volta | Sempre calculado ida e volta |
-| 4 | Veículos | Cadastro com categoria, consumo vazio (km/L), capacidade de carga (kg), combustível, desgaste (R$/km) e lugares. A frota atual já vem pré-cadastrada |
+| 4 | Veículos | Cadastro com categoria, consumo vazio (km/L), capacidade de carga (kg), combustível, desgaste (R$/km) e lugares. Veículos de exemplo vêm pré-cadastrados |
 | 4b | Carga | Ida com 70% da carga do fabricante e volta vazia, ajustando o consumo (editável) |
 | 5 | Combustível | Preço por litro de gasolina, etanol e diesel (valor padrão salvo) |
 | 6 | Equipe | 1 a 20 funcionários; quarto individual ou compartilhado |
@@ -59,7 +59,7 @@ Próximas versões: [ROADMAP.md](ROADMAP.md).
 
 | Documento | Conteúdo |
 |---|---|
-| [docs/01-visao-e-escopo.md](docs/01-visao-e-escopo.md) | Visão, objetivos, partes interessadas, escopo, perguntas em aberto |
+| [docs/01-visao-e-escopo.md](docs/01-visao-e-escopo.md) | Visão, objetivos, partes interessadas, escopo e decisões de produto |
 | [docs/02-requisitos.md](docs/02-requisitos.md) | Requisitos funcionais, não funcionais e regras de negócio |
 | [docs/03-casos-de-uso.md](docs/03-casos-de-uso.md) | Atores, diagrama e especificação dos casos de uso |
 | [docs/04-fluxogramas.md](docs/04-fluxogramas.md) | Fluxo do usuário, do cálculo, da rota e estados |
@@ -96,12 +96,12 @@ powershell -ExecutionPolicy Bypass -File ferramentas\verificar.ps1
 # saída: src\CalculadoraViagem.App\bin\Release\net48\CalculadoraViagem.exe
 ```
 
-Para distribuir, basta o `CalculadoraViagem.exe`: as DLLs já estão dentro dele. Os arquivos `.exe.config` e `.pdb` gerados ao lado não são necessários. O CI (GitHub Actions) gera o `.exe` a cada push, em *Actions → CI → Artifacts*.
+O build gera `CalculadoraViagem.exe` com as dependências gerenciadas incorporadas. Os arquivos `.exe.config` e `.pdb` gerados ao lado não são necessários para executar. O CI valida build, testes e executável único; não publica binários.
 
 ## 8. Status
 
-Concluídas as Fases 0 a 3: a calculadora já funciona com a distância digitada à mão. Próxima: **Fase 4, integração com o Google Maps**. Veja o [ROADMAP.md](ROADMAP.md).
+As funcionalidades de cálculo, integração com o Google Maps e exportação estão implementadas. A Fase 6 (homologação e publicação) está em andamento. Veja o [ROADMAP.md](ROADMAP.md).
 
 ## 9. Licença
 
-Projeto para portfólio. Nenhuma licença de uso, reprodução ou distribuição é concedida.
+Este projeto é destinado à apresentação de portfólio. A publicação pública do repositório não concede licença de uso, reprodução ou distribuição; todos os direitos permanecem reservados. As dependências de terceiros mantêm seus próprios termos de licença.

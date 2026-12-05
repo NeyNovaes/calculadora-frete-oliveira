@@ -17,7 +17,7 @@ namespace CalculadoraViagem.App.Tests
             _lista[1].AConferir = true;
             var vm = new VeiculosViewModel(_lista, _dialogos);
 
-            Assert.Equal(new[] { "Caminhão", "Picape" }, vm.Linhas.Select(l => l.Nome));
+            Assert.Equal(new[] { "Caminhão", "Picape de exemplo" }, vm.Linhas.Select(l => l.Nome));
             var caminhao = vm.Linhas[0];
             Assert.Equal("A conferir", caminhao.Situacao);
             Assert.Equal("OK", vm.Linhas[1].Situacao);
@@ -46,7 +46,7 @@ namespace CalculadoraViagem.App.Tests
         public void Editar_substitui_no_mesmo_lugar()
         {
             var vm = new VeiculosViewModel(_lista, _dialogos);
-            vm.Selecionada = vm.Linhas.Single(l => l.Nome == "Picape");
+            vm.Selecionada = vm.Linhas.Single(l => l.Nome == "Picape de exemplo");
             Veiculo recebido = null;
             var editado = Fabrica.Picape();
             editado.Id = _lista[0].Id;
@@ -65,13 +65,13 @@ namespace CalculadoraViagem.App.Tests
         public void Excluir_pede_confirmacao()
         {
             var vm = new VeiculosViewModel(_lista, _dialogos);
-            vm.Selecionada = vm.Linhas.Single(l => l.Nome == "Picape");
+            vm.Selecionada = vm.Linhas.Single(l => l.Nome == "Picape de exemplo");
             _dialogos.RespostaConfirmar = false;
 
             vm.ExcluirCommand.Execute(null);
 
             Assert.Equal(2, _lista.Count);
-            Assert.Equal("Excluir o veículo Picape?", _dialogos.Confirmacoes.Single());
+            Assert.Equal("Excluir o veículo Picape de exemplo?", _dialogos.Confirmacoes.Single());
 
             _dialogos.RespostaConfirmar = true;
             vm.ExcluirCommand.Execute(null);

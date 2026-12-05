@@ -225,7 +225,7 @@ public interface IExportService
 }
 ```
 
-- Hotel e alimentação **não** têm valor padrão (resposta ): começam vazios a cada estimativa.
+- Hotel e alimentação **não** têm valor padrão: começam vazios a cada estimativa.
 - `aConferir = true` nos veículos pré-cadastrados até o usuário revisá-los.
 - `versaoEsquema` permite migrar o arquivo quando novos campos forem criados.
 - Gravação segura: escreve em `config.tmp` e depois substitui `config.json` (não corrompe se faltar energia).

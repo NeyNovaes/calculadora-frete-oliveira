@@ -27,7 +27,7 @@ namespace CalculadoraViagem.App.Tests
             vm.Tipo = TipoViagem.Vendas;
             vm.CargaIda = "0";
             vm.DistanciaIda = "300";
-            Item(vm, "Picape").Selecionado = true;
+            Item(vm, "Picape de exemplo").Selecionado = true;
             vm.PrecoGasolina = "6,29";
             vm.Funcionarios = "2";
             vm.Dias = "2";
@@ -250,7 +250,7 @@ namespace CalculadoraViagem.App.Tests
             var vm = Criar();
             DigitarExemplo1(vm);
             var totalPicape = vm.Resultado.Total;
-            Item(vm, "Picape").Selecionado = false;
+            Item(vm, "Picape de exemplo").Selecionado = false;
             var novo = Fabrica.Picape();
             novo.Nome = "Picape nova";
             novo.KmPorLitroVazio = 11.5m;
@@ -258,7 +258,7 @@ namespace CalculadoraViagem.App.Tests
 
             vm.CadastrarVeiculoCommand.Execute(null);
 
-            Assert.Equal(new[] { "Picape", "Caminhão" }, _dialogos.NomesRecebidos);
+            Assert.Equal(new[] { "Picape de exemplo", "Caminhão" }, _dialogos.NomesRecebidos);
             Assert.True(Item(vm, "Picape nova").Selecionado);
             Assert.Contains(novo, _repo.Config.Veiculos);
             Assert.Equal(1, _repo.Salvamentos);
@@ -285,11 +285,11 @@ namespace CalculadoraViagem.App.Tests
             var vm = Criar();
             DigitarExemplo1(vm);
             Assert.True(vm.TemResultado);
-            _dialogos.AoGerenciarVeiculos = lista => lista.Remove(lista.Single(v => v.Nome == "Picape"));
+            _dialogos.AoGerenciarVeiculos = lista => lista.Remove(lista.Single(v => v.Nome == "Picape de exemplo"));
 
             vm.GerenciarVeiculosCommand.Execute(null);
 
-            Assert.DoesNotContain(vm.Veiculos, v => v.Nome == "Picape");
+            Assert.DoesNotContain(vm.Veiculos, v => v.Nome == "Picape de exemplo");
             Assert.False(vm.TemResultado);
             Assert.Equal("Selecione pelo menos um veículo.", vm.ErroVeiculos);
             Assert.Equal(1, _repo.Salvamentos);
@@ -302,7 +302,7 @@ namespace CalculadoraViagem.App.Tests
             DigitarExemplo1(vm);
             _dialogos.AoGerenciarVeiculos = lista =>
             {
-                var antigo = lista.Single(v => v.Nome == "Picape");
+                var antigo = lista.Single(v => v.Nome == "Picape de exemplo");
                 var editado = Fabrica.Picape();
                 editado.Id = antigo.Id;
                 editado.KmPorLitroVazio = 10m;
@@ -311,21 +311,21 @@ namespace CalculadoraViagem.App.Tests
 
             vm.GerenciarVeiculosCommand.Execute(null);
 
-            Assert.True(Item(vm, "Picape").Selecionado);
+            Assert.True(Item(vm, "Picape de exemplo").Selecionado);
             Assert.Equal(10m, vm.Resultado.Veiculos.Single().KmPorLitroIda);
         }
 
         [Fact]
         public void Erro_de_dado_do_veiculo_aponta_para_o_cadastro()
         {
-            var strada = Fabrica.Picape();
-            strada.KmPorLitroVazio = 0m;
-            var repo = new RepositorioFalso(Fabrica.Config(strada));
+            var picape = Fabrica.Picape();
+            picape.KmPorLitroVazio = 0m;
+            var repo = new RepositorioFalso(Fabrica.Config(picape));
             var vm = new MainViewModel(repo, _dialogos, _rotas);
             DigitarExemplo1(vm);
 
             Assert.False(vm.TemResultado);
-            Assert.StartsWith("Veículo Picape: ", vm.ErroVeiculos);
+            Assert.StartsWith("Veículo Picape de exemplo: ", vm.ErroVeiculos);
             Assert.EndsWith(" Corrija em Veículos.", vm.ErroVeiculos);
         }
 
@@ -432,7 +432,7 @@ namespace CalculadoraViagem.App.Tests
             var vm = Criar();
             DigitarExemplo1(vm);
 
-            vm.Funcionarios = "3"; // Picape tem 2 lugares (RN-13)
+            vm.Funcionarios = "3"; // A picape de exemplo tem 2 lugares (RN-13)
 
             Assert.True(vm.TemResultado);
             Assert.NotEmpty(vm.Alertas);

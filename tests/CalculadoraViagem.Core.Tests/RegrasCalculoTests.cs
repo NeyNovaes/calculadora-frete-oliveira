@@ -94,7 +94,7 @@ namespace CalculadoraViagem.Core.Tests
             p.Veiculos[0].AConferir = true;
             var r = CalculadoraCustos.Calcular(p);
 
-            Assert.Contains("Os dados do veículo caminhão de exemplo são estimativas. Confira em Veículos.", r.Alertas);
+            Assert.Contains("Os dados do veículo Caminhão de exemplo são estimativas. Confira em Veículos.", r.Alertas);
         }
 
         [Fact] // CT-34
@@ -128,7 +128,7 @@ namespace CalculadoraViagem.Core.Tests
             Assert.Equal(0m, r.Lucro);
         }
 
-        [Theory] // RN-19, 
+        [Theory] // RN-19
         [InlineData(TipoViagem.Entrega, 70)]
         [InlineData(TipoViagem.Manutencao, 70)]
         [InlineData(TipoViagem.Outro, 70)]
@@ -164,8 +164,8 @@ namespace CalculadoraViagem.Core.Tests
             Assert.Equal(10m, p.ContingenciaPercentual);
             Assert.Equal(10m, p.MargemLucroPercentual);
             Assert.Equal(2, p.PessoasPorQuarto);
-            Assert.Null(p.DiariaHotel);            // : sem padrão
-            Assert.Null(p.AlimentacaoPessoaDia);   // : sem padrão
+            Assert.Null(p.DiariaHotel);
+            Assert.Null(p.AlimentacaoPessoaDia);
         }
     }
 }

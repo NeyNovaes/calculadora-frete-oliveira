@@ -1,5 +1,6 @@
 # Instaladores grandes (baixar de novo pela origem indicada em dependencias/README.md)
 dependencias/*.exe
+dist/
 
 # Visual Studio / .NET
 .vs/

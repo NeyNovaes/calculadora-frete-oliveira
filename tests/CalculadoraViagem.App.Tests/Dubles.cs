@@ -171,13 +171,13 @@ namespace CalculadoraViagem.App.Tests
         /// <summary>Espera do debounce que termina na hora.</summary>
         public static Task SemEspera(TimeSpan t, CancellationToken ct) => Task.FromResult(0);
 
-        /// <summary>Picape do Exemplo 1 (docs/05): 11 km/L, 15% de perda, R$ 0,35/km, 650 kg.</summary>
+        /// <summary>Picape de exemplo do Exemplo 1 (docs/05).</summary>
         public static Veiculo Picape()
         {
             return new Veiculo
             {
                 Id = Guid.NewGuid(),
-                Nome = "Picape",
+                Nome = "Picape de exemplo",
                 Categoria = CategoriaVeiculo.Picape,
                 Combustivel = Combustivel.Gasolina,
                 KmPorLitroVazio = 11m,

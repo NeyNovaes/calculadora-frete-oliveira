@@ -38,7 +38,7 @@ gantt
 - [x] Arquitetura (C4, camadas, sequência, pastas, build)
 - [x] Modelo de dados · Integração Google Maps · Interface · Plano de testes
 - [x] ADRs iniciais
-- [x] Perguntas  respondidas e aplicadas ([respostas](docs/01-visao-e-escopo.md#9-respostas-e-decisões))
+- [x] Decisões de produto documentadas ([visão e escopo](docs/01-visao-e-escopo.md))
 - [x] Instalador offline do .NET Framework 4.8 em `dependencias/`
 - [x] **Aprovação final** das regras de cálculo e dos 4 exemplos ([05](docs/05-regras-de-calculo.md)) pelo usuário
 
@@ -46,14 +46,14 @@ gantt
 
 ## ✅ Fase 1 — Setup e executável único · `v0.1.0`
 
-- [x] Repositório Git ([GitHub](https://github.com/NeyNovaes/calculadora-frete-oliveira)) + `.gitignore` + `.gitattributes`
-- [ ] Proteger a branch `main` no GitHub (em repositório privado exige plano pago; alternativa: disciplina de PR)
+- [x] Repositório Git + `.gitignore` + `.gitattributes`
+- [ ] Proteger a branch `main` no GitHub (ou exigir PR)
 - [x] Solução `CalculadoraViagem.sln` com os projetos `Core`, `App` e `Core.Tests`
 - [x] WPF .NET Framework 4.8, projetos no formato SDK, `LangVersion 7.3`, `Nullable` desativado (`Directory.Build.props`)
 - [x] Costura.Fody configurado → **um único `.exe`** (≈ 45 KB, sem DLLs ao lado)
 - [x] Ícone, nome, versão e informações do arquivo; manifesto (sem administrador, DPI por monitor, Windows 7–11)
 - [x] Inicialização: cultura pt-BR, TLS 1.2, aviso se faltar o .NET 4.8, log de erros em `%AppData%`
-- [x] CI (GitHub Actions `windows-latest`): build Release + testes + conferência de DLLs + `.exe` como artefato. ⚠️ **Não executa** até a cobrança da conta GitHub ser regularizada (_Settings → Billing & plans_)
+- [x] CI (GitHub Actions `windows-latest`): build Release + testes + conferência de DLLs; não publica binários.
 - [x] Verificação local equivalente ao CI: `ferramentas/verificar.ps1` (build sem avisos, testes, executável único, abertura da janela)
 - [x] **Prova de execução no Windows 11**: `.exe` copiado sozinho abre a janela compacta
 - [ ] ~~Prova de execução no Windows 7 SP1~~ → **adiada para a Fase 6** (teste manual do usuário; não há PC nem VM com Windows 7 agora)
@@ -82,7 +82,7 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 - [x] MVVM: `MainViewModel` ligado ao Core; resultado atualiza ao digitar
 - [x] Validação visual nos campos; formatação R$ e km em pt-BR
 - [x] Cadastro de veículos (categoria com sugestões) e Configurações (valores padrão)
-- [x] Frota atual pré-cadastrada na primeira execução, marcada "a conferir"
+- [x] Frota de exemplo pré-cadastrada na primeira execução, marcada "a conferir"
 - [x] Persistência em `%AppData%\Oliveira\CalculadoraViagem\config.json`
 - [x] Navegação por teclado (Tab/Enter/Esc) e atalhos (Ctrl+N, Alt+N/V/C)
 
@@ -96,7 +96,7 @@ Regras puras em `CalculadoraViagem.Core`, sem WPF e sem internet, 100% testadas.
 - [x] TLS 1.2 forçado (necessário no Windows 7)
 - [x] Botão "Ver rota no Google Maps" (abre o navegador)
 - [x] Erros, tempo limite e queda automática para km manual (RN-09)
-- [ ] Teste com chave real: rota entre duas cidades da empresa e conferência do pedágio do Google no Brasil — **pausado em 04/12/2026** pelo usuário: o Google recusou criar a conta de faturamento (erro detalhe de faturamento omitido). O código está na `main` e, sem chave, o programa segue no modo manual. Projeto no Google Cloud já criado: `identificador do projeto omitido`.
+- [ ] Teste com chave real: validar rota e pedágio no Brasil. O teste aguarda uma conta de faturamento ativa; sem chave, o programa segue no modo manual.
 - [ ] Teste no Windows 7 (usuário, Fase 6)
 
 **DoD:** rota entre duas cidades reais calculada no Windows 7 e no 10/11; sem internet o app continua no modo manual.
@@ -113,6 +113,7 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 
 ## 🟨 Fase 6 — Homologação e publicação · `v1.0.0`
 
+- [x] Preparar o repositório para portfólio: generalizar dados de exemplo, reservar direitos autorais e ignorar artefatos locais.
 - [ ] Teste com o usuário real e 5 viagens já realizadas — dados fictícios registrados em `docs/12-homologacao.md`; aguardam viagens reais
 - [x] Ajustes de usabilidade: janela lembra posição e tamanho; F1/botão Ajuda abre o manual embutido no .exe; versão exibida `v1.0.0-rc.1`
 - [x] Testes de `PosicaoJanelaWpf.Valida` e do F1

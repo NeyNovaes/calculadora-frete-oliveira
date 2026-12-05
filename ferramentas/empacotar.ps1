@@ -30,6 +30,7 @@ New-Item -ItemType Directory -Path $diretorioPacote -Force | Out-Null
 Copy-Item $exeOrigem (Join-Path $diretorioPacote "CalculadoraViagem.exe")
 Copy-Item (Join-Path $raiz "docs\manual\Manual-do-usuario.html") (Join-Path $diretorioPacote "Manual-do-usuario.html")
 Copy-Item (Join-Path $raiz "docs\nota-de-versao-v1.0.0-rc.1.md") (Join-Path $diretorioPacote "LEIA-ME.md")
+Copy-Item (Join-Path $raiz "docs\licencas\LICENCAS-TERCEIROS-MIT.txt") (Join-Path $diretorioPacote "LICENCAS-TERCEIROS-MIT.txt")
 
 $instalador = Join-Path $raiz "dependencias\NDP48-x86-x64-AllOS-ENU.exe"
 if (Test-Path $instalador) {

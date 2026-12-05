@@ -125,7 +125,7 @@ namespace CalculadoraViagem.App.Tests
         {
             var vm = Novo("Picape de exemplo");
             Preencher(vm);
-            vm.Nome = "fiat strada 2025";
+            vm.Nome = "picape de exemplo";
 
             vm.Salvar();
 
@@ -137,7 +137,7 @@ namespace CalculadoraViagem.App.Tests
         {
             var existente = Fabrica.Caminhao();
             existente.AConferir = true;
-            var vm = new VeiculoEditorViewModel(existente, new[] { "Caminhão", "Picape" });
+            var vm = new VeiculoEditorViewModel(existente, new[] { "Caminhão", "Picape de exemplo" });
 
             Assert.Equal("Editar veículo", vm.Titulo);
             Assert.True(vm.AConferir);

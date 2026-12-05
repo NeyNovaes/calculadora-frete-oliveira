@@ -5,7 +5,7 @@
 | Projeto             | Calculadora de Custos de Viagem — Oliveira |
 | Versão do documento | 1.1                                        |
 | Data                | 04/12/2026                                 |
-| Status              | Validado com o usuário (respostas )  |
+| Status              | Definição de produto |
 
 ## 1. Contexto
 
@@ -15,9 +15,9 @@ O aplicativo demonstra três tipos de deslocamento:
 2. **Manutenção / assistência técnica** em clientes;
 3. **Viagens comerciais** de vendedores.
 
-Os veículos cadastrados são exemplos genéricos com dados estimados e editáveis.
+Os veículos pré-cadastrados são exemplos genéricos, com valores estimados e editáveis. Não representam a frota de uma empresa específica.
 
-Não existe processo nem ferramenta para prever o custo dessas viagens. O valor só é conhecido depois, pelas notas de combustível, hotel e alimentação.
+O problema abordado é a falta de uma estimativa padronizada antes da viagem, quando custos como combustível, hospedagem e alimentação ainda são incertos.
 
 ## 2. Declaração do problema
 
@@ -30,7 +30,7 @@ Não existe processo nem ferramenta para prever o custo dessas viagens. O valor 
 
 ## 3. Visão do produto
 
-> **Para** o financeiro/administrativo da Oliveira, **que** precisa decidir e precificar deslocamentos, **a** Calculadora de Custos de Viagem **é** um aplicativo Windows de executável único (abre com dois cliques, sem instalação) **que** estima o custo completo de uma viagem a partir da rota e de poucos campos. **Diferente de** planilhas avulsas ou contas de cabeça, **ela** usa a rota real do Google Maps, regras de cálculo únicas para toda a empresa e gera um resumo pronto para compartilhar.
+> **Para** equipes administrativas que precisam estimar deslocamentos, **a** Calculadora de Custos de Viagem **é** um aplicativo Windows de executável único (abre com dois cliques, sem instalação) **que** estima o custo de uma viagem a partir da rota e de poucos campos. **Diferente de** planilhas avulsas ou contas de cabeça, **ela** usa a rota do Google Maps ou distância manual e gera um resumo pronto para compartilhar.
 
 ## 4. Objetivos e métricas de sucesso
 
@@ -58,7 +58,7 @@ Não existe processo nem ferramenta para prever o custo dessas viagens. O valor 
 - Cálculo de rota (distância e tempo) com Google Maps, ou distância digitada à mão;
 - **Sempre ida e volta** (não existe cálculo só de ida);
 - **Carga:** ida com 70% da capacidade de carga do fabricante e volta vazia, ajustando o consumo de combustível (padrões editáveis por viagem);
-- **Cadastro de veículos** (nome, categoria, combustível, quantos km faz com 1 litro vazio, capacidade de carga do fabricante, perda de rendimento com carga, desgaste por km, lugares, multiplicador de pedágio), com a frota atual já pré-cadastrada;
+- **Cadastro de veículos** (nome, categoria, combustível, quantos km faz com 1 litro vazio, capacidade de carga, perda de rendimento com carga, desgaste por km, lugares, multiplicador de pedágio), com exemplos genéricos pré-cadastrados;
 - Um ou mais veículos por viagem;
 - Preço do combustível por tipo (gasolina, etanol, diesel);
 - 1 a N funcionários, dias de viagem e noites de hospedagem;
@@ -79,12 +79,12 @@ Não existe processo nem ferramenta para prever o custo dessas viagens. O valor 
 - Controle de abastecimento, manutenção ou rastreamento da frota;
 - Emissão de documentos fiscais (CT-e, MDF-e) ou cálculo de frete pela tabela ANTT;
 - Salário normal e encargos trabalhistas dos funcionários (só as horas extras entram no custo);
-- Alerta de limite de horas de direção (fora do escopo atual, resposta ).
+- Alerta de limite de horas de direção (fora do escopo atual).
 
 ## 7. Premissas
 
-- O usuário tem acesso à internet na maior parte do tempo;
-- A empresa criará uma conta no Google Cloud com faturamento ativo (há cota gratuita mensal);
+- O usuário pode ter acesso à internet para usar a rota automática;
+- Uma conta Google Cloud com faturamento ativo pode ser necessária para usar as APIs de rota;
 - Consumo médio de cada veículo é conhecido ou pode ser estimado;
 - Preços de combustível, hotel e alimentação são informados pelo usuário (com valores padrão salvos).
 
@@ -99,12 +99,14 @@ Não existe processo nem ferramenta para prever o custo dessas viagens. O valor 
 
 ## 9. Decisões de produto
 
-Os valores são demonstrativos, configuráveis e não descrevem a política de uma empresa específica.
+Os valores abaixo são padrões demonstrativos, configuráveis no aplicativo, e não descrevem a política de uma empresa específica.
 
 | Tema | Decisão de produto |
 |---|---|
-| Rota | Ida e volta; rota automática opcional ou distância manual |
+| Cálculo da rota | Ida e volta; rota automática opcional ou distância manual |
 | Carga | Percentuais iniciais por tipo de viagem, editáveis pelo usuário |
 | Veículos | Exemplos genéricos por categoria, com dados estimados e editáveis |
-| Custos | Valores variáveis informados pelo usuário |
-| Contingência e preço | Padrões demonstrativos de 10%, ajustáveis |
+| Custos variáveis | Combustível, hospedagem, alimentação, horas extras e extras informados pelo usuário |
+| Contingência e preço | Padrões demonstrativos de 10%, ajustáveis nas configurações e por viagem |
+| Pedágio | Tarifa de carro multiplicada pelo fator configurável do veículo |
+| Rede | Erros de conexão mantêm disponível o modo de distância manual |

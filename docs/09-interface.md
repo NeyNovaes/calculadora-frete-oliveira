@@ -5,7 +5,7 @@
 - **Janela compacta** (≈ 880×620), centralizada, sem tela cheia; mínimo 820×580; lembra posição e tamanho.
 - **Tudo numa tela:** formulário à esquerda (com rolagem), resultado fixo à direita, sempre visível.
 - **Resultado ao vivo:** recalcula a cada campo alterado, sem botão "Calcular".
-- **Padrões só onde a empresa tem padrão:** combustível, hora extra, contingência e lucro vêm preenchidos. Hotel e alimentação começam **vazios** ().
+- **Padrões demonstrativos e editáveis:** combustível, hora extra, contingência e lucro podem vir preenchidos. Hotel e alimentação começam **vazios**.
 - Visual sóbrio e claro: fonte Segoe UI 9–10 pt, uma cor de destaque, ícones simples.
 
 ## 2. Janela principal (wireframe)
@@ -25,8 +25,8 @@
 │ [🗺 Ver rota no Google Maps]                  │ Horas extras    R$     0,00  │
 │                                              │ Desgaste        R$   210,00  │
 │ VEÍCULO(S)                    [+ Cadastrar]  │ Extras          R$    20,00  │
-│ ☑ Picape de exemplo · gas. · 11 km/L · 650 kg │ ──────────────────────────── │
-│ ☐ caminhão de exemplo · diesel · 4,5 km/L · ped. 3× ⚠  │ Subtotal        R$ 1.123,89  │
+│ ☑ Picape de exemplo · gas. · 11 km/L · 650 kg│ ──────────────────────────── │
+│ ☐ Caminhão de exemplo · diesel · 4,5 km/L ⚠  │ Subtotal        R$ 1.123,89  │
 │ Carga ida [ 0 ]% (0 kg) · volta [ 0 ]%       │ Contingência 10% R$  112,39  │
 │ Gasolina R$/L [ 6,29 ]                       │                              │
 │                                              │ ╔══════════════════════════╗ │
@@ -56,7 +56,7 @@
 
 ```
 ┌─ Cadastrar veículo ────────────────────────── x ┐
-│ Nome / modelo *  [ Picape de exemplo          ]  │
+│ Nome / modelo *  [ Picape de exemplo         ]  │
 │ Placa            [ ABC1D23 ]                    │
 │ Categoria *      [ Picape ▼ ]                   │
 │ Combustível *    [ Gasolina ▼ ]                 │

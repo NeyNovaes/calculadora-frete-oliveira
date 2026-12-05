@@ -65,12 +65,12 @@ dotnet test tests/CalculadoraViagem.Core.Tests -c Release --collect:"XPlat Code 
 | CT-27 | Salvar e recarregar configuração | Dados idênticos |
 | CT-28 | Chave salva com DPAPI e lida de volta | Mesma chave; arquivo não contém o texto puro |
 | CT-29 | Gerar texto do Exemplo 1 | Texto igual ao modelo de [09-interface.md](09-interface.md#7-modelo-do-resumo-pdf--texto) |
-| CT-38 | Comparar Exemplo 3 com Picape apenas | Diferenças por categoria em R$ e percentual conferidas ao centavo |
+| CT-38 | Comparar Exemplo 3 com uma picape apenas | Diferenças por categoria em R$ e percentual conferidas ao centavo |
 | CT-30 | Cadastrar veículo com consumo 11,5 e usar na estimativa | Aparece na lista, selecionado, cálculo usa 11,5 |
 | CT-31 | Excluir veículo selecionado | Sai da seleção; recalcula |
 | CT-32 | Noites > 0 e diária do hotel vazia; alimentação vazia | Erros "Informe a diária do hotel" e "Informe a alimentação" |
 | CT-33 | Exemplo 4 (caminhão 3 eixos, mult. 3) | Pedágio R$ 73,80; Total R$ 1.565,36 |
-| CT-34 | Carga ida 70% e volta 0% no caminhão de exemplo (4,5 km/L, perda 30%) | km/L ida 3,555; volta 4,5; carga estimada = 70% da capacidade em kg |
+| CT-34 | Carga ida 70% e volta 0% em caminhão de exemplo (4,5 km/L, perda 30%) | km/L ida 3,555; volta 4,5; carga estimada = 70% da capacidade em kg |
 | CT-35 | Primeira execução | Frota de 6 veículos pré-cadastrada, todos "a conferir" |
 | CT-37 | Nova estimativa: trocar tipo para Vendas e depois para Entrega | Carga da ida muda de 40% para 70% (se o usuário não alterou) |
 | CT-36 | Trocar categoria no cadastro | Desgaste, perda com carga e multiplicador sugeridos são preenchidos |

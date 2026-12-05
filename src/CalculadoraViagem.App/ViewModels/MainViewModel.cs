@@ -384,8 +384,8 @@ namespace CalculadoraViagem.App.ViewModels
                 _noites = string.Empty;
                 _quartoCompartilhado = true;
                 _pessoasPorQuarto = _config.PessoasPorQuartoPadrao.ToString(Numeros.PtBr);
-                _diariaHotel = string.Empty;   // : sem padrão
-                _alimentacao = string.Empty;   // : sem padrão
+                _diariaHotel = string.Empty;
+                _alimentacao = string.Empty;
                 _horasExtras = string.Empty;
                 _valorHoraExtra = Numeros.ParaEdicao(_config.ValorHoraExtraPadrao);
                 _pedagio = string.Empty;

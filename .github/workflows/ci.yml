@@ -40,10 +40,3 @@ jobs:
           $dlls = Get-ChildItem $saida -Filter *.dll
           if ($dlls) { throw "DLLs fora do .exe: $($dlls.Name -join ', ')" }
           "{0:N2} MB" -f ((Get-Item $exe).Length / 1MB)
-
-      - name: Publicar executável
-        uses: actions/upload-artifact@v4
-        with:
-          name: CalculadoraViagem
-          path: src/CalculadoraViagem.App/bin/Release/net48/CalculadoraViagem.exe
-          if-no-files-found: error
