@@ -40,8 +40,6 @@
                            Text="{Binding Versao}" />
                 <StackPanel Orientation="Horizontal">
                     <Button Content="_Nova" Command="{Binding NovaCommand}" ToolTip="Nova estimativa (Ctrl+N)" />
-                    <Button Content="Limpar" Command="{Binding LimparCommand}" Margin="6,0,0,0"
-                            ToolTip="Limpa os campos preenchidos e recomeça a estimativa" />
                     <Button Content="_Veículos" Command="{Binding GerenciarVeiculosCommand}" Margin="6,0,0,0" />
                     <Button Content="_Configurações" Command="{Binding ConfiguracoesCommand}" Margin="6,0,0,0" />
                     <Button Content="Ajuda (F1)" Command="{Binding AjudaCommand}" Margin="6,0,0,0" />
@@ -64,8 +62,12 @@
 
             <!-- ================= Formulário ================= -->
             <Border Grid.Column="0" Style="{StaticResource Painel}" Padding="0">
-                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14,4,14,10" Focusable="False">
-                    <StackPanel>
+                <DockPanel>
+                    <Button DockPanel.Dock="Bottom" Content="Limpar" Command="{Binding LimparCommand}"
+                            HorizontalAlignment="Right" Margin="8,4,14,10"
+                            ToolTip="Limpa os campos preenchidos e recomeça a estimativa" />
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="14,4,14,10" Focusable="False">
+                        <StackPanel>
 
                         <TextBlock Style="{StaticResource Secao}" Text="VIAGEM" />
                         <DockPanel Margin="0,0,0,6">
@@ -250,8 +252,9 @@
                             <TextBlock Style="{StaticResource Unidade}" Text="%" />
                         </StackPanel>
                         <TextBlock Style="{StaticResource TextoSecundario}" FontSize="11" Text="* obrigatório" />
-                    </StackPanel>
-                </ScrollViewer>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
             </Border>
 
             <!-- ================= Resultado ================= -->
