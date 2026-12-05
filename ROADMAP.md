@@ -121,7 +121,7 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 - [x] Nota de versão `docs/nota-de-versao-v1.0.0-rc.1.md`
 - [ ] Teste final em Windows 10 e 11 (DPI 100%, 125%, 150%); Windows 7 excluído desta execução
 - [x] Manual do usuário (1 página): `docs/manual/Manual-do-usuario.html` · [ ] nota de versão
-- [ ] Distribuição do `.exe` (pasta da rede ou pendrive)
+- [x] Distribuição do `.exe` (pasta da rede ou pendrive) · [ ] entrega física pendente
 
 **DoD:** estimativas das 5 viagens reais com diferença ≤ 10% do custo real; usuário aprova.
 

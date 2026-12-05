@@ -372,6 +372,25 @@ namespace CalculadoraViagem.App.Tests
         }
 
         [Fact]
+        public void Limpar_reinicia_a_estimativa_e_a_comparacao()
+        {
+            var vm = Criar();
+            DigitarExemplo1(vm);
+            vm.CompararCommand.Execute(null);
+
+            vm.LimparCommand.Execute(null);
+
+            Assert.Equal(string.Empty, vm.Descricao);
+            Assert.Equal(string.Empty, vm.DistanciaIda);
+            Assert.Equal(string.Empty, vm.DiariaHotel);
+            Assert.Equal(string.Empty, vm.Alimentacao);
+            Assert.All(vm.Veiculos, v => Assert.False(v.Selecionado));
+            Assert.False(vm.TemResultado);
+            Assert.Equal("Campos limpos.", vm.Status);
+            Assert.Equal("Guardar como A", vm.TextoComparar);
+        }
+
+        [Fact]
         public void Configuracoes_salvas_sao_gravadas()
         {
             var vm = Criar();
