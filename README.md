@@ -102,6 +102,10 @@ O build gera `CalculadoraViagem.exe` com as dependências gerenciadas incorporad
 
 As funcionalidades de cálculo, integração com o Google Maps e exportação estão implementadas. A Fase 6 (homologação e publicação) está em andamento. Veja o [ROADMAP.md](ROADMAP.md).
 
+### Versão Android
+
+A pasta [`android/`](android/) tem a versão para celular (Android 8.0 ou mais novo), com as mesmas regras de cálculo. Instalação e compilação em [android/README.md](android/README.md).
+
 ## 9. Licença
 
 Este projeto é destinado à apresentação de portfólio. A publicação pública do repositório não concede licença de uso, reprodução ou distribuição; todos os direitos permanecem reservados. As dependências de terceiros mantêm seus próprios termos de licença.

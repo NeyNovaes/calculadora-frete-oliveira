@@ -1,0 +1,4 @@
+<resources>
+    <color name="azul">#1F5FAF</color>
+    <style name="Tema.Calculadora" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

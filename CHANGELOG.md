@@ -11,6 +11,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e
 - README esclarece que o repositório não concede licença de uso; artefatos locais de distribuição são ignorados pelo Git e o CI não publica binários.
 - O pacote distribuível inclui os avisos MIT do Newtonsoft.Json, PDFsharp e MigraDoc Foundation.
 
+### Adicionado (versão Android 0.1.0)
+- App Android em `android/` (Kotlin e Jetpack Compose, Android 8.0+), com as mesmas regras de cálculo, cadastro de veículos, configurações, rota do Google, comparação, texto, WhatsApp, PDF e impressão. O programa de Windows não mudou.
+- Importar e exportar o `config.json` no celular, no mesmo formato do Windows.
+- Testes das regras (Exemplos 1–4 ao centavo) e das telas, sem emulador. Falta conferir em um aparelho.
+
 ### Adicionado (Fase 6, em andamento)
 - Botão Limpar na barra da janela para zerar os campos da estimativa atual e limpar a comparação.
 - Janela principal lembra posição e tamanho (volta ao centro se o monitor não existir mais).

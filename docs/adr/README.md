@@ -11,6 +11,7 @@ Cada decisão técnica importante vira um arquivo curto e numerado. Uma decisão
 | [0005](0005-dinheiro-decimal.md) | Valores monetários em `decimal` | Aceito |
 | [0006](0006-persistencia-json-appdata.md) | Persistência em JSON no `%AppData%` | Aceito |
 | [0007](0007-mvvm-base-propria-xunit.md) | MVVM com base própria e testes só com xUnit | Aceito |
+| [0008](0008-versao-android-kotlin.md) | Versão Android nativa em Kotlin, com regras portadas | Aceito |
 
 ## Modelo
 

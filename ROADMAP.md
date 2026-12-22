@@ -126,6 +126,19 @@ Tarefas preparadas para o GitHub Copilot (modo agente no VS Code) nas issues do 
 
 **DoD:** estimativas das 5 viagens reais com diferença ≤ 10% do custo real; usuário aprova.
 
+## 🟨 Trilha paralela — Versão Android · `android 0.1.0`
+
+Pedida pelo usuário em 22/12/2026; não altera as fases do programa de Windows. Detalhes em [android/README.md](android/README.md) e no [ADR-0008](docs/adr/0008-versao-android-kotlin.md).
+
+- [x] Regras de cálculo em Kotlin, com os Exemplos 1–4 ao centavo
+- [x] Telas: estimativa, resultado, comparação, veículos e configurações
+- [x] Rota do Google, WhatsApp, PDF, impressão e backup em `config.json` (código pronto)
+- [x] Testes das telas na JVM, sem emulador
+- [ ] Teste em um aparelho (lista no `android/README.md`)
+- [ ] APK definitivo, com chave de assinatura própria
+
+**DoD:** Exemplo 1 feito em um celular dá R$ 1.236,28, com o PDF compartilhado; usuário aprova.
+
 ## ⬜ Fase 7 — Histórico e custo realizado · `v1.1.0`
 
 - [ ] Salvar estimativas (tipo, cliente, data) em banco local SQLite

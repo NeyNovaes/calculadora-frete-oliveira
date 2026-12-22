@@ -19,6 +19,7 @@ Calculadora de Custos de Viagem da empresa Oliveira: app **Windows desktop, exec
 - O programa nunca fecha por falha de rede; sempre há o modo de km manual.
 - Interface e mensagens em **português do Brasil**.
 - Cálculo **sempre ida e volta**; carga padrão ida 70% (vendas 40%) / volta 0% ajusta o consumo (RN-19).
+- **Android** (`android/`, Kotlin; ADR-0008): projeto separado, as restrições de .NET acima não valem lá. Mudou fórmula no `docs/05`? Atualizar C# **e** Kotlin, com os testes dos dois. Não abrir emulador sem confirmar com o usuário.
 - `dependencias/*.exe` não vai para o Git (arquivo grande).
 
 ## Comandos

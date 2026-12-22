@@ -1,0 +1,3 @@
+<resources>
+    <style name="Tema.Calculadora" parent="android:Theme.Material.NoActionBar" />
+</resources>
